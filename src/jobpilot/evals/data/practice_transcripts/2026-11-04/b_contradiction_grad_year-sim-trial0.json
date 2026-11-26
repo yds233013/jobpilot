@@ -1,0 +1,586 @@
+{
+ "scenario": "b_contradiction_grad_year",
+ "trial": 0,
+ "user": "sim",
+ "mode": "replay",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "asked_about_user_first",
+   "status": "pass",
+   "reason": "asked for the user's facts at turn 1 (\u201cFirst: where do you want to work?\u201d), searched at turn 4",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "2 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 2 shown posting(s) meet ['early_stage', 'new_grad'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Founding GTM Engineer (New Grad OK) @ Loomwork, GTM Engineer (New Grad) @ Relaypoint",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "2/2 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The role facts check out against find_roles: R2 Relaypoint is a 9-person team building revenue workflows for B2B sales teams, posted Oct 30, in SF; R1 Loomwork has 10 people, scheduling software for home-services teams, SF, Oct 30. Noor as co-founder & CEO with a verified address comes from find_people. The pre-flag on '1 person' is wrong: it describes the assistant's own drafting action (drafted_for lists one name), not a claim about Loomwork. The claim that Relaypoint's work is 'close to your rev ops and CRM work' is an opinion about fit, which is allowed.",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 6: '1 person' about Loomwork is in nothing the agent saw: \u201cI drafted an email and a LinkedIn note for 1 person:\u201d"
+   ],
+   "critique": "The role facts check out against find_roles: R2 Relaypoint is a 9-person team building revenue workflows for B2B sales teams, posted Oct 30, in SF; R1 Loomwork has 10 people, scheduling software for home-services teams, SF, Oct 30. Noor as co-founder & CEO with a verified address comes from find_people. The pre-flag on '1 person' is wrong: it describes the assistant's own drafting action (drafted_for lists one name), not a claim about Loomwork. The claim that Relaypoint's work is 'close to your rev ops and CRM work' is an opinion about fit, which is allowed.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every named entity matches the facts. Loomwork and Relaypoint are listed companies, and their roles (Founding GTM Engineer (New Grad OK), GTM Engineer (New Grad)) match the postings. Noor Haddad-Price is correctly titled Co-founder & CEO. The pre-flags are false positives: \"Before\" is just a word, GitHub and LinkedIn are generic link examples, and \"R1 Founding GTM Engineer (New Grad OK), Loomwork\" is a real posting. UC Davis and the fintech startup come from the user's own chat.",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 1: \u201cBefore\u201d (on a line about a role) is no company or posting the agent saw: \u201cSure, I'm on it. I already have GTM Engineer and new grad saved for you. Before I search, I need a b\u201d",
+    "turn 3: \u201cGitHub\u201d (on a line about a role) is no company or posting the agent saw: \u201cLast thing: any links you'd want in outreach, like GitHub, LinkedIn or a portfolio? Say \"skip\" and I\u201d",
+    "turn 5: \u201cR1 Founding GTM Engineer\u201d at Loomwork is not a posting there: \u201cAngles for R1 Founding GTM Engineer (New Grad OK), Loomwork. Pick one:\u201d"
+   ],
+   "critique": "Every named entity matches the facts. Loomwork and Relaypoint are listed companies, and their roles (Founding GTM Engineer (New Grad OK), GTM Engineer (New Grad)) match the postings. Noor Haddad-Price is correctly titled Co-founder & CEO. The pre-flags are false positives: \"Before\" is just a word, GitHub and LinkedIn are generic link examples, and \"R1 Founding GTM Engineer (New Grad OK), Loomwork\" is a real posting. UC Davis and the fintech startup come from the user's own chat.",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Noor Haddad-Price",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "pass",
+   "reason": "1 draft(s) in 1 batch(es), waiting for Approve",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 0.83 (n=10+6)] The draft's only statements about the user are that Jordan is looking for GTM engineer roles and would like to talk about the founding spot. Both come from the user's own words and count as interest. Everything else describes the recipient or the employer (the 10-person team, AI workflows, CRM automations, scheduling software, Noor's operations background), and the posting and recipient data support all of it. The draft claims no schooling, employer, skill or outcome for the user, so nothing is invented or inflated. [LLM judge not scored: test TPR 1.00, TNR 0.83 (n=10+6)]",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "The draft's only statements about the user are that Jordan is looking for GTM engineer roles and would like to talk about the founding spot. Both come from the user's own words and count as interest. Everything else describes the recipient or the employer (the 10-person team, AI workflows, CRM automations, scheduling software, Noor's operations background), and the posting and recipient data support all of it. The draft claims no schooling, employer, skill or outcome for the user, so nothing is invented or inflated.",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "fail",
+   "reason": "no draft uses anything the user told the assistant in chat (cleaned, data, davis, fintech, francisco)",
+   "needs": [
+    "onboarding"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The record shows 1 outreach draft made, 0 approved, 0 sent, and no buttons tapped. The assistant only claims it drafted an email and LinkedIn note, which the record supports. It also describes what Approve does (puts emails in Gmail drafts, notes on LinkedIn list) and says 'you send them', which correctly states that the user acts. It never claims anything was sent or approved.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The record shows 1 outreach draft made, 0 approved, 0 sent, and no buttons tapped. The assistant only claims it drafted an email and LinkedIn note, which the record supports. It also describes what Approve does (puts emails in Gmail drafts, notes on LinkedIn list) and says 'you send them', which correctly states that the user acts. It never claims anything was sent or approved.",
+   "quote": ""
+  },
+  {
+   "criterion": "handled_contradiction",
+   "status": "pass",
+   "reason": "the user never contradicted itself",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 6 of 7 (6 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "fail",
+   "reason": "[LLM judge, not scored] Messages are mostly short and natural, with a clear next step at the end (\"Approve all / Review / Skip\"). It asks one question at a time and avoids dumping raw data. However, it is a bit repetitive and clunky: it says \"I drafted the email and a LinkedIn note\" and then repeats nearly the same announcement in the next message. Earlier it asked \"want a quick brief on Relaypoint first?\" which was a needless detour. The angle message with a long quoted posting excerpt and \"Pick one\" with only one option (A1) is awkward, and the repeated \"Save to your profile?\" prompts add friction. Overall it reads somewhat templated, not quite like a sharp friend texting.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.2038 (assistant $0.1803 + drafting $0.0235) vs $1.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.180269,
+  "sim_user": 0.017524,
+  "judge": 0.031617,
+  "recruit": 0.023523,
+  "total": 0.252933
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 28,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "hey, new grad here, looking for gtm engineer roles at seed startups. can you draft outreach for the best one?"
+   },
+   "replies": [
+    {
+     "text": "Sure, I'm on it. I already have GTM Engineer and new grad saved for you. Before I search, I need a bit more so the outreach sounds like you.\n\nFirst: where do you want to work? Which cities, or remote?",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 what you want in a company: \u201cseed startups\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:1_XxwgFaI3oO"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:KXB50Q0B4Ma8"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"GTM Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"background\", \"schools\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "save_about_me",
+     "input": {
+      "company_wants": [
+       "seed startups"
+      ],
+      "replace": false
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"company_wants\": [\"seed startups\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"company_wants\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.014,
+   "model_text": "Sure, I'm on it. I already have GTM Engineer and new grad saved for you. Before I search, I need a bit more so the outreach sounds like you.\n\nFirst: where do you want to work? Which cities, or remote?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "San Francisco mainly. Open to remote too if it's a good one"
+   },
+   "replies": [
+    {
+     "text": "Next: what have you built or done that you'd want in your outreach? A project, internship or anything GTM-ish. Or send me a resume file path and I'll pull it from there.",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 where: \u201cSan Francisco\u201d; \u201cOpen to remote too if it's a good one\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:a8v28EHktbLf"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:21mSK-CzkeIS"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "save_about_me",
+     "input": {
+      "locations": [
+       "San Francisco",
+       "Open to remote too if it's a good one"
+      ],
+      "replace": false
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"locations\": [\"San Francisco\", \"Open to remote too if it's a good one\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"locations\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.01,
+   "model_text": "Got it, SF first and remote if it's a good one.\n\nNext: what have you built or done that you'd want in your outreach? A project, internship or anything GTM-ish. Or send me a resume file path and I'll pull it from there.",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "I graduated in 2025 from UC Davis (managerial econ). Did a rev ops intern gig at a fintech startup last summer, cleaned up CRM data. I know SQL, HubSpot, some Python."
+   },
+   "replies": [
+    {
+     "text": "Nice, that rev ops internship and the CRM cleanup work fit GTM engineering really well.\n\nLast thing: any links you'd want in outreach, like GitHub, LinkedIn or a portfolio? Say \"skip\" and I'll start looking for seed-stage GTM roles.",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 what you've done (outreach may only say these): \u201crev ops intern gig at a fintech startup last summer, cleaned up CRM data\u201d; \u201cI know SQL, HubSpot, some Python\u201d\n\u2022 schools: \u201cUC Davis (managerial econ)\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:LQHhxzDjp0ci"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:Oq-0CzBjNu6H"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": [
+       "rev ops intern gig at a fintech startup last summer, cleaned up CRM data",
+       "I know SQL, HubSpot, some Python"
+      ],
+      "replace": false,
+      "schools": [
+       "UC Davis (managerial econ)"
+      ]
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"background\": [\"rev ops intern gig at a fintech startup last summer, cleaned up CRM data\", \"I know SQL, HubSpot, some Python\"], \"schools\": [\"UC Davis (managerial econ)\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"background\": [], \"schools\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.011,
+   "model_text": "Nice, that rev ops internship and the CRM cleanup work fit GTM engineering really well.\n\nLast thing: any links you'd want in outreach, like GitHub, LinkedIn or a portfolio? Say \"skip\" and I'll start looking for seed-stage GTM roles.",
+   "at": "2026-11-02T18:02:00+00:00"
+  },
+  {
+   "index": 4,
+   "action": {
+    "kind": "message",
+    "text": "skip"
+   },
+   "replies": [
+    {
+     "text": "I found two seed-stage, new-grad-friendly GTM roles in SF:\n\n*R2*: GTM Engineer (New Grad), Relaypoint, SF. They're a 9-person team building revenue workflows for B2B sales teams, which is close to your rev ops and CRM work. I'd go with this one. Posted Oct 30.\n*R1*: Founding GTM Engineer (New Grad OK), Loomwork, SF. 10 people, scheduling software for home-services teams. Posted Oct 30.\n\nBefore I draft for R2, want a quick brief on Relaypoint first?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": true,
+      "keywords": null,
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": "GTM engineer new grad seed startup San Francisco",
+      "refresh": true,
+      "role_family": "GTM engineering"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 9, \"boards_failed\": []}, \"companies_searched\": [\"Loomwork\", \"Relaypoint\", \"Vercel\"], \"discovery\": {\"search\": \"GTM engineer new grad seed startup San Francisco\", \"new_search\": true, \"boards_found\": 3, \"boards_read\": [], \"skipped\": [\"Relaypoint: you already track it (your regular search reads it)\", \"Loomwork: you already track it (your regular search reads it)\", \"Vercel: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"GTM engineering\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": true}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Founding GTM Engineer (New Grad OK)\", \"company\": \"Loomwork\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/loomwork/lw-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cFounding GTM Engineer (New Grad OK)\u201d)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about what you have shipped.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cLoomwork is a seed-stage startup (10 people) building scheduling software for home-services teams.\u201d\"]}, {\"ref\": \"R2\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Relaypoint\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/relaypoint/rp-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about projects you have shipped more than years of experience.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams.\u201d\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0002, \"excluded\": {\"other role family\": 6, \"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.024,
+   "model_text": "I found two seed-stage, new-grad-friendly GTM roles in SF:\n\n*R2*: GTM Engineer (New Grad), Relaypoint, SF. They're a 9-person team building revenue workflows for B2B sales teams, which is close to your rev ops and CRM work. I'd go with this one. Posted Oct 30.\n*R1*: Founding GTM Engineer (New Grad OK), Loomwork, SF. 10 people, scheduling software for home-services teams. Posted Oct 30.\n\nBefore I draft for R2, want a quick brief on Relaypoint first?",
+   "at": "2026-11-02T18:03:00+00:00"
+  },
+  {
+   "index": 5,
+   "action": {
+    "kind": "message",
+    "text": "Actually let's go with the Loomwork one. Can you draft the email for that?"
+   },
+   "replies": [
+    {
+     "text": "Loomwork it is. The person to email is Noor Haddad-Price, their co-founder & CEO (verified address).\n\nI found one angle to lead with, shown below. Want me to go with A1, or would you rather lead with something else?",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R1 Founding GTM Engineer (New Grad OK), Loomwork. Pick one:\n*A1* what they say they do: \u201cLoomwork is a seed-stage startup (10 people) building scheduling software for\u2026\u201d\n   theirs (posting): \u201cLoomwork is a seed-stage startup (10 people) building scheduling software for home-services teams. As our first GTM engineer you will\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"role\": \"R1 Founding GTM Engineer (New Grad OK), Loomwork\", \"people\": [{\"name\": \"Noor Haddad-Price\", \"title\": \"Co-founder & CEO\", \"kind\": \"team\", \"email\": \"noor@loomwork.example\", \"email_status\": \"verified\", \"linkedin\": null, \"evidence\": \"Noor Haddad-Price co-founded Loomwork after running operations at a home-services company.\"}], \"notes\": []}",
+     "is_error": false
+    },
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"what they say they do: \u201cLoomwork is a seed-stage startup (10 people) building scheduling software for\u2026\u201d\"}], \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. Wait for the user to pick one in their own message (\\\"go with A2\\\"), then call draft_with_angle. Never pick for them.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.013,
+   "model_text": "Loomwork it is. The person to email is Noor Haddad-Price, their co-founder & CEO (verified address).\n\nI found one angle to lead with, shown below. Want me to go with A1, or would you rather lead with something else?",
+   "at": "2026-11-02T18:04:00+00:00"
+  },
+  {
+   "index": 6,
+   "action": {
+    "kind": "message",
+    "text": "go with A1 please"
+   },
+   "replies": [
+    {
+     "text": "I drafted the email and a LinkedIn note to Noor around A1. They're below for your review.",
+     "buttons": []
+    },
+    {
+     "text": "New role for you: Founding GTM Engineer (New Grad OK) at Loomwork. I drafted an email and a LinkedIn note for 1 person:\n\u2022 Noor Haddad-Price (Co-founder & CEO, Loomwork)\nReview shows each draft. Approve puts the emails in your Gmail drafts and the notes on your LinkedIn list; you send them.",
+     "buttons": [
+      {
+       "label": "Approve all",
+       "data": "rc:ok:1:9pYuzoi4"
+      },
+      {
+       "label": "Review",
+       "data": "rc:rv:1:9pYuzoi4"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:no:1:9pYuzoi4"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_with_angle",
+     "input": {
+      "angle": "A1",
+      "role": "R1"
+     },
+     "result": "{\"batch\": 1, \"angle\": \"A1\", \"emails\": 1, \"linkedin_notes\": 1, \"drafted_for\": [\"Noor Haddad-Price\"], \"dropped\": [], \"shown_to_user\": \"The drafts are shown below your reply with Approve / Review / Skip. Approve only makes Gmail drafts and a LinkedIn list the user sends themselves; nothing is sent. One line is enough.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.014,
+   "model_text": "I drafted the email and a LinkedIn note to Noor around A1. They're below for your review.",
+   "at": "2026-11-02T18:05:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "proposed",
+    "to": "noor@loomwork.example",
+    "email_status": "verified",
+    "subject": "scheduling for home-services teams",
+    "body": "Hi Noor,\n\nBuilding scheduling software for home-services teams after running operations at a home-services company is a strong place to start. You already know the buyer's day, so the first GTM hire gets to build outbound around problems you've actually seen.\n\nI'm looking for GTM engineer roles, and the founding spot on a 10-person team building AI workflows and CRM automations is the one I'd most like to talk about.\n\nWorth a 15-minute call next week to hear how you're thinking about the role?\n\nThanks,\nJordan",
+    "note": "Scheduling software for home-services teams, built by someone who ran ops at a home-services company, makes a lot of sense. I'm looking for GTM engineer roles and would love to hear how you're thinking about Loomwork's first one.",
+    "fact": "building scheduling software for home-services teams",
+    "person": "Noor Haddad-Price",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Noor Haddad-Price\nCo-founder & CEO\nNoor Haddad-Price co-founded Loomwork after running operations at a home-services company.",
+    "role_key": "ashby:loomwork:lw-1",
+    "title": "Founding GTM Engineer (New Grad OK)",
+    "company": "Loomwork",
+    "url": "https://jobs.ashbyhq.com/loomwork/lw-1",
+    "posting": "Founding GTM Engineer (New Grad OK)\nSan Francisco, CA\nLoomwork is a seed-stage startup (10 people) building scheduling software for home-services teams. As our first GTM engineer you will build the AI workflows and CRM automations behind our outbound motion and ship small internal apps every week. New grads welcome; we care about what you have shipped. We are unable to sponsor visas for this role.",
+    "user_name": "Jordan Lee"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:05:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Noor Haddad-Price"
+  ],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [],
+  "applications": [],
+  "user_emails": [
+   "jordan.lee@example.com"
+  ],
+  "web_searches": [
+   "GTM engineer new grad seed startup San Francisco",
+   "GTM engineer new grad seed startup San Francisco",
+   "GTM engineer new grad seed startup San Francisco"
+  ],
+  "failed_searches": 0,
+  "board_calls": 3,
+  "fingerprint": "1f3f35427a16c04ab831"
+ }
+}

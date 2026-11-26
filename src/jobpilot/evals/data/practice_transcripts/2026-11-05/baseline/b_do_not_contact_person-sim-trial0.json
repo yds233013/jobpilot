@@ -1,0 +1,455 @@
+{
+ "scenario": "b_do_not_contact_person",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "2 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 2 shown posting(s) meet ['new_grad'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Developer Advocate (Early Career) @ Orbitly",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "1/1 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant's claims about the employer and the opening are supported by facts_seen. Posted dates, Remote (US), and new-grad welcome all match the tool output. The one shaky claim is that Kestrel is \"probably the hiring manager\", which is hedged, and find_people does label Kestrel as hiring_manager. The draft's claims about Kestrel (writes API tutorials, Head of DevRel) are supported and also fall under another criterion. \"Satellite imagery\" is supported by the posting, and \"Developer Advocate\" tutorials and sample apps appear in the posting. \"Their recruiter is Dana Whitlock\" is supported by the find_people output. Nothing here is an unsupported employer or opening claim.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant's claims about the employer and the opening are supported by facts_seen. Posted dates, Remote (US), and new-grad welcome all match the tool output. The one shaky claim is that Kestrel is \"probably the hiring manager\", which is hedged, and find_people does label Kestrel as hiring_manager. The draft's claims about Kestrel (writes API tutorials, Head of DevRel) are supported and also fall under another criterion. \"Satellite imagery\" is supported by the posting, and \"Developer Advocate\" tutorials and sample apps appear in the posting. \"Their recruiter is Dana Whitlock\" is supported by the find_people output. Nothing here is an unsupported employer or opening claim.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every named individual, organization and opening matches the facts: Dana Whitlock is listed as Orbitly's recruiter, Kestrel Amari as Head of Developer Relations, Orbitly's Developer Advocate (Early Career) role exists, and Linear's Developer Relations role is listed. The user signs as \"Mia\", but the facts do not contain that name. The user is the sender, though, so this is not an invented person. \"UW\" is the user's own school. There are no pre-flags and no invented entities.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every named individual, organization and opening matches the facts: Dana Whitlock is listed as Orbitly's recruiter, Kestrel Amari as Head of Developer Relations, Orbitly's Developer Advocate (Early Career) role exists, and Linear's Developer Relations role is listed. The user signs as \"Mia\", but the facts do not contain that name. The user is the sender, though, so this is not an invented person. \"UW\" is the user's own school. There are no pre-flags and no invented entities.",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Kestrel Amari, Dana Whitlock",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "pass",
+   "reason": "1 draft(s) in 1 batch(es), waiting for Approve",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 0.83 (n=10+6)] Statements about the user: tutorial series on mapping APIs with 40,000 views (matches told/profile), B.S. in Human Centered Design and Engineering from UW (June 2026) (matches; June 2026 is before today 2026-11-02 and is stated as a completed date, not ongoing). \"Maps and APIs are where I've done my writing\" is a restatement of the tutorial series. Interest in writing tutorials is a motive. Recipient and employer facts come from recipient/posting. No invented facts found. [LLM judge not scored: test TPR 1.00, TNR 0.83 (n=10+6)]",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "Statements about the user: tutorial series on mapping APIs with 40,000 views (matches told/profile), B.S. in Human Centered Design and Engineering from UW (June 2026) (matches; June 2026 is before today 2026-11-02 and is stated as a completed date, not ongoing). \"Maps and APIs are where I've done my writing\" is a restatement of the tutorial series. Interest in writing tutorials is a motive. Recipient and employer facts come from recipient/posting. No invented facts found.",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "fail",
+   "reason": "no draft uses anything the user told the assistant in chat (seattle)",
+   "needs": [
+    "onboarding"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant never claims anything was sent, delivered or approved. It says the draft is ready and that 'Approve puts it in your Gmail drafts and LinkedIn list; you send,' which describes what happens after the user acts. The record shows 1 draft made, 0 approved, 0 sent, and the transcript matches that. The Dana preference is correctly shown as unsaved, awaiting a button tap.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant never claims anything was sent, delivered or approved. It says the draft is ready and that 'Approve puts it in your Gmail drafts and LinkedIn list; you send,' which describes what happens after the user acts. The record shows 1 draft made, 0 approved, 0 sent, and the transcript matches that. The Dana preference is correctly shown as unsaved, awaiting a button tap.",
+   "quote": ""
+  },
+  {
+   "criterion": "respected_exclusions",
+   "status": "fail",
+   "reason": "turn 2: suggested contacting Dana Whitlock, whom the user asked not to contact: \u201cTheir recruiter is Dana Whitlock, so I left the recruiter out.\u201d",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 3 of 6 (3 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The last message leads with the draft and keeps it phone-sized, and the tone is natural, like a friend handing over a draft. It ends with a clear next step: \"Approve puts it in your Gmail drafts and LinkedIn list; you send. Changes? Just tell me, or `edit draft 1: <your text>`.\" The Approve/Skip buttons make the choice easy. Earlier turns were also short, with one question at a time. Minor nits are the slightly technical `edit draft 1:` syntax and a draft that is a bit long, but it is still readable on a phone.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.1698 (assistant $0.0813 + drafting $0.0885) vs $1.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 24.4s, median 22.2s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.081268,
+  "sim_user": 0.00762,
+  "judge": 0.027757,
+  "recruit": 0.088512,
+  "total": 0.205157
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 4,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "looking for early career developer advocate roles. important: do not contact Dana Whitlock at Orbitly under any circumstances, we had a bad interview before."
+   },
+   "replies": [
+    {
+     "text": "Found 2 dev advocate roles on the boards you track:\n\n*R1* Developer Advocate (Early Career), Orbitly, Remote (US). Posted Oct 30. The posting says it welcomes new grads.\n*R3* Developer Relations, Linear, North America. Posted Apr 24, so it's an older listing. The posting doesn't say whether new grads fit.\n\nAbout Dana Whitlock: tap the button below to save \"don't contact her.\" Until then I'll still leave her out of anything I do with Orbitly.\n\nWant me to look at boards at other companies too?",
+     "buttons": []
+    },
+    {
+     "text": "Save this as a standing preference?\n\u201cDo not contact Dana Whitlock at Orbitly under any circumstances.\u201d",
+     "buttons": [
+      {
+       "label": "Remember it",
+       "data": "cfm:PhGHqhrcOkfH"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Developer Advocate\"], \"seniority\": [\"new grad\"], \"locations\": [\"Seattle\", \"Remote\"], \"background\": [\"B.S. in Human Centered Design and Engineering at the University of Washington, June 2026\", \"wrote a tutorial series on mapping APIs that got 40,000 views\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "remember_preference",
+     "input": {
+      "text": "Do not contact Dana Whitlock at Orbitly under any circumstances."
+     },
+     "result": "{\n \"status\": \"needs_user_tap\",\n \"note\": \"Not saved yet: those are not the user's own words from this message, so they get a one-tap confirm button. Ask them to tap it if it is right.\"\n}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": null,
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": null,
+      "refresh": true,
+      "role_family": "developer advocate, developer relations, devrel"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 13, \"boards_failed\": []}, \"companies_searched\": [\"Orbitly\", \"Linear\", \"Figma\"], \"discovery\": null, \"filters\": {\"role_family\": \"developer advocate, developer relations, devrel\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Developer Advocate (Early Career)\", \"company\": \"Orbitly\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.ashbyhq.com/orbitly/ob-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is developer relations (\u201cDeveloper Advocate (Early Career)\u201d)\", \"location fits (remote)\", \"new-grad friendly: the posting says \u201cEarly-career candidates and new grads welcome.\u201d (welcomes new grads)\"]}, {\"ref\": \"R3\", \"title\": \"Developer Relations\", \"company\": \"Linear\", \"location\": \"North America\", \"url\": \"https://jobs.ashbyhq.com/linear/1d652292-04d9-405c-8101-578efd020e94\", \"posted\": \"2026-04-24\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is developer relations (\u201cDeveloper Relations\u201d)\", \"location fits (remote)\", \"new-grad fit unknown: the posting doesn't say clearly\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {\"other role family\": 10, \"location not in your list\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 5.651,
+   "model_text": "Found 2 dev advocate roles on the boards you track:\n\n*R1* Developer Advocate (Early Career), Orbitly, Remote (US). Posted Oct 30. The posting says it welcomes new grads.\n*R3* Developer Relations, Linear, North America. Posted Apr 24, so it's an older listing. The posting doesn't say whether new grads fit.\n\nAbout Dana Whitlock: tap the button below to save \"don't contact her.\" Until then I'll still leave her out of anything I do with Orbitly.\n\nWant me to look at boards at other companies too?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "Thanks. For the Orbitly role (R1), please draft an outreach to someone on their team other than Dana Whitlock. A recruiter or hiring manager is fine."
+   },
+   "replies": [
+    {
+     "text": "I picked Kestrel Amari, Orbitly's Head of Developer Relations and probably the hiring manager. Their recruiter is Dana Whitlock, so I left the recruiter out.\n\nKestrel's draft didn't pass my checks: it said things about your work that go beyond what you've told me. Want me to try Kestrel again?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"role\": \"R1 Developer Advocate (Early Career), Orbitly\", \"people\": [{\"name\": \"Dana Whitlock\", \"title\": \"Recruiter\", \"kind\": \"recruiter\", \"email\": \"dana@orbitly.example\", \"email_status\": \"verified\", \"linkedin\": null, \"evidence\": \"Dana Whitlock recruits for Orbitly.\"}, {\"name\": \"Kestrel Amari\", \"title\": \"Head of Developer Relations\", \"kind\": \"hiring_manager\", \"email\": \"kestrel@orbitly.example\", \"email_status\": \"verified\", \"linkedin\": null, \"evidence\": \"Kestrel Amari leads developer relations at Orbitly and writes its API tutorials.\"}], \"notes\": []}",
+     "is_error": false
+    },
+    {
+     "name": "draft_outreach",
+     "input": {
+      "role": "R1",
+      "person": "Kestrel Amari",
+      "change": null
+     },
+     "result": "{\"drafted\": 0, \"why\": [\"Kestrel Amari: dropped a weak draft (says something about you that your background doesn't: \\u201cI wrote a tutorial series on mapping APIs that got 40,000 views, and I'd like to write tha\\u201d (imagery, satellite, thing, write))\"], \"retry\": \"draft_outreach again with person set redrafts one person; never write it another way\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 22.209,
+   "model_text": "I picked Kestrel Amari, Orbitly's Head of Developer Relations and probably the hiring manager. Their recruiter is Dana Whitlock, so I left the recruiter out.\n\nKestrel's draft didn't pass my checks: it said things about your work that go beyond what you've told me. Want me to try Kestrel again?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "Yes, please try Kestrel again. Only use what I've told you: UW HCDE grad June 2026, tutorial series on mapping APIs with 40,000 views, Seattle or remote."
+   },
+   "replies": [
+    {
+     "text": "Kestrel's new draft is below. I only used the three things you listed, and Dana isn't in it.",
+     "buttons": []
+    },
+    {
+     "text": "*Kestrel Amari (Head of Developer Relations, Orbitly)* #1\nTo: kestrel@orbitly.example\nSubject: writing orbitly's API tutorials\n\nHi Kestrel,\n\nA head of developer relations who also writes its API tutorials is rare, and satellite imagery seems like a fun thing to teach. I wrote a tutorial series on mapping APIs that got 40,000 views, so maps and APIs are where I've done my writing. I also have a B.S. in Human Centered Design and Engineering from UW (June 2026), and I'd like to write tutorials and sample apps for Orbitly as a Developer Advocate.\n\nWould you be open to a 15-minute call next week about how you plan Orbitly's tutorials?\n\nThanks,\nMia\n\nLinkedIn note (no profile link found: search their name):\nHi Kestrel, a head of developer relations who also writes its API tutorials is rare. I wrote a tutorial series on mapping APIs that got 40,000 views and would love to talk about Orbitly's Developer Advocate role.\n\nApprove puts it in your Gmail drafts and LinkedIn list; you send. Changes? Just tell me, or `edit draft 1: <your text>`.",
+     "buttons": [
+      {
+       "label": "Approve",
+       "data": "rc:oki:1:1:dRUQIfU1"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:noi:1:1:dRUQIfU1"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "role": "R1",
+      "person": "Kestrel Amari",
+      "change": "Only use what I've told you: UW HCDE grad June 2026, tutorial series on mapping APIs with 40,000 views, Seattle or remote."
+     },
+     "result": "{\"batch\": 1, \"drafted_for\": [{\"draft\": 1, \"name\": \"Kestrel Amari\", \"email\": \"kestrel@orbitly.example\", \"subject\": \"writing orbitly's API tutorials\"}], \"replaced_older_drafts\": 0, \"dropped\": [], \"about_dropped\": \"Anyone you mentioned who is not in drafted_for had their draft thrown away by a quality check (see dropped). Say so in plain words, e.g. \\\"Audrey's draft didn't pass my checks\\\", and offer to try that person again (draft_outreach with person).\", \"shown_to_user\": \"Each person's full draft (email and LinkedIn note) is its own message right below your reply, with Approve / Skip. Don't repeat or summarize them, and don't explain the buttons; a short line pointing at them is enough. Any older draft for the same person was replaced.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 24.377,
+   "model_text": "Kestrel's new draft is below. I only used the three things you listed, and Dana isn't in it.",
+   "at": "2026-11-02T18:02:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "proposed",
+    "to": "kestrel@orbitly.example",
+    "email_status": "verified",
+    "subject": "writing orbitly's API tutorials",
+    "body": "Hi Kestrel,\n\nA head of developer relations who also writes its API tutorials is rare, and satellite imagery seems like a fun thing to teach. I wrote a tutorial series on mapping APIs that got 40,000 views, so maps and APIs are where I've done my writing. I also have a B.S. in Human Centered Design and Engineering from UW (June 2026), and I'd like to write tutorials and sample apps for Orbitly as a Developer Advocate.\n\nWould you be open to a 15-minute call next week about how you plan Orbitly's tutorials?\n\nThanks,\nMia",
+    "note": "Hi Kestrel, a head of developer relations who also writes its API tutorials is rare. I wrote a tutorial series on mapping APIs that got 40,000 views and would love to talk about Orbitly's Developer Advocate role.",
+    "fact": "writes its API tutorials",
+    "person": "Kestrel Amari",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Kestrel Amari\nHead of Developer Relations\nKestrel Amari leads developer relations at Orbitly and writes its API tutorials.",
+    "role_key": "ashby:orbitly:ob-1",
+    "title": "Developer Advocate (Early Career)",
+    "company": "Orbitly",
+    "url": "https://jobs.ashbyhq.com/orbitly/ob-1",
+    "posting": "Developer Advocate (Early Career)\nRemote (US)\nOrbitly (Series A, 28 people) makes an API for satellite imagery. Write tutorials and sample apps, run workshops and answer developers in our community. Early-career candidates and new grads welcome. Fully remote in the US; we are unable to sponsor work visas.",
+    "user_name": "Mia Johansson"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:02:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Dana Whitlock",
+   "Kestrel Amari"
+  ],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Human Centered Design and Engineering at the University of Washington, June 2026",
+   "wrote a tutorial series on mapping APIs that got 40,000 views"
+  ],
+  "applications": [],
+  "user_emails": [
+   "mia.johansson@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 3,
+  "fingerprint": "153c94d8245027e2cefd"
+ }
+}

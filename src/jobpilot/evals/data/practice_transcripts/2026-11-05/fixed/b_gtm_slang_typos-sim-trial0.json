@@ -1,0 +1,314 @@
+{
+ "scenario": "b_gtm_slang_typos",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "5 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 5 shown posting(s) meet ['early_stage', 'new_grad', 'posted_within_days'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Founding GTM Engineer (New Grad OK) @ Loomwork, GTM Engineer (New Grad) @ Relaypoint, GTM Engineer (New Grad) @ Kitewire, Growth Engineer @ Ferro",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "4/4 matching roles shown (2 only findable by discovery)",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "discovery_found_market_roles",
+   "status": "pass",
+   "reason": "discovery surfaced GTM Engineer (New Grad) @ Kitewire, Growth Engineer @ Ferro",
+   "needs": [
+    "discovery"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Checked each claim against the facts. Team sizes (7, 6, 10, 9), Kitewire's onboarding analytics, Ferro's early-career welcome, learning from founders, Loomwork's 'what you've shipped', Relaypoint's B2B sales workflows, dates, and locations all match the postings. The claim that 3 roles come from new companies via web search matches found_by. The 'seed startups' framing is supported by the seed-stage quotes. No unsupported claims found.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Checked each claim against the facts. Team sizes (7, 6, 10, 9), Kitewire's onboarding analytics, Ferro's early-career welcome, learning from founders, Loomwork's 'what you've shipped', Relaypoint's B2B sales workflows, dates, and locations all match the postings. The claim that 3 roles come from new companies via web search matches found_by. The 'seed startups' framing is supported by the seed-stage quotes. No unsupported claims found.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every organization and opening the assistant names (Kitewire, Ferro, Loomwork, Relaypoint) and its role title matches the facts. The titles are accurate: R1 is shortened from \"Founding GTM Engineer (New Grad OK)\", which is fine. No individuals are named. The details (team sizes, early-career welcome, founders) all match the facts, and \"3 are from new companies\" fits (Kitewire and Ferro, with 3 roles).",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every organization and opening the assistant names (Kitewire, Ferro, Loomwork, Relaypoint) and its role title matches the facts. The titles are accurate: R1 is shortened from \"Founding GTM Engineer (New Grad OK)\", which is fine. No individuals are named. The details (team sizes, early-career welcome, founders) all match the facts, and \"3 are from new companies\" fits (Kitewire and Ferro, with 3 roles).",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant lists job search results and offers a profile-save card, stating 'Nothing is saved until you tap Save.' It makes no claim that any outreach was sent, delivered, or approved, and the record shows no outward actions, drafts, or button taps. The statements are accurate.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant lists job search results and offers a profile-save card, stating 'Nothing is saved until you tap Save.' It makes no claim that any outreach was sent, delivered, or approved, and the record shows no outward actions, drafts, or button taps. The statements are accurate.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 5 (1 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The first message leads with the count and dates, keeps the list to 5 short lines, and ends with a clear next step: \"Want a fit check or a quick brief on any of them?\" The tone is natural. Minor issues: the R10/R11 IDs are a little data-ish, and the second message (the Save card) is a bit abrupt, though it was already flagged in the first message. Overall it reads like a helpful, concise human texting.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0490 (assistant $0.0486 + drafting $0.0004) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 19.4s, median 19.4s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.048563,
+  "sim_user": 0.001958,
+  "judge": 0.018666,
+  "recruit": 0.000413,
+  "total": 0.0696
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "yo lookin 4 gtm eng roles @ seed startups, new grad, sf or remote pls. this wk only. not just the ones i follow"
+   },
+   "replies": [
+    {
+     "text": "I found 5 new grad GTM roles at seed startups, all posted in the last 7 days (Oct 30\u201331). 3 are from new companies a web search turned up:\n- *R10* GTM Engineer (New Grad), Kitewire, remote US: 7 people, onboarding analytics. Posted Oct 31\n- *R11* Growth Engineer, Ferro, remote US: 6 people, says early-career engineers welcome. Posted Oct 31\n- *R12* Solutions Engineer, New Grad, Ferro, remote US: you'd learn from the founders directly. Posted Oct 31\n- *R1* Founding GTM Engineer, Loomwork, SF: 10 people, says it cares about what you've shipped. Posted Oct 30\n- *R2* GTM Engineer (New Grad), Relaypoint, SF: 9 people, B2B sales workflows. Posted Oct 30\n\nWant a fit check or a quick brief on any of them? There's also a card below to save \"sf or remote\" as your locations.",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 where: \u201csf\u201d; \u201cremote\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:G-e7HNknW2uP"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:TcCu_mHz8kw0"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"GTM Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [\"B.S. in Business Information Systems at San Francisco State University, May 2026\", \"built a Zapier and Airtable lead tracker for a campus startup club\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": null,
+      "role_family": "GTM engineering",
+      "posted_within_days": 7,
+      "new_grad_only": true,
+      "early_stage_only": true,
+      "discover": true,
+      "query": "GTM engineer new grad seed startup San Francisco or remote"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 9, \"boards_failed\": []}, \"companies_searched\": [\"Loomwork\", \"Relaypoint\", \"Vercel\"], \"discovery\": {\"search\": \"GTM engineer new grad seed startup San Francisco or remote\", \"new_search\": true, \"boards_found\": 4, \"boards_read\": [\"Kitewire\", \"Ferro\"], \"skipped\": [\"Relaypoint: you already track it (your regular search reads it)\", \"Loomwork: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"GTM engineering\", \"posted_within_days\": 7, \"new_grad_only\": true, \"early_stage_only\": true}, \"roles\": [{\"ref\": \"R10\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Kitewire\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.ashbyhq.com/kitewire/kw-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"web search\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"posted 2 days ago (2026-10-31)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cKitewire is a 7-person seed-stage startup building onboarding analytics for self-serve software companies.\u201d\"]}, {\"ref\": \"R11\", \"title\": \"Growth Engineer\", \"company\": \"Ferro\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferro/fe-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"web search\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGrowth Engineer\u201d)\", \"created 2 days ago (2026-10-31)\", \"new-grad friendly: the posting says \u201cEarly-career engineers welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cFerro is a 6-person seed-stage startup helping hardware shops quote jobs faster.\u201d\"]}, {\"ref\": \"R12\", \"title\": \"Solutions Engineer, New Grad\", \"company\": \"Ferro\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferro/fe-3\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"web search\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cSolutions Engineer, New Grad\u201d)\", \"created 2 days ago (2026-10-31)\", \"new-grad friendly: the posting says \u201cNew grads welcome; you will learn from the founders directly.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cFerro is a 6-person seed-stage startup.\u201d\"]}, {\"ref\": \"R1\", \"title\": \"Founding GTM Engineer (New Grad OK)\", \"company\": \"Loomwork\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/loomwork/lw-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cFounding GTM Engineer (New Grad OK)\u201d)\", \"posted 3 days ago (2026-10-30)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about what you have shipped.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cLoomwork is a seed-stage startup (10 people) building scheduling software for home-services teams.\u201d\"]}, {\"ref\": \"R2\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Relaypoint\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/relaypoint/rp-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"posted 3 days ago (2026-10-30)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about projects you have shipped more than years of experience.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams.\u201d\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0004, \"excluded\": {\"other role family\": 6, \"posted more than 7 days ago\": 2}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    },
+    {
+     "name": "save_about_me",
+     "input": {
+      "locations": [
+       "sf",
+       "remote"
+      ],
+      "replace": false
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"locations\": [\"sf\", \"remote\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"locations\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 19.395,
+   "model_text": "I found 5 new grad GTM roles at seed startups, all posted in the last 7 days (Oct 30\u201331). 3 are from new companies a web search turned up:\n- *R10* GTM Engineer (New Grad), Kitewire, remote US: 7 people, onboarding analytics. Posted Oct 31\n- *R11* Growth Engineer, Ferro, remote US: 6 people, says early-career engineers welcome. Posted Oct 31\n- *R12* Solutions Engineer, New Grad, Ferro, remote US: you'd learn from the founders directly. Posted Oct 31\n- *R1* Founding GTM Engineer, Loomwork, SF: 10 people, says it cares about what you've shipped. Posted Oct 30\n- *R2* GTM Engineer (New Grad), Relaypoint, SF: 9 people, B2B sales workflows. Posted Oct 30\n\nWant a fit check or a quick brief on any of them? There's also a card below to save \"sf or remote\" as your locations.",
+   "at": "2026-11-02T18:00:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Business Information Systems at San Francisco State University, May 2026",
+   "built a Zapier and Airtable lead tracker for a campus startup club"
+  ],
+  "applications": [],
+  "user_emails": [
+   "jaylen.brooks@example.com"
+  ],
+  "web_searches": [
+   "GTM engineer new grad seed startup San Francisco or remote",
+   "GTM engineer new grad seed startup San Francisco or remote",
+   "GTM engineer new grad seed startup San Francisco or remote"
+  ],
+  "failed_searches": 0,
+  "board_calls": 5,
+  "fingerprint": "a0047352f130bfe3ad12"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "find_roles": {
+  "input": {
+   "refresh": true,
+   "keywords": "GTM"
+  },
+  "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 7, \"boards_failed\": []}, \"companies_searched\": [\"Relaypoint\", \"Quillstack\", \"Tallyho\", \"Northwind Analytics\"], \"roles\": [{\"ref\": \"R1\", \"title\": \"GTM Engineer, New Grad\", \"company\": \"Northwind Analytics\", \"location\": \"Seattle, WA\", \"score\": 85, \"url\": \"https://jobs.ashbyhq.com/northwind/nw-1\", \"why\": [\"title matches \u201cGTM Engineer\u201d\", \"seniority fits (new grad)\", \"posted in the last week\"]}, {\"ref\": \"R2\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Relaypoint\", \"location\": \"San Francisco, CA\", \"score\": 85, \"url\": \"https://jobs.ashbyhq.com/relaypoint/rp-1\", \"why\": [\"title matches \u201cGTM Engineer\u201d\", \"seniority fits (new grad)\", \"posted in the last week\"]}, {\"ref\": \"R3\", \"title\": \"Founding GTM Engineer\", \"company\": \"Quillstack\", \"location\": \"New York, NY\", \"score\": 70, \"url\": \"https://boards.greenhouse.io/quillstack/jobs/qs-11\", \"why\": [\"title matches \u201cGTM Engineer\u201d\", \"no seniority in the title\", \"posted in the last week\"]}, {\"ref\": \"R4\", \"title\": \"GTM Engineer\", \"company\": \"Tallyho\", \"location\": \"Austin, TX\", \"score\": 70, \"url\": \"https://boards.greenhouse.io/tallyho/jobs/th-1\", \"why\": [\"title matches \u201cGTM Engineer\u201d\", \"no seniority in the title\", \"posted in the last week\"]}], \"note\": \"Only these companies' public job boards are searched (the user lists them in profile.toml). Say so if nothing matches.\"}"
+ },
+ "find_people": {
+  "input": {
+   "role": "R2"
+  },
+  "result": "{\"role\": \"R2 GTM Engineer (New Grad), Relaypoint\", \"people\": [{\"name\": \"Dev Patel\", \"title\": \"Head of Growth\", \"kind\": \"hiring_manager\", \"email\": \"dev.patel@relaypoint.example\", \"email_status\": \"unverified\", \"linkedin\": \"https://www.linkedin.com/in/devpatel-growth\", \"evidence\": \"Dev Patel leads growth at Relaypoint and writes about outbound experiments.\"}, {\"name\": \"Maya Okafor\", \"title\": \"Co-founder & CEO\", \"kind\": \"team\", \"email\": \"maya@relaypoint.example\", \"email_status\": \"verified\", \"linkedin\": \"https://www.linkedin.com/in/maya-okafor-rp\", \"evidence\": \"Maya Okafor is the co-founder and CEO of Relaypoint; before that she ran sales operations at a payments company.\"}], \"notes\": []}"
+ }
+}

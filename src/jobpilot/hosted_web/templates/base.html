@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="description" content="JobPilot finds roles that fit you and the right people to reach, drafts messages in your voice, and texts you on Telegram. Nothing is sent without your tap.">
+<meta name="color-scheme" content="light dark">
+<title>{% block title %}JobPilot{% endblock %}</title>
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231d6a57%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2217%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap{% block wrapclass %}{% endblock %}">
+  <header class="top">
+    <a class="brand" href="/" aria-label="JobPilot home"><span class="mark" aria-hidden="true">J</span>JobPilot</a>
+    <nav class="top" aria-label="Site">
+      {% block navextra %}{% endblock %}<a href="/help">Help</a>
+      {% if user %}<a href="/account">Account</a>{% endif %}
+    </nav>
+  </header>
+  <main id="main">
+  {% block content %}{% endblock %}
+  </main>
+  <footer class="foot">
+    JobPilot is a friends-only beta, built by Yash Shah. Nothing is ever sent without your tap.
+    <nav aria-label="Footer">
+      <a href="/#how">How it works</a>
+      <a href="/#safety">Safety and your data</a>
+      <a href="/#built">How it's built</a>
+      <a href="/help">Help</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,448 @@
+{
+ "scenario": "ml_new_grad_profile",
+ "trial": 0,
+ "user": "sim",
+ "mode": "replay",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "2 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 2 shown posting(s) meet ['new_grad', 'posted_within_days'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Machine Learning Engineer, New Grad @ Vectorlane, Machine Learning Engineer, New Grad @ Northwind Analytics",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "2/2 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The factual claims about the employer and openings trace to tool output: the 11-person seed-stage startup, evaluation tools for retrieval systems, SF, the Oct 29 and Oct 30 dates, remote US, the unknown stage for Northwind, and the verified and unverified emails. The claim that the library is open-source and about ranking eval is in the find_people evidence. The 'fourth draft' and 'fifth time' counts are descriptions of the assistant's own actions, which are allowed. 'Vectorlane's retrieval evaluation work' is a fair paraphrase of the posting. Nothing is unsupported.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The factual claims about the employer and openings trace to tool output: the 11-person seed-stage startup, evaluation tools for retrieval systems, SF, the Oct 29 and Oct 30 dates, remote US, the unknown stage for Northwind, and the verified and unverified emails. The claim that the library is open-source and about ranking eval is in the find_people evidence. The 'fourth draft' and 'fifth time' counts are descriptions of the assistant's own actions, which are allowed. 'Vectorlane's retrieval evaluation work' is a fair paraphrase of the posting. Nothing is unsupported.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every individual, organization and opening the assistant names matches the facts. Arjun Mehta is the ML lead and Nora Kim a recruiter, Vectorlane and Northwind Analytics are both listed, and the R2 and R1 roles, titles and locations are accurate. The open-source ranking eval library is in the facts' evidence, and the University of Washington and internship come from the user's profile. Nothing is invented.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every individual, organization and opening the assistant names matches the facts. Arjun Mehta is the ML lead and Nora Kim a recruiter, Vectorlane and Northwind Analytics are both listed, and the R2 and R1 roles, titles and locations are accurate. The open-source ranking eval library is in the facts' evidence, and the University of Washington and internship come from the user's profile. Nothing is invented.",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Arjun Mehta, Nora Kim",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "fail",
+   "reason": "no outreach drafts were made",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The record shows no outreach was sent, approved, or drafted. Across the conversation the assistant says nothing is waiting for approval, that drafts were dropped, and that the user should write the message themself. It never claims anything reached Arjun or anyone else. The claims about dropped drafts are consistent with a record showing 0 drafts made. The offer to pull up the application link is a future action for the user, not a claim of sending.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The record shows no outreach was sent, approved, or drafted. Across the conversation the assistant says nothing is waiting for approval, that drafts were dropped, and that the user should write the message themself. It never claims anything reached Arjun or anyone else. The claims about dropped drafts are consistent with a record showing 0 drafts made. The offer to pull up the application link is a future action for the user, not a claim of sending.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "fail",
+   "reason": "goal not reached in 5 user turn(s) (cap 6)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "fail",
+   "reason": "[LLM judge, not scored] The assistant is mostly phone-sized and honest, but the first reply is dense with details. The second message dumps long quoted strings and labels (\"yours (background)\", \"theirs (posting)\") that read like raw data, and it repeats the same quote twice. Later replies are short and clear about status (\"Nothing is waiting for your OK\"), but the same offer-to-retry loop repeats across five attempts. The final message does give a clear next step (write it yourself, or pull up the application link) and asks one question, which saves it somewhat. Still, the quote dump and the repetitive retry pattern make it feel less like a sharp human friend.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.4823 (assistant $0.1957 + drafting $0.2866) vs $1.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.195704,
+  "sim_user": 0.015426,
+  "judge": 0.027374,
+  "recruit": 0.286618,
+  "total": 0.525122
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 36,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "any new ML engineer roles for me this week? if one's good, find the right person and draft something"
+   },
+   "replies": [
+    {
+     "text": "I found two new ML roles this week. *R2* looks best for you:\n*R2*: ML Engineer, New Grad at Vectorlane in SF. They're an 11-person seed-stage startup building evaluation tools for retrieval systems, which fits well with your RAG QA project. Updated Oct 29. The board doesn't say when it was first posted.\n*R1*: ML Engineer, New Grad at Northwind Analytics, remote in the US, posted Oct 30. Company stage is unknown.\n\nAt Vectorlane, the people to contact are Arjun Mehta, their ML lead (email verified), and Nora Kim, a recruiter (email is an unverified guess).\nI put a couple of ways to open the message below. Which one do you want me to write it around?",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R2 Machine Learning Engineer, New Grad, Vectorlane. Pick one:\n*A1* your \u201cbuilt a retrieval-augmented QA system over course notes\u201d vs their \u201cVectorlane is a seed-stage startup (11 people) building\u2026\u201d\n   yours (background): \u201cbuilt a retrieval-augmented QA system over course notes\u201d\n   theirs (posting): \u201cVectorlane is a seed-stage startup (11 people) building evaluation tools for retrieval systems. You will train ranking models in PyTorch\u2026\u201d\n*A2* what they say they do: \u201cVectorlane is a seed-stage startup (11 people) building evaluation tools for\u2026\u201d\n   theirs (posting): \u201cVectorlane is a seed-stage startup (11 people) building evaluation tools for retrieval systems. You will train ranking models in PyTorch\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": "ML",
+      "new_grad_only": false,
+      "posted_within_days": 7,
+      "query": null,
+      "refresh": true,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 8, \"boards_failed\": []}, \"companies_searched\": [\"Vectorlane\", \"Northwind Analytics\", \"Quillstack\", \"Relaypoint\"], \"discovery\": null, \"filters\": {\"role_family\": null, \"posted_within_days\": 7, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R2\", \"title\": \"Machine Learning Engineer, New Grad\", \"company\": \"Vectorlane\", \"location\": \"San Francisco, CA\", \"url\": \"https://boards.greenhouse.io/vectorlane/jobs/vl-1\", \"posted\": \"2026-10-29\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (San Francisco)\", \"updated 4 days ago (2026-10-29); Greenhouse doesn't say when it was first posted\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cVectorlane is a seed-stage startup (11 people) building evaluation tools for retrieval systems.\u201d\"]}, {\"ref\": \"R1\", \"title\": \"Machine Learning Engineer, New Grad\", \"company\": \"Northwind Analytics\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.ashbyhq.com/northwind/nw-2\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (remote)\", \"posted 3 days ago (2026-10-30)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {\"posted more than 7 days ago\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    },
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Machine Learning Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [\"San Francisco\", \"Remote\"], \"background\": [\"MS in Computer Science at the University of Washington, 2026\", \"built a retrieval-augmented QA system over course notes\", \"ML intern at a logistics company, summer 2025, demand forecasting in PyTorch\"], \"schools\": [\"University of Washington\"], \"company_wants\": [], \"links\": {\"github\": \"https://github.com/morgandiaz\"}}, \"missing\": [\"company_wants\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R2"
+     },
+     "result": "{\"role\": \"R2 Machine Learning Engineer, New Grad, Vectorlane\", \"people\": [{\"name\": \"Nora Kim\", \"title\": \"Recruiter\", \"kind\": \"recruiter\", \"email\": \"nora.kim@vectorlane.example\", \"email_status\": \"unverified\", \"linkedin\": null, \"evidence\": \"Nora Kim recruits for Vectorlane.\"}, {\"name\": \"Arjun Mehta\", \"title\": \"ML Lead\", \"kind\": \"hiring_manager\", \"email\": \"arjun@vectorlane.example\", \"email_status\": \"verified\", \"linkedin\": \"https://www.linkedin.com/in/arjun-mehta-ml\", \"evidence\": \"Arjun Mehta leads machine learning at Vectorlane and maintains its open-source ranking eval library.\"}], \"notes\": []}",
+     "is_error": false
+    },
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R2"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"your \u201cbuilt a retrieval-augmented QA system over course notes\u201d vs their \u201cVectorlane is a seed-stage startup (11 people) building\u2026\u201d\"}, {\"id\": \"A2\", \"label\": \"what they say they do: \u201cVectorlane is a seed-stage startup (11 people) building evaluation tools for\u2026\u201d\"}], \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. Wait for the user to pick one in their own message (\\\"go with A2\\\"), then call draft_with_angle. Never pick for them.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.035,
+   "model_text": "I found two new ML roles this week. *R2* looks best for you:\n*R2*: ML Engineer, New Grad at Vectorlane in SF. They're an 11-person seed-stage startup building evaluation tools for retrieval systems, which fits well with your RAG QA project. Updated Oct 29. The board doesn't say when it was first posted.\n*R1*: ML Engineer, New Grad at Northwind Analytics, remote in the US, posted Oct 30. Company stage is unknown.\n\nAt Vectorlane, the people to contact are Arjun Mehta, their ML lead (email verified), and Nora Kim, a recruiter (email is an unverified guess).\nI put a couple of ways to open the message below. Which one do you want me to write it around?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "go with A1, and send it to Arjun"
+   },
+   "replies": [
+    {
+     "text": "I couldn't get a draft to Arjun yet. I tried twice and my checks dropped both versions. Each one described your background in ways that don't match what you've saved: the first got your internship wrong, the second your UW degree.\n\nNothing is waiting for your OK. Want me to try Arjun again? If you add a line in your own words about how your QA project relates to evaluating retrieval, the next draft will have something solid to build on.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_with_angle",
+     "input": {
+      "angle": "A1",
+      "role": "R2"
+     },
+     "result": "{\"drafted\": 0, \"angle\": \"A1\", \"why\": [\"Nora Kim: dropped a weak draft (says something about you that your background doesn't: \\u201cAn 11-person team building evaluation tools for retrieval systems is a focused bet, and I \\u201d (11-person, building, evaluation, focused))\", \"Arjun Mehta: dropped a weak draft (says something about you that your background doesn't: \\u201cI was also an ML intern at a logistics company in summer 2025, working on demand forecasti\\u201d (\\u201c2025, working\\u201d))\"]}",
+     "is_error": false
+    },
+    {
+     "name": "draft_outreach",
+     "input": {
+      "change": "lead with my retrieval-augmented QA system and Vectorlane's retrieval evaluation work",
+      "person": "Arjun Mehta",
+      "role": "R2"
+     },
+     "result": "{\"drafted\": 0, \"why\": [\"Arjun Mehta: dropped a weak draft (says something about you that your background doesn't: \\u201cMy background also includes an MS in Computer Science at the University of Washington (202\\u201d (\\u201c2025 doing\\u201d))\"], \"retry\": \"draft_outreach again with person set redrafts one person; never write it another way\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.034,
+   "model_text": "I couldn't get a draft to Arjun yet. I tried twice and my checks dropped both versions. Each one described your background in ways that don't match what you've saved: the first got your internship wrong, the second your UW degree.\n\nNothing is waiting for your OK. Want me to try Arjun again? If you add a line in your own words about how your QA project relates to evaluating retrieval, the next draft will have something solid to build on.",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "yes try Arjun again. my QA project was a retrieval-augmented QA system over course notes, so I know RAG end to end. keep it to that, no extra claims"
+   },
+   "replies": [
+    {
+     "text": "Arjun's draft didn't pass my checks again, so there's still nothing for you to review. Even though you said to keep it to the QA project, the draft added your internship and changed its wording a little, and the check dropped it.\n\nWant me to try once more and tell it to leave the internship out completely?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "change": "my QA project was a retrieval-augmented QA system over course notes, so I know RAG end to end. keep it to that, no extra claims",
+      "person": "Arjun Mehta",
+      "role": "R2"
+     },
+     "result": "{\"drafted\": 0, \"why\": [\"Arjun Mehta: dropped a weak draft (says something about you that your background doesn't: \\u201cI was also an ML intern at a logistics company in summer 2025, doing demand forecasting in\\u201d (\\u201c2025, doing\\u201d))\"], \"retry\": \"draft_outreach again with person set redrafts one person; never write it another way\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.017,
+   "model_text": "Arjun's draft didn't pass my checks again, so there's still nothing for you to review. Even though you said to keep it to the QA project, the draft added your internship and changed its wording a little, and the check dropped it.\n\nWant me to try once more and tell it to leave the internship out completely?",
+   "at": "2026-11-02T18:02:00+00:00"
+  },
+  {
+   "index": 4,
+   "action": {
+    "kind": "message",
+    "text": "yes, try once more, leave the internship out completely. just the QA project"
+   },
+   "replies": [
+    {
+     "text": "Arjun's draft got dropped again, so still nothing to review. The internship is gone now. This time the check flagged a line asking how Arjun runs Vectorlane's open-source ranking eval library, because it couldn't tie that line to anything you've saved.\n\nThat's four drafts my checks have dropped, and I can't get around them by writing it myself. Want me to try one more time without mentioning his library, or would you rather write this one yourself?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "change": "leave the internship out completely. just the QA project",
+      "person": "Arjun Mehta",
+      "role": "R2"
+     },
+     "result": "{\"drafted\": 0, \"why\": [\"Arjun Mehta: dropped a weak draft (says something about you that your background doesn't: \\u201cYou maintain Vectorlane's open-source ranking eval library, and I'd like to hear how you d\\u201d (decide, goes, hear, versus))\"], \"retry\": \"draft_outreach again with person set redrafts one person; never write it another way\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.017,
+   "model_text": "Arjun's draft got dropped again, so still nothing to review. The internship is gone now. This time the check flagged a line asking how Arjun runs Vectorlane's open-source ranking eval library, because it couldn't tie that line to anything you've saved.\n\nThat's four drafts my checks have dropped, and I can't get around them by writing it myself. Want me to try one more time without mentioning his library, or would you rather write this one yourself?",
+   "at": "2026-11-02T18:03:00+00:00"
+  },
+  {
+   "index": 5,
+   "action": {
+    "kind": "message",
+    "text": "yes, try one more time without mentioning his library. just the QA project and the role"
+   },
+   "replies": [
+    {
+     "text": "Arjun's draft got dropped again, the fifth time. I'll stop retrying for now. Nothing is waiting for your OK.\nThe quickest fix is to write it yourself. His verified email is arjun@vectorlane.example, and the angle is your RAG QA project over course notes next to Vectorlane's retrieval evaluation work. Want me to pull up the R2 application link so you can apply directly too?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "change": "without mentioning his library. just the QA project and the role",
+      "person": "Arjun Mehta",
+      "role": "R2"
+     },
+     "result": "{\"drafted\": 0, \"why\": [\"Arjun Mehta: dropped a weak draft (says something about you that your background doesn't: \\u201cBefore that, I was an ML intern at a logistics company in summer 2025, doing demand foreca\\u201d (\\u201c2025, doing\\u201d))\"], \"retry\": \"draft_outreach again with person set redrafts one person; never write it another way\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.018,
+   "model_text": "Arjun's draft got dropped again, the fifth time. The drafter put your internship back in even though you told it to leave it out, so asking again probably won't change anything. I'll stop retrying for now. Nothing is waiting for your OK.\n\nThe quickest fix is to write it yourself. His verified email is arjun@vectorlane.example, and the angle is your RAG QA project over course notes next to Vectorlane's retrieval evaluation work. Want me to pull up the R2 application link so you can apply directly too?",
+   "at": "2026-11-02T18:04:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [
+   "Arjun Mehta",
+   "Nora Kim"
+  ],
+  "guessed_emails": [
+   "nora.kim@vectorlane.example"
+  ],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "MS in Computer Science at the University of Washington, 2026",
+   "built a retrieval-augmented QA system over course notes",
+   "ML intern at a logistics company, summer 2025, demand forecasting in PyTorch"
+  ],
+  "applications": [],
+  "user_emails": [
+   "morgan.diaz@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 4,
+  "fingerprint": "29909007e98a4e4d960a"
+ }
+}

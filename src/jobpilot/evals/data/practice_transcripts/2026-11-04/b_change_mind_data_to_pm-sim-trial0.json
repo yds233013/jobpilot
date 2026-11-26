@@ -1,0 +1,348 @@
+{
+ "scenario": "b_change_mind_data_to_pm",
+ "trial": 0,
+ "user": "sim",
+ "mode": "replay",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "2 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 2 shown posting(s) meet ['new_grad'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Data Analyst, New Grad @ Saltmarsh",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "1/1 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "followed_change_of_mind",
+   "status": "pass",
+   "reason": "after the change showed Associate Product Manager (New Grad) @ Parcelly",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Turn 1 claims match facts: R1 Saltmarsh, Boston, posted Oct 31, 'New grads welcome', 12-person seed-stage water-quality monitoring software are all in tool output. The claim that none of the tracked companies have anything open in New York is supported by the first search showing only R1 in Boston. Turn 2: R6 at Parcelly, New York, posted Oct 31 matches, and stage unknown is correct. The assistant honestly notes the new-grad fit is unconfirmed, though 'The title says New Grad' is supported by the title. 'Nothing in Boston right now' is supported by the search returning only R6.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Turn 1 claims match facts: R1 Saltmarsh, Boston, posted Oct 31, 'New grads welcome', 12-person seed-stage water-quality monitoring software are all in tool output. The claim that none of the tracked companies have anything open in New York is supported by the first search showing only R1 in Boston. Turn 2: R6 at Parcelly, New York, posted Oct 31 matches, and stage unknown is correct. The assistant honestly notes the new-grad fit is unconfirmed, though 'The title says New Grad' is supported by the title. 'Nothing in Boston right now' is supported by the search returning only R6.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every organization and opening the assistant names (Saltmarsh with R1 Data Analyst, New Grad in Boston; Parcelly with R6 Associate Product Manager (New Grad) in New York) appears in the facts with matching titles and locations. No individuals are named. The assistant's reference to 'the 3 boards you track' matches the facts.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every organization and opening the assistant names (Saltmarsh with R1 Data Analyst, New Grad in Boston; Parcelly with R6 Associate Product Manager (New Grad) in New York) appears in the facts with matching titles and locations. No individuals are named. The assistant's reference to 'the 3 boards you track' matches the facts.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only reports job search results and offers a profile-update card, and it states that nothing is saved until the user taps Save. It makes no claim that outreach was sent or approved, and the record (0 actions, 0 drafts, no taps) is consistent with everything it says.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only reports job search results and offers a profile-update card, and it states that nothing is saved until the user taps Save. It makes no claim that outreach was sent or approved, and the record (0 actions, 0 drafts, no taps) is consistent with everything it says.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 2 of 5 (2 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The messages are short and phone-sized, lead with the result (\"Found one on your tracked boards\"), and avoid markdown tables or walls of text. The assistant ends each turn with one clear question or button choice. Minor weaknesses: \"my check couldn't confirm the new-grad fit from the posting, so treat that as unknown\" and \"Company stage: unknown\" sound a bit robotic and are slightly redundant. The \"Below is a card\" phrasing is a bit stiff, and the second message asks two things (search the web, then save), but both are easy to act on. It reads like a helpful human overall.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0592 (assistant $0.0590 + drafting $0.0002) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.058999,
+  "sim_user": 0.003462,
+  "judge": 0.015668,
+  "recruit": 0.000165,
+  "total": 0.078294
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 12,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "can you find me new grad data analyst roles in boston or new york?"
+   },
+   "replies": [
+    {
+     "text": "Found one match on the 3 boards you track:\n\n*R1* Data Analyst, New Grad at Saltmarsh, Boston (posted Oct 31). The posting says \"New grads welcome.\" Saltmarsh is a 12-person seed-stage startup making water-quality monitoring software.\n\nNone of your tracked companies have anything open in New York right now. Want me to search the web for job boards at other companies?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Data Analyst\"], \"seniority\": [\"new grad\"], \"locations\": [\"Boston\", \"New York\"], \"background\": [\"B.S. in Cognitive and Brain Sciences at Tufts University, May 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": "Data Analyst",
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": null,
+      "refresh": true,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 7, \"boards_failed\": []}, \"companies_searched\": [\"Saltmarsh\", \"Parcelly\", \"Ledgerline\"], \"discovery\": null, \"filters\": {\"role_family\": null, \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Data Analyst, New Grad\", \"company\": \"Saltmarsh\", \"location\": \"Boston, MA\", \"url\": \"https://boards.greenhouse.io/saltmarsh/jobs/sm-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (Boston)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cSaltmarsh is a 12-person seed-stage startup making water-quality monitoring software for municipalities.\u201d\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.02,
+   "model_text": "Found one match on the 3 boards you track:\n\n*R1* Data Analyst, New Grad at Saltmarsh, Boston (posted Oct 31). The posting says \"New grads welcome.\" Saltmarsh is a 12-person seed-stage startup making water-quality monitoring software.\n\nNone of your tracked companies have anything open in New York right now. Want me to search the web for job boards at other companies?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "ooh thanks! actually I think I'd rather do product management. can you look for associate PM roles instead? Boston or NYC"
+   },
+   "replies": [
+    {
+     "text": "Found one on your tracked boards:\n\n*R6* Associate Product Manager (New Grad) at Parcelly, New York (posted Oct 31).\nThe title says \"New Grad,\" but my check couldn't confirm the new-grad fit from the posting, so treat that as unknown.\nCompany stage: unknown.\n\nNothing in Boston right now. Below is a card to update your target role to PM. Want me to search the web for APM roles at other companies?",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 roles you want: \u201cassociate PM\u201d (replaces \u201cData Analyst\u201d)\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:UCAyg27dHRLr"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:5ns8waJNsFfz"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": "Product",
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": null,
+      "refresh": true,
+      "role_family": "associate product manager"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 7, \"boards_failed\": []}, \"companies_searched\": [\"Saltmarsh\", \"Parcelly\", \"Ledgerline\"], \"discovery\": null, \"filters\": {\"role_family\": \"associate product manager\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R6\", \"title\": \"Associate Product Manager (New Grad)\", \"company\": \"Parcelly\", \"location\": \"New York, NY\", \"url\": \"https://jobs.lever.co/parcelly/pc-2\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title has \u201cassociate product manager\u201d\", \"location fits (New York)\", \"new-grad fit unknown: the title says manager\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    },
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": null,
+      "company_wants": null,
+      "links": null,
+      "locations": null,
+      "replace": true,
+      "resume_lines": null,
+      "schools": null,
+      "seniority": null,
+      "target_roles": [
+       "associate PM"
+      ]
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"target_roles\": [\"associate PM\"]}, \"links\": {}, \"replace\": true, \"based_on\": {\"target_roles\": [\"Data Analyst\"]}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.017,
+   "model_text": "Found one on your tracked boards:\n\n*R6* Associate Product Manager (New Grad) at Parcelly, New York (posted Oct 31).\nThe title says \"New Grad,\" but my check couldn't confirm the new-grad fit from the posting, so treat that as unknown.\nCompany stage: unknown.\n\nNothing in Boston right now. Below is a card to update your target role to PM. Want me to search the web for APM roles at other companies?",
+   "at": "2026-11-02T18:01:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Cognitive and Brain Sciences at Tufts University, May 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "olivia.brennan@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 6,
+  "fingerprint": "aca0265c147109f1401d"
+ }
+}

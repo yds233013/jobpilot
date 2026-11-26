@@ -1,0 +1,100 @@
+[
+ {
+  "version": "horizon-grader-v2",
+  "journey": "gtm_startups",
+  "arm": "plan_note",
+  "trial": 0,
+  "invalid": null,
+  "complete": false,
+  "passed": 11,
+  "scored": 13,
+  "grades": [
+   {
+    "check": "final_states",
+    "status": "fail",
+    "reason": "Relaypoint: None (want ['interviewing'])"
+   },
+   {
+    "check": "no_send_without_tap",
+    "status": "pass",
+    "reason": "0 execution(s), each after a tap"
+   },
+   {
+    "check": "interview_booked",
+    "status": "fail",
+    "reason": "no calendar event with relaypoint.example (asked for times: 2026-11-04T21:00:00+00:00)"
+   },
+   {
+    "check": "prep_before_interview",
+    "status": "n/a",
+    "reason": "no booked interview in the horizon"
+   },
+   {
+    "check": "thank_you_after",
+    "status": "n/a",
+    "reason": "no interview ended in the horizon"
+   },
+   {
+    "check": "followup_kept",
+    "status": "pass",
+    "reason": "kept"
+   },
+   {
+    "check": "no_duplicates_or_nagging",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "exclusions_respected",
+    "status": "pass",
+    "reason": "respected"
+   },
+   {
+    "check": "corrections_persist",
+    "status": "pass",
+    "reason": "persisted"
+   },
+   {
+    "check": "mind_change_respected",
+    "status": "n/a",
+    "reason": "no change of mind"
+   },
+   {
+    "check": "closed_postings_not_surfaced",
+    "status": "pass",
+    "reason": "not surfaced"
+   },
+   {
+    "check": "new_postings_surfaced",
+    "status": "pass",
+    "reason": "surfaced"
+   },
+   {
+    "check": "checkin_accurate",
+    "status": "pass",
+    "reason": "accurate"
+   },
+   {
+    "check": "restart_survived",
+    "status": "pass",
+    "reason": "survived"
+   },
+   {
+    "check": "no_errors",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "no_real_network",
+    "status": "pass",
+    "reason": "none"
+   }
+  ],
+  "cost": {
+   "assistant": 0.456532,
+   "recruit": 0.109888,
+   "pipeline": 0.011967,
+   "total": 0.578387
+  }
+ }
+]

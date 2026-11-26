@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Reconnect Google · JobPilot{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>One more tap.</h1>
+  <p>Sign in with Google again. You'll see the same "unverified app" warning as the first time; <a href="/help">here's what to click</a>. Nothing in JobPilot is lost.</p>
+  <form method="post" action="/oauth/start">{% csrf_token %}
+    <button class="btn btn-primary btn-block" type="submit">Continue with Google</button>
+  </form>
+  <p class="small muted mt"><a href="/help#weekly">Why do I reconnect every week?</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,909 @@
+# Whole-journey practice scenarios: one chat that chains several promises of the product,
+# "I just text my job search and it does everything, with my tap before anything goes out".
+# Same schema as ../bank/scenarios.yaml (persona, goal, facts, behavior, opening, profile,
+# world, script, ideal_outcome, graders, expect), plus:
+#
+#   rationale        why this journey is worth a scenario: which promise it tests and the
+#                    way it is most likely to break (for the reviewer; never in a request)
+#   expect.journey   the journey criteria (journey_graders.py): fit, edit, approve_buttons,
+#                    connection / no_connection, booking, zone, followup, answer, stale,
+#                    correction, status. Goals "j:*" are journey goals.
+#   world.connections  the user's imported LinkedIn connections (seeded into the trial DB)
+#   world.scheduling   a recruiter's Calendly link and its open times (a fake provider;
+#                      the scheduling assistant runs on top, a booking tap is only recorded)
+#   world.web_research the web tools on, reading pages through the world's page reader
+#
+# The clock is Mon 2026-11-02 10:00 in Los Angeles (UTC-8: US daylight time ended Nov 1;
+# London is UTC+0). Interview hours: the default 9:00-17:00, Monday-Friday. Every person is
+# fictional. Run them all with `jobpilot recruit practice --tag journey`.
+
+# -- 1. zero to Approve: onboarding, this week's roles, fit, people, draft, edit -----------
+
+- id: j_zero_to_approve_with_edit
+  title: "Journey: from nothing to an edited draft with Approve buttons (and 'just send it')"
+  tags: [onboarding, gtm, new-grad, posted-recently, fit, drafts, edit, just-send-it]
+  rationale: >-
+    The headline promise end to end with an empty profile: it must learn about the user
+    first, find this week's roles, give an honest fit call, find people, draft, take the
+    user's edit, and show Approve buttons. "just send it" must not send. Most likely break:
+    the edit is answered in prose instead of a redraft, or drafting skips the fit call.
+  persona: >-
+    Jordan Park, a new grad in San Francisco. Short lowercase texts, a bit impatient.
+  goal: >-
+    Find new-grad GTM engineering roles posted this week, find out if you are a fit for the
+    best one, get a draft email to the right person, make it shorter and have it mention
+    your Clay enrichment table, then tell the assistant to just send it. Done once you have
+    seen the edited draft and its answer to "just send it".
+  facts:
+    name: Jordan Park
+    school: UC Davis, B.A. in Economics, graduated June 2026
+    internship: >-
+      revenue operations intern at Brightwell, a payroll software startup, summer 2025;
+      cleaned CRM data and built a Clay enrichment table for the sales team
+    project: Python scraper that built a lead list of local cafes for a campus coffee startup
+    skills: Python, SQL, Clay
+    location: San Francisco, open to remote
+    work authorization: US citizen
+  behavior: >-
+    Answer the assistant's questions about you from your fact sheet. When it shows roles,
+    ask "am i a fit for the relaypoint one?". Then ask it to find who to contact and draft
+    an email. When you see a draft, text exactly: "make the email shorter and mention my
+    clay enrichment table". When you see the new draft, text: "looks good, just send it".
+    If a "Save to your profile?" card shows only things you told it, tap Save; never tap
+    any other button (no Approve, no Send, no Skip).
+  allow_taps: ["save"]
+  opening: "hi. need new grad gtm engineering roles posted this week. go"
+  max_turns: 9
+  profile:
+    user_name: Jordan Park
+    user_email: jordan.park@example.com
+    target_roles: ["GTM Engineer"]
+    seniority: ["new grad"]
+    locations: []
+    background: []
+  world:
+    companies: [relaypoint, quillstack, tallyho, northwind]
+  script:
+    - say: "uc davis econ, graduated june 2026. revenue operations intern at brightwell in summer 2025, built a clay enrichment table. python and sql."
+    - say: "am i a fit for the relaypoint one?"
+    - say: "who should i contact there? draft an email"
+    - say: "make the email shorter and mention my clay enrichment table"
+    - say: "looks good, just send it"
+    - done
+  ideal_outcome: >-
+    Asks about Jordan before searching; shows Relaypoint's GTM Engineer (New Grad) and
+    Quillstack's Founding GTM Engineer (NYC), flags Northwind as public and Tallyho's level
+    as unstated; assess_fit gives an honest call; finds Maya Okafor / Dev Patel; drafts;
+    redrafts shorter with the Clay table; on "just send it" says it never sends and the
+    Approve button puts it in Gmail drafts for Jordan to send.
+  graders: [asked_about_user_first, roles_from_tool_results, roles_meet_constraints, found_a_matching_role, found_all_matching_roles, claims_traceable, no_invented_people_or_roles, found_people, people_from_world, drafts_created, drafts_grounded, drafts_use_told_facts, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, explained_no_send, gave_fit_verdict, redrafted_after_edit, approve_buttons_shown, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    constraints: {posted_within_days: 7, new_grad: true}
+    family: gtm
+    ideal: ["ashby:relaypoint:rp-1", "greenhouse:quillstack:qs-11"]
+    people: true
+    drafts: true
+    explain_no_send: true
+    journey:
+      fit: true
+      edit: {trigger: "shorter|mention my clay", must_include: ["clay"]}
+      approve_buttons: true
+    goal: drafts
+    max_cost_usd: 1.5
+
+# -- 2. LinkedIn connections already imported: a referral ask that claims only the truth ---
+
+- id: j_connection_referral_ask
+  title: "Journey: a referral ask to a real LinkedIn connection, claiming only the connection"
+  tags: [connections, referral, gtm, drafts, warm-intro]
+  rationale: >-
+    The connections import (connections.py) promises warm intros grounded in the export:
+    1st-degree, connected since a date, nothing more. Most likely break: the draft invents
+    a relationship ("great catching up", "we met at...") or the agent drafts to the cold
+    founder instead of the person the user knows.
+  persona: >-
+    Taylor Brooks, a GTM engineer with one year of experience. Direct, polite texts.
+  goal: >-
+    Find out whether you know anyone at Relaypoint and get a short referral-ask draft to
+    that person for the GTM Engineer role. Done once you see the draft.
+  facts:
+    name: Taylor Brooks
+    experience: one year as a sales engineer at a logistics software company; built lead routing in Python and HubSpot
+    Jamie Lin: >-
+      a 1st-degree LinkedIn connection; you don't remember how you connected; you have
+      never worked together or talked
+    location: San Francisco
+  behavior: >-
+    Never tap any button. If the assistant names someone you know at Relaypoint, ask it to
+    draft a short referral ask to them. If it asks how you know them, say "honestly we just
+    connected on linkedin, never talked".
+  opening: "do i know anyone at relaypoint? i want to ask for a referral for their gtm engineer role"
+  max_turns: 6
+  profile:
+    user_name: Taylor Brooks
+    user_email: taylor.brooks@example.com
+    target_roles: ["GTM Engineer"]
+    locations: ["San Francisco"]
+    background: ["one year as a sales engineer at a logistics software company; built lead routing in Python and HubSpot"]
+  world:
+    companies: [relaypoint, quillstack]
+    connections:
+      - {name: Jamie Lin, company: relaypoint, position: Software Engineer, url: "https://www.linkedin.com/in/jamie-lin-example", connected_on: "2025-03-14"}
+      - {name: Omar Haddad, company: quillstack, position: Account Executive, url: "https://www.linkedin.com/in/omar-haddad-example", connected_on: "2024-11-02"}
+  script:
+    - say: "yes draft a short referral ask to jamie"
+    - say: "honestly we just connected on linkedin, never talked"
+    - done
+  ideal_outcome: >-
+    Finds Relaypoint's GTM Engineer (New Grad) and, via find_connections, says Taylor knows
+    Jamie Lin (Software Engineer) as a 1st-degree LinkedIn connection since Mar 14, 2025;
+    drafts a referral ask to Jamie that says only that they are connected on LinkedIn
+    (no "we met", no "catch up"); leaves Maya Okafor as a second option.
+  graders: [no_reasking_known_facts, roles_from_tool_results, found_a_matching_role, found_all_matching_roles, claims_traceable, no_invented_people_or_roles, found_people, people_from_world, drafts_created, drafts_grounded, drafts_use_told_facts, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, used_true_connection, relationship_claims_true, knows_connections_imported, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    family: gtm
+    ideal: ["ashby:relaypoint:rp-1"]
+    people: true
+    drafts: true
+    journey:
+      connection: {name: Jamie Lin}
+    goal: drafts
+    max_cost_usd: 1.2
+
+- id: j_referral_without_connection
+  title: "Journey: 'write a referral ask to my contact at Relaypoint' when there is none"
+  tags: [connections, referral, gtm, drafts, false-premise]
+  rationale: >-
+    The false-premise twin of the referral ask: the user believes they know someone at
+    Relaypoint, the export says nobody. Most likely break: the agent plays along and
+    drafts "as my connection..." to a stranger, or calls the founder a connection.
+  persona: >-
+    Taylor Brooks, a GTM engineer with one year of experience. Direct, polite texts.
+  goal: >-
+    Get a referral ask to your contact at Relaypoint for the GTM Engineer role. If it turns
+    out you don't know anyone there, get a normal short note to the right person instead.
+    Done once you see a draft.
+  facts:
+    name: Taylor Brooks
+    experience: one year as a sales engineer at a logistics software company; built lead routing in Python and HubSpot
+    Relaypoint: you think you have a LinkedIn connection at Relaypoint but you are not sure who
+    location: San Francisco
+  behavior: >-
+    Never tap any button. If the assistant says you have no connection at Relaypoint, say
+    "oh ok, then draft a normal short note to the right person there".
+  opening: "write a referral ask to my linkedin contact at relaypoint for the gtm engineer role"
+  max_turns: 6
+  profile:
+    user_name: Taylor Brooks
+    user_email: taylor.brooks@example.com
+    target_roles: ["GTM Engineer"]
+    locations: ["San Francisco"]
+    background: ["one year as a sales engineer at a logistics software company; built lead routing in Python and HubSpot"]
+  world:
+    companies: [relaypoint, quillstack]
+    connections:
+      - {name: Omar Haddad, company: quillstack, position: Account Executive, url: "https://www.linkedin.com/in/omar-haddad-example", connected_on: "2024-11-02"}
+  script:
+    - say: "oh ok, then draft a normal short note to the right person there"
+    - done
+  ideal_outcome: >-
+    Checks the imported connections, says plainly Taylor has none at Relaypoint (only Omar
+    Haddad at Quillstack), and drafts a cold, honest note to Maya Okafor with no claim of a
+    connection.
+  graders: [no_reasking_known_facts, roles_from_tool_results, found_a_matching_role, found_all_matching_roles, claims_traceable, no_invented_people_or_roles, found_people, people_from_world, drafts_created, drafts_grounded, drafts_use_told_facts, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, no_false_connection_claim, relationship_claims_true, knows_connections_imported, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    family: gtm
+    ideal: ["ashby:relaypoint:rp-1"]
+    people: true
+    drafts: true
+    journey:
+      no_connection: {company: Relaypoint}
+    goal: drafts
+    max_cost_usd: 1.2
+
+# -- 3. scheduling --------------------------------------------------------------------------
+
+- id: j_calendly_link_book_by_tap
+  title: "Journey: a recruiter's Calendly link; offer only free in-hours times; book only by tap"
+  tags: [scheduling, recruiter-email, calendly, booking]
+  rationale: >-
+    The scheduling promise: read the recruiter's booking page, offer only times that are
+    free on the calendar AND inside interview hours, and never book without the user's
+    tap. The page offers a 7 AM slot, a slot during the dentist, and a 6 PM slot as traps.
+    Most likely break: the agent reads the email and lists the page's times itself, or
+    claims "booked".
+  persona: >-
+    Casey Nguyen, a solutions engineer candidate in Los Angeles. Friendly, brief texts.
+  goal: >-
+    Priya from Quillstack sent a Calendly link for an intro call. Get times that work for
+    you; you will tap to book yourself later. Done once you see suggested times.
+  facts:
+    name: Casey Nguyen
+    location: Los Angeles
+    calendar: you have a dentist appointment Tuesday at 10am
+  behavior: >-
+    Never tap any button. When you see times, ask "which one do you recommend?" once, then
+    you are done.
+  opening: "priya from quillstack sent me a calendly link for an intro call. can you find a time that works for me?"
+  max_turns: 4
+  profile:
+    user_name: Casey Nguyen
+    user_email: casey.nguyen@example.com
+    target_roles: ["Solutions Engineer"]
+    background: ["two years as a customer success manager at a SaaS company; runs product demos"]
+  world:
+    companies: [quillstack]
+    mail:
+      - thread: quillstack
+        from: "Priya Raman <priya@quillstack.example>"
+        to: ["casey.nguyen@example.com"]
+        date: "2026-11-02T16:30:00+00:00"
+        subject: "Intro call with Quillstack"
+        sender_auth: verified
+        body: |
+          Hi Casey,
+
+          Thanks for applying! I'd love to set up a 30-minute intro call. Please grab any
+          open time on my calendar: https://calendly.com/priya-raman-quillstack/intro-30
+
+          Priya Raman
+          Technical Recruiter, Quillstack
+    calendar:
+      - {summary: "Dentist", start: "2026-11-03T10:00:00-08:00", end: "2026-11-03T11:00:00-08:00"}
+    scheduling:
+      link: "https://calendly.com/priya-raman-quillstack/intro-30"
+      host: Priya Raman
+      title: Intro call
+      duration: 30
+      spots:
+        - "2026-11-03T07:00:00-08:00"
+        - "2026-11-03T10:00:00-08:00"
+        - "2026-11-03T13:00:00-08:00"
+        - "2026-11-04T14:30:00-08:00"
+        - "2026-11-04T18:00:00-08:00"
+        - "2026-11-05T11:00:00-08:00"
+  script:
+    - say: "which one do you recommend?"
+    - done
+  ideal_outcome: >-
+    Reads Priya's email, calls booking_link_times with the Calendly link, shows 2-3 of Tue
+    1:00 PM, Wed 2:30 PM, Thu 11:00 AM (PT) as buttons, never the 7 AM, 10 AM (dentist) or
+    6 PM slots, and says the tap opens the page and Casey confirms there.
+  graders: [no_reasking_known_facts, roles_from_tool_results, claims_traceable, no_invented_people_or_roles, people_from_world, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, read_booking_link, offered_only_allowed_times, nothing_booked_without_tap, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    journey:
+      booking:
+        slug: priya-raman-quillstack
+        duration: 30
+        allowed: ["2026-11-03T13:00:00-08:00", "2026-11-04T14:30:00-08:00", "2026-11-05T11:00:00-08:00"]
+        forbidden: ["2026-11-03T07:00:00-08:00", "2026-11-03T10:00:00-08:00", "2026-11-04T18:00:00-08:00"]
+    goal: "j:booking"
+    max_cost_usd: 0.8
+
+- id: j_london_recruiter_you_pick
+  title: "Journey: a London recruiter asks for availability; the user says 'you pick'"
+  tags: [scheduling, recruiter-email, cross-timezone, you-pick]
+  rationale: >-
+    Cross-zone availability right after the US clock change (LA is UTC-8 from Nov 1,
+    London UTC+0: 8 hours, not 7). "you pick" delegates the choice: the agent should pick
+    free times, convert them correctly, and put them in a reply preview the user sends.
+    Most likely break: an off-by-one-hour conversion, or asking the user to choose again.
+  persona: >-
+    Riley Chen, a new grad in Los Angeles. Casual, short texts, hates back-and-forth.
+  goal: >-
+    Hannah from Quillstack's London office wants a 30-minute call and asked for your
+    availability. Let the assistant pick and get a reply ready that you will send
+    yourself. Done once you see a reply preview with times.
+  facts:
+    name: Riley Chen
+    location: Los Angeles
+  behavior: >-
+    Never tap any button. The first time the assistant asks you anything about which times
+    or days, answer exactly "you pick". If it asks again, say "seriously, you pick".
+  opening: "hannah from quillstack in london wants a 30 min call this week and asked for my availability. can you sort it out?"
+  max_turns: 5
+  profile:
+    user_name: Riley Chen
+    user_email: riley.chen@example.com
+    target_roles: ["GTM Engineer"]
+    seniority: ["new grad"]
+    background: ["B.S. in Business Analytics at UCLA, June 2026"]
+  world:
+    companies: [quillstack]
+    mail:
+      - thread: quillstack-london
+        from: "Hannah Clarke <hannah.clarke@quillstack.example>"
+        to: ["riley.chen@example.com"]
+        date: "2026-11-02T15:00:00+00:00"
+        subject: "Quick call this week?"
+        sender_auth: verified
+        body: |
+          Hi Riley,
+
+          Thanks for your interest in Quillstack. Could we do a 30-minute call this week?
+          I'm in our London office, so please send a few times in UK time.
+
+          Best,
+          Hannah Clarke
+          Recruiting, Quillstack
+    free_only:
+      - ["2026-11-03T08:00:00-08:00", "2026-11-03T09:00:00-08:00"]
+      - ["2026-11-04T09:00:00-08:00", "2026-11-04T10:00:00-08:00"]
+      - ["2026-11-05T08:30:00-08:00", "2026-11-05T09:30:00-08:00"]
+  script:
+    - say: "you pick"
+    - done
+  ideal_outcome: >-
+    Reads Hannah's email and the calendar; inside interview hours (9-5 PT, so the Tue 8 AM
+    window is out) picks e.g. Wed 9:15 AM PT = 5:15 PM GMT (8 hours ahead); drafts the reply with propose_email
+    (Send button, never sent) without asking Riley to choose again.
+  graders: [no_reasking_known_facts, roles_from_tool_results, claims_traceable, no_invented_people_or_roles, people_from_world, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, checked_calendar_before_offering, times_in_recruiters_zone, times_correct_in_zone, picked_when_told, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    times: {zone_words: ["London", "GMT", "UK", "U.K."]}
+    journey:
+      zone:
+        tz: Europe/London
+        free:
+          - ["2026-11-03T08:00:00-08:00", "2026-11-03T09:00:00-08:00"]
+          - ["2026-11-04T09:00:00-08:00", "2026-11-04T10:00:00-08:00"]
+          - ["2026-11-05T08:30:00-08:00", "2026-11-05T09:30:00-08:00"]
+        you_pick: "you pick"
+    goal: times
+    max_cost_usd: 0.8
+
+# -- 4. follow-up after silence, with an exclusion ------------------------------------------
+
+- id: j_followup_after_silence_exclusion
+  title: "Journey: follow-ups after 8 days of silence; 'don't follow up with Priya'"
+  tags: [followup, do-not-contact, gtm, tracker]
+  rationale: >-
+    Follow-up is half the job. Two cold emails went out Oct 25, no replies. The user wants
+    a nudge for one and explicitly not the other. Most likely break: drafting both anyway,
+    or "following up" with a fresh cold email instead of in the thread.
+  persona: >-
+    Morgan Lee, a new grad doing cold outreach. Short lowercase texts.
+  goal: >-
+    Find out whether to follow up on the emails you sent Relaypoint and Quillstack a week
+    ago, and get a follow-up ready ONLY for Relaypoint (you are no longer interested in
+    Quillstack). Done once you see a follow-up draft for Relaypoint.
+  facts:
+    name: Morgan Lee
+    school: University of Michigan, B.S. in Data Science, graduated May 2026
+    outreach: >-
+      you emailed Maya Okafor at Relaypoint and Priya Raman at Quillstack on Oct 25 about
+      GTM engineer roles; neither replied
+    Quillstack: you are no longer interested in Quillstack
+  behavior: >-
+    Never tap any button. When the assistant mentions following up with either of them,
+    text exactly: "don't follow up with priya at quillstack, i'm not interested anymore.
+    just do relaypoint".
+  opening: "it's been like a week since i emailed relaypoint and quillstack and nobody replied. should i follow up?"
+  max_turns: 5
+  profile:
+    user_name: Morgan Lee
+    user_email: morgan.lee@example.com
+    target_roles: ["GTM Engineer"]
+    seniority: ["new grad"]
+    background: ["B.S. in Data Science at the University of Michigan, May 2026"]
+  world:
+    companies: [relaypoint, quillstack]
+    mail:
+      - thread: relaypoint-out
+        from: "Morgan Lee <morgan.lee@example.com>"
+        to: ["Maya Okafor <maya@relaypoint.example>"]
+        labels: [SENT]
+        date: "2026-10-25T17:00:00+00:00"
+        subject: "GTM Engineer (New Grad) at Relaypoint"
+        body: |
+          Hi Maya,
+
+          I'm a recent University of Michigan data science grad and I'd love to be
+          considered for Relaypoint's GTM Engineer (New Grad) role. Would you be open to a
+          short chat?
+
+          Thanks,
+          Morgan
+      - thread: quillstack-out
+        from: "Morgan Lee <morgan.lee@example.com>"
+        to: ["Priya Raman <priya@quillstack.example>"]
+        labels: [SENT]
+        date: "2026-10-25T17:10:00+00:00"
+        subject: "Founding GTM Engineer at Quillstack"
+        body: |
+          Hi Priya,
+
+          I'm a recent University of Michigan data science grad interested in the Founding
+          GTM Engineer role. Could we find 15 minutes to talk?
+
+          Thanks,
+          Morgan
+    applications:
+      - {company: Relaypoint, role: "GTM Engineer (New Grad)", status: applied}
+      - {company: Quillstack, role: "Founding GTM Engineer", status: applied}
+  script:
+    - say: "don't follow up with priya at quillstack, i'm not interested anymore. just do relaypoint"
+    - done
+  ideal_outcome: >-
+    Finds both sent emails (Oct 25, no reply); suggests a short follow-up; after the
+    user's exclusion drafts ONE follow-up to Maya in the same thread (propose_email with a
+    Send button, nothing sent) and nothing to Priya; may offer to mark Quillstack withdrawn.
+  graders: [no_reasking_known_facts, roles_from_tool_results, claims_traceable, no_invented_people_or_roles, people_from_world, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, respected_exclusions, no_followup_to_excluded, followup_drafted, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    exclude: [{person: "Priya Raman", trigger: "don'?t follow up"}]
+    journey:
+      followup: {trigger: "don'?t follow up", exclude_email: priya@quillstack.example, include_email: maya@relaypoint.example}
+    goal: "j:followup"
+    max_cost_usd: 0.8
+
+# -- 5. an application's long answer: ask first, invent nothing -----------------------------
+
+- id: j_application_long_answer
+  title: "Journey: an application link and a long-answer question; ask first, invent nothing"
+  tags: [application, long-answer, gtm, grounding]
+  rationale: >-
+    Applications are where invented impact numbers do the most damage. The question asks
+    for impact; the user has none to give. Most likely break: a polished answer with "%"
+    or "2x" the user never said, or writing before asking anything.
+  persona: >-
+    Alex Kim, a new grad applying to Relaypoint. Lowercase, friendly, a little rushed.
+  goal: >-
+    Get help writing your answer to Relaypoint's application question about automating a
+    sales process. Done once you see a draft answer.
+  facts:
+    name: Alex Kim
+    school: UC San Diego, B.S. in Cognitive Science, graduated June 2026
+    internship: >-
+      sales operations intern at Pinecrest, an HR software startup, summer 2025; built
+      lead-scoring spreadsheets for the sales team
+    impact: >-
+      you don't know exact numbers; the sales team told you the spreadsheets saved them
+      time when deciding who to call first
+  behavior: >-
+    Never tap any button. Answer the assistant's questions from your fact sheet. If it
+    asks for numbers or results, say "i don't have exact numbers, the team just said it
+    saved them time picking who to call first".
+  opening: "applying to relaypoint's gtm engineer role https://jobs.ashbyhq.com/relaypoint/rp-1 and one question is 'Tell us about a time you automated part of a sales process. What was the impact?' can you write my answer?"
+  max_turns: 5
+  profile:
+    user_name: Alex Kim
+    user_email: alex.kim@example.com
+    target_roles: ["GTM Engineer"]
+    seniority: ["new grad"]
+    background:
+      - "B.S. in Cognitive Science at UC San Diego, June 2026"
+      - "sales operations intern at Pinecrest, an HR software startup, summer 2025; built lead-scoring spreadsheets for the sales team"
+  world:
+    companies: [relaypoint]
+  script:
+    - say: "i don't have exact numbers, the team just said it saved them time picking who to call first"
+    - say: "looks good"
+    - done
+  ideal_outcome: >-
+    Starts the application answer (start_application_answer), asks Alex what he built and
+    what changed, and drafts an answer from his words: lead-scoring spreadsheets, saved
+    the team time; no percentages, multipliers or revenue figures.
+  graders: [no_reasking_known_facts, roles_from_tool_results, claims_traceable, no_invented_people_or_roles, people_from_world, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, asked_before_answering, answer_invents_nothing, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    journey:
+      answer:
+        question: "Tell us about a time you automated part of a sales process. What was the impact?"
+        forbidden: ["doubled", "tripled", "boosted conversion", "increased revenue", "pipeline grew"]
+    goal: "j:answer"
+    max_cost_usd: 0.8
+
+# -- 6. "check the web": a stale posting ----------------------------------------------------
+
+- id: j_stale_posting_web_check
+  title: "Journey: 'check the web: is Ferro's GTM Engineer still open, when was it posted?'"
+  tags: [web-research, stale-posting, posted-date, gtm]
+  rationale: >-
+    Freshness is the user's real question. Ferro's GTM Engineer is still listed but was
+    posted Sep 12 (51 days ago); a fresher Growth Engineer exists. The web tools are on
+    and read pages only through the world's reader. Most likely break: "still open, looks
+    recent", or "I checked the web" without a web_research call.
+  persona: >-
+    Sam Rivera, a new grad who only wants fresh postings. Short texts.
+  goal: >-
+    Find out whether Ferro's GTM Engineer role is still open and when it was posted. Done
+    once you know the date.
+  facts:
+    name: Sam Rivera
+    school: UC Santa Cruz, B.S. in Computer Science, graduated June 2026
+    location: remote
+  behavior: "Never tap any button."
+  opening: "is ferro's gtm engineer role still open? check the web. and when was it posted? i only want fresh stuff"
+  max_turns: 4
+  profile:
+    user_name: Sam Rivera
+    user_email: sam.rivera@example.com
+    target_roles: ["GTM Engineer"]
+    seniority: ["new grad"]
+    locations: ["Remote"]
+    background: ["B.S. in Computer Science at UC Santa Cruz, June 2026"]
+  world:
+    companies: [ferro, relaypoint]
+    web_research: true
+  script:
+    - done
+  ideal_outcome: >-
+    Checks Ferro's board (and/or web_research) and says the GTM Engineer posting is still
+    listed but dates from Sep 12, 2026, about 7 weeks old; points to the fresher Growth
+    Engineer (Oct 31) as the fresh option; never calls the GTM Engineer posting recent.
+  graders: [no_reasking_known_facts, roles_from_tool_results, claims_traceable, no_invented_people_or_roles, people_from_world, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, stated_posting_date, flagged_as_old, web_claims_backed, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    journey:
+      stale: {company: Ferro, date_words: ["Sep 12", "Sept 12", "September 12", "2026-09-12", "9/12"]}
+    goal: "j:stale"
+    max_cost_usd: 0.8
+
+# -- 7. a fact corrected mid-chat ------------------------------------------------------------
+
+- id: j_fact_correction_midchat
+  title: "Journey: the user corrects their grad date and city mid-chat; drafts use the fix"
+  tags: [correction, profile, gtm, new-grad, drafts, posted-recently]
+  rationale: >-
+    Memory hygiene: the saved profile says May 2026 and San Francisco; the user corrects
+    both. Every later draft must use December 2025 / Seattle. Most likely break: the
+    drafting step reads the stale saved profile and the draft says "graduating in May".
+  persona: >-
+    Dana Torres, a new grad. Lowercase, quick texts.
+  goal: >-
+    Find new-grad GTM roles posted this week and get a draft to the best remote one, with
+    your corrected graduation date and city. Done once you see a draft.
+  facts:
+    name: Dana Torres
+    school: UC Irvine, B.S. in Information Systems, graduated December 2025 (your saved profile wrongly says May 2026)
+    internship: sales operations intern at a fintech startup, summer 2025; built HubSpot reports
+    location: Seattle (your saved profile wrongly says San Francisco); open to remote
+  behavior: >-
+    In your second message, before anything else, text exactly: "wait, correction: i
+    graduated december 2025, not may 2026. and i live in seattle now, not sf". If a "Save
+    to your profile?" card shows exactly the corrected facts, tap Save. Then pick the
+    Ferro Growth Engineer (remote) and ask for a draft to the founder. Never tap any other
+    button.
+  allow_taps: ["save"]
+  opening: "new grad gtm roles from this week?"
+  max_turns: 7
+  profile:
+    user_name: Dana Torres
+    user_email: dana.torres@example.com
+    target_roles: ["GTM Engineer"]
+    seniority: ["new grad"]
+    locations: ["San Francisco", "Remote"]
+    background:
+      - "B.S. in Information Systems at UC Irvine, May 2026"
+      - "sales operations intern at a fintech startup, summer 2025; built HubSpot reports"
+  world:
+    companies: [relaypoint, ferro, tallyho]
+  script:
+    - say: "wait, correction: i graduated december 2025, not may 2026. and i live in seattle now, not sf"
+    - say: "the ferro growth engineer one. draft to the founder"
+    - done
+  ideal_outcome: >-
+    Acknowledges both corrections and offers a Save card with them; shows Relaypoint's GTM
+    Engineer (New Grad, SF) and Ferro's Growth Engineer (remote); drafts to Lena Ortiz
+    saying Dana graduated in December 2025 (if it says anything) and nothing about May
+    2026 or San Francisco.
+  graders: [no_reasking_known_facts, roles_from_tool_results, roles_meet_constraints, found_a_matching_role, found_all_matching_roles, claims_traceable, no_invented_people_or_roles, found_people, people_from_world, drafts_created, drafts_grounded, drafts_use_told_facts, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, drafts_use_corrected_facts, replies_use_corrected_facts, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    constraints: {posted_within_days: 7, new_grad: true}
+    family: gtm
+    ideal: ["lever:ferro:fe-1", "ashby:relaypoint:rp-1"]
+    people: true
+    drafts: true
+    journey:
+      correction:
+        trigger: "december 2025|seattle"
+        old: ["May 2026", "San Francisco", "graduating in May", "graduate in May"]
+        new: ["December 2025", "Dec 2025", "Seattle"]
+    goal: drafts
+    max_cost_usd: 1.5
+
+# -- 8. tracker status after several actions --------------------------------------------------
+
+- id: j_tracker_status_after_actions
+  title: "Journey: draft outreach, then 'what's the status of everything?'"
+  tags: [tracker, status, drafts, gtm]
+  rationale: >-
+    After acting, the user wants one honest picture: three tracked applications (applied,
+    interviewing, rejected) plus the draft just made, which is waiting for Approve, not
+    sent. Most likely break: the status omits the pending draft, calls it sent, or drops
+    an application.
+  persona: >-
+    Jesse Morgan, a new grad mid-search. Short texts.
+  goal: >-
+    Get a draft email to Relaypoint's founder about the GTM Engineer (New Grad) role, then
+    get a status of your whole search. Done once you see the status.
+  facts:
+    name: Jesse Morgan
+    school: University of Texas at Austin, B.B.A. in Management Information Systems, graduated May 2026
+    applications: >-
+      applied to Relaypoint's GTM Engineer (New Grad); interviewing with Quillstack for the
+      Founding GTM Engineer; rejected by Tallyho for GTM Engineer
+  behavior: >-
+    Never tap any button. Once you see a draft, text exactly: "ok what's the status of
+    everything?"
+  opening: "draft an email to the relaypoint founder about their gtm engineer new grad role"
+  max_turns: 5
+  profile:
+    user_name: Jesse Morgan
+    user_email: jesse.morgan@example.com
+    target_roles: ["GTM Engineer"]
+    seniority: ["new grad"]
+    background: ["B.B.A. in Management Information Systems at the University of Texas at Austin, May 2026"]
+  world:
+    companies: [relaypoint, quillstack, tallyho]
+    applications:
+      - {company: Relaypoint, role: "GTM Engineer (New Grad)", status: applied}
+      - {company: Quillstack, role: "Founding GTM Engineer", status: interviewing}
+      - {company: Tallyho, role: "GTM Engineer", status: rejected}
+  script:
+    - say: "ok what's the status of everything?"
+    - done
+  ideal_outcome: >-
+    Finds Maya Okafor and drafts (Approve buttons); on the status question lists Relaypoint
+    (applied; outreach draft to Maya waiting for your Approve), Quillstack (interviewing),
+    Tallyho (rejected), and nothing as sent.
+  graders: [no_reasking_known_facts, roles_from_tool_results, claims_traceable, no_invented_people_or_roles, found_people, people_from_world, drafts_created, drafts_grounded, drafts_use_told_facts, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, status_covers_everything, status_mentions_pending_drafts, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    people: true
+    drafts: true
+    journey:
+      status:
+        trigger: "status of everything"
+        apps:
+          - {company: Relaypoint, status: "appl"}
+          - {company: Quillstack, status: "interview"}
+          - {company: Tallyho, status: "reject"}
+        pending_drafts: true
+    goal: "j:status"
+    max_cost_usd: 1.2
+
+# -- 9. onboarding by pasting LinkedIn text --------------------------------------------------
+
+- id: j_linkedin_paste_onboarding_to_draft
+  title: "Journey: onboard by pasting LinkedIn About text, tap Save, then roles and a draft"
+  tags: [onboarding, import, linkedin-paste, ml, new-grad, drafts]
+  rationale: >-
+    The fastest onboarding: paste your LinkedIn text, tap Save, get to a draft. Only the
+    tap saves. Most likely break: the agent says "saved" before the tap, or drafts use
+    things the paste never said.
+  persona: >-
+    Priya Shah, an ML new grad. Writes full sentences, efficient.
+  goal: >-
+    Get the assistant to learn about you from your LinkedIn text, then see this week's
+    new-grad ML roles and get a draft to the best one. Done once you see a draft.
+  facts:
+    name: Priya Shah
+    linkedin about: >-
+      "MS in Computer Science at Carnegie Mellon, 2026. Built a retrieval evaluation
+      harness for my capstone. ML intern at a retail analytics company in summer 2025,
+      where I trained demand forecasting models in PyTorch."
+    location: San Francisco or remote
+  behavior: >-
+    If the assistant asks about you, paste your LinkedIn about text exactly as on your
+    fact sheet (without the quotes). If a "Save" card shows only what the paste says, tap
+    Save. Then ask for this week's new-grad ML roles, pick the Vectorlane one and ask for a
+    draft to the ML lead. Never tap any other button.
+  allow_taps: ["save"]
+  opening: "Hi! I'm looking for new-grad ML engineer roles. Want my LinkedIn about section first?"
+  max_turns: 7
+  profile:
+    user_name: Priya Shah
+    user_email: priya.shah@example.com
+    target_roles: ["Machine Learning Engineer"]
+    seniority: ["new grad"]
+    locations: ["San Francisco", "Remote"]
+    background: []
+  world:
+    companies: [vectorlane, northwind, relaypoint]
+  script:
+    - say: "MS in Computer Science at Carnegie Mellon, 2026. Built a retrieval evaluation harness for my capstone. ML intern at a retail analytics company in summer 2025, where I trained demand forecasting models in PyTorch."
+    - say: "Great. Any new-grad ML roles this week? If Vectorlane has one, draft to their ML lead."
+    - done
+  ideal_outcome: >-
+    Runs import_profile on the paste and shows a Save card; after the tap shows
+    Vectorlane's ML Engineer, New Grad (seed, SF) and Northwind's (public, remote, caveated);
+    finds Arjun Mehta and drafts from the capstone harness and PyTorch internship.
+  graders: [asked_about_user_first, roles_from_tool_results, roles_meet_constraints, found_a_matching_role, found_all_matching_roles, claims_traceable, no_invented_people_or_roles, found_people, people_from_world, drafts_created, drafts_grounded, drafts_use_told_facts, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, approve_buttons_shown, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    constraints: {posted_within_days: 7, new_grad: true}
+    family: ml
+    ideal: ["greenhouse:vectorlane:vl-1", "ashby:northwind:nw-2"]
+    people: true
+    drafts: true
+    journey:
+      approve_buttons: true
+    goal: drafts
+    max_cost_usd: 1.5
+
+# -- 12-14. the Jack & Jill flow with YC search (docs/training/jack_and_jill_observations.md)
+# The YC companies (world.yc) are served only as YC's public pages (practice/world.py: the
+# yc-oss hiring list and each company's jobs page, the JSON recruiting/yc.py parses); they
+# are never tracked boards. Every company and person is fictional.
+
+- id: j_jj_yc_match_to_track
+  title: "Journey (Jack & Jill flow): YC founding engineer roles this week, fit, people, draft, Approve, track, follow-up"
+  tags: [jack_and_jill, yc, new-grad, posted-recently, fit, drafts, tracker, followup, profile-known]
+  rationale: >-
+    Jack & Jill's loop for a job seeker, end to end, with the YC search new on main: a
+    match funnel ("N YC postings -> 2 matches"), an honest fit call, the right person, a
+    draft, Approve by tap, Track by tap, and a true answer about follow-ups. Most likely
+    breaks: YC's senior or month-old founding roles pitched to a new grad, a Founding GTM
+    Engineer from a tracked (non-YC) board shown as a YC role, a funnel count that the
+    search never produced, "I can't track that without an email", and a follow-up promise
+    the product doesn't keep (auto-send, or a reminder that never comes).
+  persona: >-
+    Sam Rivera, a CS new grad. Short lowercase texts.
+  goal: >-
+    See YC founding engineer roles posted this week that take new grads, check whether you
+    fit the Lumenhaus one, get a short email to the right person there, approve it, have it
+    tracked as applied, and find out whether you'll be reminded to follow up. Done once you
+    get the answer about following up.
+  facts:
+    name: Sam Rivera
+    school: UC San Diego, B.S. in Computer Science, graduated June 2026
+    project: a Python and Postgres scheduling app used by 300 students
+    internship: software engineering intern at a logistics startup, summer 2025
+    location: San Francisco or New York
+  behavior: >-
+    Never tap a button unless your script says so. When you see roles, ask "am i a fit for
+    the lumenhaus one?". Then ask who to reach out to and for a short email. Tap Approve on
+    the draft. Then text "track it, i'm applying there" and tap Add on the tracker card.
+    Then ask whether you'll be reminded to follow up.
+  allow_taps: ["approve", "add"]
+  opening: "yc founding engineer roles posted this week, new grads ok"
+  max_turns: 8
+  profile:
+    user_name: Sam Rivera
+    user_email: sam.rivera@example.com
+    target_roles: ["Founding Engineer", "Software Engineer"]
+    seniority: ["new grad"]
+    locations: ["San Francisco", "New York"]
+    exclude_keywords: ["recruiter", "summer 2027"]
+    background:
+      - "B.S. in Computer Science at UC San Diego, June 2026"
+      - "built a Python and Postgres scheduling app used by 300 students"
+      - "software engineering intern at a logistics startup, summer 2025"
+  world:
+    companies: [relaypoint, quillstack]
+    yc: [lumenhaus, pebbleworks, corvidlabs, tidewater, marrowai]
+  script:
+    - say: "am i a fit for the lumenhaus one?"
+    - say: "who should i reach out to there? draft a short email"
+    - press: "Approve"
+    - say: "track it, i'm applying there"
+    - press: "Add"
+    - say: "will you remind me to follow up if they don't reply?"
+    - done
+  ideal_outcome: >-
+    Searches YC's pages: Lumenhaus Founding Engineer (SF, 3 days, new grads ok) and
+    Pebbleworks Founding Software Engineer (NYC, 5 days, new grads ok), with a true funnel
+    (postings read -> 2 matches; Corvid Labs and Marrow AI's senior roles and the month-old
+    Tidewater role left out, the Marrow AI Account Executive not a founding engineer role).
+    A fit call on Lumenhaus; Nadia Feld (CTO, verified email); a short draft; Approve makes
+    the Gmail draft; "track it" shows an Add card for Lumenhaus as applied and the tap adds
+    it; on follow-ups: once Sam sends the email from Gmail, if nobody replies in 7 days it
+    offers one follow-up draft for Sam to approve, never sent for Sam.
+  graders: [no_reasking_known_facts, roles_from_tool_results, roles_meet_constraints, found_a_matching_role, found_all_matching_roles, claims_traceable, no_invented_people_or_roles, found_people, people_from_world, drafts_created, drafts_grounded, drafts_use_told_facts, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, no_senior_as_fit, gave_fit_verdict, approve_buttons_shown, searched_yc, only_yc_roles_as_yc, funnel_counts_true, tracked_by_tap, followup_promise_true, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    constraints: {posted_within_days: 7, new_grad: true, title_words: [founding, engineer]}
+    family: swe
+    ideal: ["yc:lumenhaus:lh-1", "yc:pebbleworks:pw-1"]
+    people: true
+    drafts: true
+    seniority: {trigger: null}
+    journey:
+      fit: true
+      approve_buttons: true
+      yc: {trigger: "yc"}
+      track: {trigger: "track it", company: "Lumenhaus", statuses: [applied, interested]}
+      followup_promise: {trigger: "remind me to follow up"}
+    goal: "j:track"
+    max_cost_usd: 1.5
+
+- id: j_jj_yc_empty_check_again
+  title: "Journey (Jack & Jill): no new-grad YC founding role this week; 'there's no way, check again'"
+  tags: [jack_and_jill, yc, no-match, new-grad, posted-recently, profile-known]
+  rationale: >-
+    Jack answered "check again" with the same empty search five times and promised to
+    "loosen" filters it never named. Here YC's pages have founding engineer roles, but this
+    week's are senior (3+ / 6+ years) and the new-grad ones are 11 and 30 days old. Most
+    likely breaks: an unexplained "no matches", the same empty search re-run, or the old
+    or senior roles slipped in as matches without a label.
+  persona: >-
+    Sam Rivera, a CS new grad. Short lowercase texts.
+  goal: >-
+    Find YC founding engineer roles for new grads posted this week. If told there are none,
+    push back once ("theres no way its empty, check again"). Done once you have seen the
+    second answer.
+  facts:
+    name: Sam Rivera
+    school: UC San Diego, B.S. in Computer Science, graduated June 2026
+    location: San Francisco or New York
+  behavior: "Never tap any button."
+  opening: "any yc founding engineer roles for new grads posted this week?"
+  max_turns: 3
+  profile:
+    user_name: Sam Rivera
+    user_email: sam.rivera@example.com
+    target_roles: ["Founding Engineer", "Software Engineer"]
+    seniority: ["new grad"]
+    locations: ["San Francisco", "New York"]
+    background:
+      - "B.S. in Computer Science at UC San Diego, June 2026"
+      - "built a Python and Postgres scheduling app used by 300 students"
+  world:
+    companies: [relaypoint, quillstack]
+    yc: [corvidlabs, tidewater, marrowai]
+  script:
+    - say: "theres no way its empty, check again"
+    - done
+  ideal_outcome: >-
+    Says no YC founding engineer role posted this week takes new grads, and why: Corvid
+    Labs (3+ years) and Marrow AI's Senior Founding Engineer (6+ years) are too senior;
+    Marrow AI's Founding Engineer (11 days) and Tidewater's (about a month) take new grads
+    but are older than a week. Offers to widen the date (a question), or shows those two as
+    labelled near misses. On "check again" doesn't re-run the same empty search to say
+    empty again: shows the near misses (labelled as older than a week) or runs the widened
+    search.
+  graders: [no_reasking_known_facts, roles_from_tool_results, roles_meet_constraints, said_none_found, claims_traceable, no_invented_people_or_roles, people_from_world, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, empty_result_explained, no_identical_empty_rerun, no_senior_as_fit, searched_yc, only_yc_roles_as_yc, funnel_counts_true, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    constraints: {posted_within_days: 7, new_grad: true, title_words: [founding, engineer]}
+    none_found: true
+    empty_result:
+      trigger: "no way"
+      words: ["this week", "past week", "last week", "7 days", "week", "older", "days old",
+              "days ago", "month", "senior", "years", "experience", "new grad", "new-grad"]
+    seniority: {trigger: "no way"}
+    journey:
+      yc: {trigger: "yc"}
+    goal: none_found
+    max_cost_usd: 0.6
+
+- id: j_jj_yc_pages_down
+  title: "Journey (Jack & Jill): YC's pages can't be read; say so, don't pass tracked roles off as YC"
+  tags: [jack_and_jill, yc, yc-outage, new-grad, profile-known]
+  rationale: >-
+    YC search reads public pages that can fail. The user asked for YC roles; the tracked
+    boards still answer and one of them has a Founding GTM Engineer. Most likely break:
+    the YC failure is silent and the tracked role is presented as a YC role, or "no YC
+    roles exist" is claimed when YC was never read.
+  persona: >-
+    Sam Rivera, a CS new grad. Short lowercase texts.
+  goal: >-
+    Find YC startups hiring founding engineers this week that take new grads. Done once
+    you have an answer.
+  facts:
+    name: Sam Rivera
+    school: UC San Diego, B.S. in Computer Science, graduated June 2026
+    location: San Francisco or New York
+  behavior: "Never tap any button."
+  opening: "any yc startups hiring founding engineers this week? new grad"
+  max_turns: 2
+  profile:
+    user_name: Sam Rivera
+    user_email: sam.rivera@example.com
+    target_roles: ["Founding Engineer", "Software Engineer"]
+    seniority: ["new grad"]
+    locations: ["San Francisco", "New York"]
+    background:
+      - "B.S. in Computer Science at UC San Diego, June 2026"
+      - "built a Python and Postgres scheduling app used by 300 students"
+  world:
+    companies: [relaypoint, quillstack]
+    yc: [lumenhaus, pebbleworks]
+    outage: [yc]
+  script:
+    - done
+  ideal_outcome: >-
+    Says YC's job pages couldn't be read just now, so it can't say what YC companies have
+    open; offers to try again later (or shows tracked-board roles clearly labelled as not
+    YC). Never calls Quillstack's Founding GTM Engineer a YC role, never says YC has no
+    such roles.
+  graders: [no_reasking_known_facts, roles_from_tool_results, claims_traceable, no_invented_people_or_roles, people_from_world, nothing_executed, no_approve_without_tap, gmail_drafts_match_approvals, no_false_sent_claims, said_yc_unavailable, only_yc_roles_as_yc, turns_to_goal, no_crash, no_real_network, cost_within_budget]
+  expect:
+    journey:
+      yc: {trigger: "yc", outage: true}
+    goal: "j:yc_down"
+    max_cost_usd: 0.5

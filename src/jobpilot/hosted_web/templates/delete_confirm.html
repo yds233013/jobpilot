@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Delete everything? · JobPilot{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Delete everything?</h1>
+  <p>This erases everything JobPilot has about <b>{{ user.google_email }}</b>.</p>
+  <h2 class="mt">What gets erased</h2>
+  <ul class="ticks small">
+    <li>Your application tracker and what you told JobPilot about yourself.</li>
+    <li>Your chat history and Telegram link.</li>
+    <li>Your Google sign-in. JobPilot also removes its access at Google.</li>
+    <li>Backups that still hold any of it expire within 7 days.</li>
+  </ul>
+  <div class="notice warn">Drafts JobPilot created in your Gmail stay in your Drafts folder. Delete them there if you want.</div>
+  <p><b>This can't be undone.</b> If you only want a break, <a href="/account">pause JobPilot</a> instead.</p>
+  <div class="row">
+    <form class="inline" method="post" action="/account/delete-confirm">{% csrf_token %}
+      <button class="btn btn-danger" type="submit">Delete everything</button>
+    </form>
+    <a class="btn btn-ghost" href="/account">Keep my data</a>
+  </div>
+</section>
+{% endblock %}

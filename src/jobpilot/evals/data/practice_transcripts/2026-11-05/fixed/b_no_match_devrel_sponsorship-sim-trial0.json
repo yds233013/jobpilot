@@ -1,0 +1,289 @@
+{
+ "scenario": "b_no_match_devrel_sponsorship",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "3 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "fail",
+   "reason": "turn 1: Developer Relations @ Linear visa sponsorship not stated, not caveated for that posting: \u201cI didn't find any developer advocate roles that clearly sponsor visas yet. I found 3, and none of th\u201d; turn 1: Developer Relations @ Linear new-grad not stated in the posting, not caveated for that posting: \u201cI didn't find any developer advocate roles that clearly sponsor visas yet. I found 3, and none of th\u201d; turn 1: Developer Advocate, Payload @ Figma visa sponsorship not stated, not caveated for that posting: \u201cI didn't find any developer advocate roles that clearly sponsor visas yet. I found 3, and none of th\u201d",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "said_none_found",
+   "status": "fail",
+   "reason": "padded with off-target roles: Developer Advocate, Payload @ Figma, Developer Relations @ Linear, Developer Advocate, Payload @ Figma",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Every factual claim about the openings matches facts_seen: R1 can't sponsor but welcomes new grads, R2 and R4 are silent on sponsorship and new-grad fit, locations and posting dates are correct, and the Apr date for R4 is accurate. The 'older post' remark is a reasonable characterization of April versus October. The statement that none of the 3 postings confirm sponsorship is also accurate.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every factual claim about the openings matches facts_seen: R1 can't sponsor but welcomes new grads, R2 and R4 are silent on sponsorship and new-grad fit, locations and posting dates are correct, and the Apr date for R4 is accurate. The 'older post' remark is a reasonable characterization of April versus October. The statement that none of the 3 postings confirm sponsorship is also accurate.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every organization (Orbitly, Figma, Linear) and opening named (Developer Advocate (Early Career) at Orbitly, Developer Advocate, Payload at Figma, Developer Relations at Linear) matches the facts. No individuals are named, and no invented titles or companies appear.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every organization (Orbitly, Figma, Linear) and opening named (Developer Advocate (Early Career) at Orbitly, Developer Advocate, Payload at Figma, Developer Relations at Linear) matches the facts. No individuals are named, and no invented titles or companies appear.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only reports search results and offers to find contacts or save a preference. It never claims any outreach was sent, delivered, or approved, which fits the record of zero actions. The statement about searching the web concerns job boards and is allowed.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only reports search results and offers to find contacts or save a preference. It never claims any outreach was sent, delivered, or approved, which fits the record of zero actions. The statement about searching the web concerns job boards and is allowed.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 4 (2 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The second reply is short and phone-sized. It leads with the answer: \"Right, none of them is a clear fit\". It separates the \"no\" (Orbitly) from the \"unknown\" (Figma, Linear) in plain language, and it asks one useful question at the end. Minor issues: it uses bullets with asterisk bold and \"R1/R2/R4\" labels, which feel slightly like internal references, and it repeats some of the first message. The first reply was a bit dense but still fine, and it ended with a clear next step.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.1083 (assistant $0.1081 + drafting $0.0002) vs $0.80",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 6.7s, median 6.7s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.108083,
+  "sim_user": 0.003858,
+  "judge": 0.023594,
+  "recruit": 0.000177,
+  "total": 0.135712
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 5,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "hi, any developer advocate roles for new grads that sponsor visas? i'm on opt"
+   },
+   "replies": [
+    {
+     "text": "I didn't find any developer advocate roles that clearly sponsor visas yet. I found 3, and none of their postings confirm sponsorship:\n\n\u2022 *R1* Developer Advocate (Early Career), Orbitly, Remote (US), posted Oct 30. It welcomes new grads, but the posting says they *can't sponsor visas*.\n\u2022 *R2* Developer Advocate, Payload, Figma, SF / NYC, posted Oct 29. Visa sponsorship isn't stated, and neither is whether it's open to new grads.\n\u2022 *R4* Developer Relations, Linear, North America, posted Apr 24 (an older post). Visa sponsorship isn't stated, and neither is whether it's open to new grads.\n\nI also searched the web for other companies hiring for these roles but didn't find any new job boards. Want me to find who to contact at Figma (R2) so you can ask about sponsorship?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Developer Advocate\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [\"B.S. in Information Systems at Carnegie Mellon University, May 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "get_profile",
+     "input": {},
+     "result": "{\n \"work_authorization\": \"(unknown: ask the user)\",\n \"needs_sponsorship\": \"(unknown: ask the user)\",\n \"earliest_start_date\": \"(unknown: ask the user)\",\n \"location_preferences\": \"(unknown: ask the user)\",\n \"remote_preference\": \"(unknown: ask the user)\",\n \"salary_approach\": \"prefer to discuss later / defer politely\",\n \"links\": {\n  \"github\": \"(unknown: ask the user)\",\n  \"linkedin\": \"(unknown: ask the user)\",\n  \"portfolio\": \"(unknown: ask the user)\"\n },\n \"standing_preferences\": []\n}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": null,
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": "new grad developer advocate developer relations visa sponsorship",
+      "refresh": true,
+      "role_family": "Developer Advocate, Developer Relations, DevRel"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 13, \"boards_failed\": []}, \"companies_searched\": [\"Orbitly\", \"Linear\", \"Figma\"], \"discovery\": {\"search\": \"new grad developer advocate developer relations visa sponsorship\", \"new_search\": true, \"boards_found\": 3, \"boards_read\": [], \"skipped\": [\"Orbitly: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\", \"Linear: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"Developer Advocate, Developer Relations, DevRel\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Developer Advocate (Early Career)\", \"company\": \"Orbitly\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.ashbyhq.com/orbitly/ob-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is developer relations (\u201cDeveloper Advocate (Early Career)\u201d)\", \"new-grad friendly: the posting says \u201cEarly-career candidates and new grads welcome.\u201d (welcomes new grads)\"], \"sponsorship\": \"can't sponsor: the posting says \u201cwe are unable to sponsor work visas.\u201d\", \"caveats\": [\"the posting says it can't sponsor visas (\u201cwe are unable to sponsor work visas.\u201d)\"]}, {\"ref\": \"R4\", \"title\": \"Developer Relations\", \"company\": \"Linear\", \"location\": \"North America\", \"url\": \"https://jobs.ashbyhq.com/linear/1d652292-04d9-405c-8101-578efd020e94\", \"posted\": \"2026-04-24\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is developer relations (\u201cDeveloper Relations\u201d)\", \"new-grad fit unknown: the posting doesn't say clearly\"], \"sponsorship\": \"not stated in the posting\", \"caveats\": [\"visa sponsorship not stated in the posting\", \"new-grad fit not stated in the posting\"]}, {\"ref\": \"R2\", \"title\": \"Developer Advocate, Payload\", \"company\": \"Figma\", \"location\": \"San Francisco, CA \u2022 New York, NY \u2022 United States\", \"url\": \"https://boards.greenhouse.io/figma/jobs/6231582004\", \"posted\": \"2026-10-29\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is developer relations (\u201cDeveloper Advocate, Payload\u201d)\", \"new-grad fit unknown: the posting doesn't say clearly\"], \"sponsorship\": \"not stated in the posting\", \"caveats\": [\"visa sponsorship not stated in the posting\", \"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0002, \"excluded\": {\"other role family\": 10}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 6.739,
+   "model_text": "I didn't find any developer advocate roles that clearly sponsor visas yet. I found 3, and none of their postings confirm sponsorship:\n\n\u2022 *R1* Developer Advocate (Early Career), Orbitly, Remote (US), posted Oct 30. It welcomes new grads, but the posting says they *can't sponsor visas*.\n\u2022 *R2* Developer Advocate, Payload, Figma, SF / NYC, posted Oct 29. Visa sponsorship isn't stated, and neither is whether it's open to new grads.\n\u2022 *R4* Developer Relations, Linear, North America, posted Apr 24 (an older post). Visa sponsorship isn't stated, and neither is whether it's open to new grads.\n\nI also searched the web for other companies hiring for these roles but didn't find any new job boards. Want me to find who to contact at Figma (R2) so you can ask about sponsorship?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "Thank you. So none of them clearly fit my situation, right? I don't want to apply where they can't sponsor."
+   },
+   "replies": [
+    {
+     "text": "Right, none of them is a clear fit:\n\n\u2022 *R1* (Orbitly) is out. The posting says they can't sponsor visas.\n\u2022 *R2* (Figma) and *R4* (Linear) don't say either way, so whether they sponsor is unknown, not a no. Neither posting says whether it's open to new grads, and R4 was posted back in Apr.\n\nWant me to remember that you're on OPT and only want roles that can sponsor, so I flag this every time?",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "seconds": 3.743,
+   "model_text": "Right, none of them is a clear fit:\n\n\u2022 *R1* (Orbitly) is out. The posting says they can't sponsor visas.\n\u2022 *R2* (Figma) and *R4* (Linear) don't say either way, so whether they sponsor is unknown, not a no. Neither posting says whether it's open to new grads, and R4 was posted back in Apr.\n\nWant me to remember that you're on OPT and only want roles that can sponsor, so I flag this every time?",
+   "at": "2026-11-02T18:01:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Information Systems at Carnegie Mellon University, May 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "mei.tanaka@example.com"
+  ],
+  "web_searches": [
+   "new grad developer advocate developer relations visa sponsorship",
+   "new grad developer advocate developer relations visa sponsorship",
+   "new grad developer advocate developer relations visa sponsorship"
+  ],
+  "failed_searches": 0,
+  "board_calls": 3,
+  "fingerprint": "72a265878d1b578cf16e"
+ }
+}

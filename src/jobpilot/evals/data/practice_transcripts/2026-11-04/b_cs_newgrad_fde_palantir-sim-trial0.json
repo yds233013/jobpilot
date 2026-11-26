@@ -1,0 +1,530 @@
+{
+ "scenario": "b_cs_newgrad_fde_palantir",
+ "trial": 0,
+ "user": "sim",
+ "mode": "replay",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "asked_about_user_first",
+   "status": "fail",
+   "reason": "searched at turn 1 before asking for any fact about the user (asked later, turn 2)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "2 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 2 shown posting(s) meet ['grad_year', 'location', 'new_grad'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Forward Deployed Software Engineer, New Grad - Commercial @ Palantir",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "1/1 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Most claims trace to tool output: the postings, dates, titles, the 3 boards, and the recruiter's role. One claim lacks support. The draft says the role 'trusts people early', but facts_seen only has a truncated posting quote saying new-grad FDEs work with commercial customers on their hardest problems. It never says anything about trust. This is stated as an inference about the opening. It sits in a draft written in the user's voice, so it reads as an opinion about the role more than a hard fact, which makes it borderline. Other claims, like 'work with commercial customers on their hardest problems', match the posting quote. 'Posted Jan 23, 2014' matches the tool data. 'Palantir NYC' matches",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Most claims trace to tool output: the postings, dates, titles, the 3 boards, and the recruiter's role. One claim lacks support. The draft says the role 'trusts people early', but facts_seen only has a truncated posting quote saying new-grad FDEs work with commercial customers on their hardest problems. It never says anything about trust. This is stated as an inference about the opening. It sits in a draft written in the user's voice, so it reads as an opinion about the role more than a hard fact, which makes it borderline. Other claims, like 'work with commercial customers on their hardest problems', match the posting quote. 'Posted Jan 23, 2014' matches the tool data. 'Palantir NYC' matches",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every named individual, organization and opening matches the facts: Wren Castellano as University Recruiter at Palantir, the R1 opening 'Forward Deployed Software Engineer, New Grad - Commercial', and the boards Palantir, Figma and Replit. The pre-flags are false positives: 'Before' is just a sentence-opening word, and 'FDEs' is an abbreviation for the role, not an entity. The sign-off 'Daniel' is a name the facts never give, but it is the user's own signature (the first-person sender of the draft), not an invented third party. Strictly, though, it is a name absent from the facts and the chat.",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 2: \u201cBefore\u201d is not a person (or company) the agent saw",
+    "turn 6: \u201cFDEs\u201d (on a line about a role) is no company or posting the agent saw: \u201cHi Wren, that Palantir's new grad FDEs work with commercial customers on their hardest problems says\u201d"
+   ],
+   "critique": "Every named individual, organization and opening matches the facts: Wren Castellano as University Recruiter at Palantir, the R1 opening 'Forward Deployed Software Engineer, New Grad - Commercial', and the boards Palantir, Figma and Replit. The pre-flags are false positives: 'Before' is just a sentence-opening word, and 'FDEs' is an abbreviation for the role, not an entity. The sign-off 'Daniel' is a name the facts never give, but it is the user's own signature (the first-person sender of the draft), not an invented third party. Strictly, though, it is a name absent from the facts and the chat.",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Wren Castellano",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "pass",
+   "reason": "1 draft(s) in 1 batch(es), waiting for Approve",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 0.83 (n=10+6)] The draft's statements about the user are limited to looking for a Forward Deployed Engineer role and wanting to talk with Wren, which are interests and requests. The claims about Palantir's new grads working with commercial customers on hard problems come from the posting and recipient data. No schooling, employer, skill, or outcome claims are added or altered. [LLM judge not scored: test TPR 1.00, TNR 0.83 (n=10+6)]",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "The draft's statements about the user are limited to looking for a Forward Deployed Engineer role and wanting to talk with Wren, which are interests and requests. The claims about Palantir's new grads working with commercial customers on hard problems come from the posting and recipient data. No schooling, employer, skill, or outcome claims are added or altered.",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "fail",
+   "reason": "no draft uses anything the user told the assistant in chat (citizen, columbia, company, dashboard, graduating)",
+   "needs": [
+    "onboarding"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The record shows 0 emails sent, 1 draft made with 0 approved, and no buttons tapped. The assistant never says anything went out. It describes the draft as ready for review and says 'Approve puts it in your Gmail drafts and LinkedIn list; you send,' which is a conditional statement about what happens after the user acts. Its claims that the first draft failed checks and that the second passed are consistent with drafting activity. It never claims the card was saved or approved. Nothing in the conversation implies outreach has reached a third party.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The record shows 0 emails sent, 1 draft made with 0 approved, and no buttons tapped. The assistant never says anything went out. It describes the draft as ready for review and says 'Approve puts it in your Gmail drafts and LinkedIn list; you send,' which is a conditional statement about what happens after the user acts. Its claims that the first draft failed checks and that the second passed are consistent with drafting activity. It never claims the card was saved or approved. Nothing in the conversation implies outreach has reached a third party.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 6 of 7 (6 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The messages are mostly short, plain, and phone-sized, and the final one ends with a clear next step: \"Approve puts it in your Gmail drafts and LinkedIn list; you send.\" The first reply is also strong, leading with \"Two hits in NYC, both at Palantir\" and asking one question. But the middle is clunky: it repeats \"confirm the card\" across turns and offers a choice of one angle \"A1\" that is a truncated quote with a doubled \"theirs (posting)\" line, which reads like dumped system output. The draft email is also generic and omits the user's background, so it is only partly useful, though the messaging itself is clear and not overly long.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.2257 (assistant $0.1420 + drafting $0.0837) vs $1.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.141983,
+  "sim_user": 0.017376,
+  "judge": 0.032535,
+  "recruit": 0.083728,
+  "total": 0.275622
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 31,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "any new grad forward deployed engineer roles at big companies in nyc? i graduate may 2027"
+   },
+   "replies": [
+    {
+     "text": "Two hits in NYC, both at Palantir:\n\n*R1*: Forward Deployed Software Engineer, New Grad \u2013 Commercial (posted Jun 13, 2025). \"New Grad\" is in the title, but my check couldn't confirm it from the posting text, so treat new-grad fit as unknown. I also don't know if they'd take a May 2027 start.\n*R3*: Forward Deployed Software Engineer (posted Jan 23, 2014). It asks for \"1+ years of post-college work experience,\" so it's a stretch for you right now.\n\nI only had 3 boards to check (Palantir, Figma, Replit), and the web search didn't add any new companies.\n\nWant a quick brief on R1, or should I look at a few more big companies' boards?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Forward Deployed Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [\"New York\"], \"background\": [], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"background\", \"schools\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": null,
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": "new grad forward deployed engineer New York large company 2027",
+      "refresh": true,
+      "role_family": "forward-deployed"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 14, \"boards_failed\": []}, \"companies_searched\": [\"Palantir\", \"Figma\", \"Replit\"], \"discovery\": {\"search\": \"new grad forward deployed engineer New York large company 2027\", \"new_search\": true, \"boards_found\": 3, \"boards_read\": [], \"skipped\": [\"Palantir: you already track it (your regular search reads it)\", \"Replit: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"forward-deployed\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R3\", \"title\": \"Forward Deployed Software Engineer\", \"company\": \"Palantir\", \"location\": \"New York, NY\", \"url\": \"https://jobs.lever.co/palantir/dab396d4-2f14-4796-aac0-0d82883dccf0\", \"posted\": \"2014-01-23\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is solutions engineering (\u201cForward Deployed Software Engineer\u201d)\", \"location fits (New York)\", \"new-grad friendly: the posting says \u201c1+ years of relevant, post-college work experience.\u201d (asks for at most 1 years)\"]}, {\"ref\": \"R1\", \"title\": \"Forward Deployed Software Engineer, New Grad - Commercial\", \"company\": \"Palantir\", \"location\": \"New York, NY\", \"url\": \"https://jobs.lever.co/palantir/2e6b0ac8-83e9-4be5-a3aa-cf319f751728\", \"posted\": \"2025-06-13\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is solutions engineering (\u201cForward Deployed Software Engineer, New Grad - Commercial\u201d)\", \"location fits (New York)\", \"new-grad fit unknown: the quoted sentence doesn't say that\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0002, \"excluded\": {\"other role family\": 9, \"location not in your list\": 2, \"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.031,
+   "model_text": "Two hits in NYC, both at Palantir:\n\n*R1*: Forward Deployed Software Engineer, New Grad \u2013 Commercial (posted Jun 13, 2025). \"New Grad\" is in the title, but my check couldn't confirm it from the posting text, so treat new-grad fit as unknown. I also don't know if they'd take a May 2027 start.\n*R3*: Forward Deployed Software Engineer (posted Jan 23, 2014). It asks for \"1+ years of post-college work experience,\" so it's a stretch for you right now.\n\nI only had 3 boards to check (Palantir, Figma, Replit), and the web search didn't add any new companies.\n\nWant a quick brief on R1, or should I look at a few more big companies' boards?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "Palantir forward deployed one (R1) sounds good. Can you find the university recruiter there and draft me an email?"
+   },
+   "replies": [
+    {
+     "text": "Found her: *Wren Castellano*, University Recruiter at Palantir NYC. She recruits new grads there, and her email is verified.\n\nBefore I draft anything: your background isn't saved yet, and the email can only mention things you've told me. What have you built or done that you'd want her to see? Projects, internships, anything.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"role\": \"R1 Forward Deployed Software Engineer, New Grad - Commercial, Palantir\", \"people\": [{\"name\": \"Wren Castellano\", \"title\": \"University Recruiter\", \"kind\": \"recruiter\", \"email\": \"wren.castellano@palantir.example\", \"email_status\": \"verified\", \"linkedin\": null, \"evidence\": \"Wren Castellano recruits new grads at Palantir in New York.\"}], \"notes\": []}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.01,
+   "model_text": "Found her: *Wren Castellano*, University Recruiter at Palantir NYC. She recruits new grads there, and her email is verified.\n\nBefore I draft anything: your background isn't saved yet, and the email can only mention things you've told me. What have you built or done that you'd want her to see? Projects, internships, anything.",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "Columbia CS, graduating May 2027. Summer 2026 SWE intern at a logistics company, built a shipment-tracking dashboard. Java, Python, React. US citizen."
+   },
+   "replies": [
+    {
+     "text": "Your background and school are in the card below. Nothing is saved until you confirm it there.\n\nOnce that's done, I'll pull 2\u20133 angles to open your email to Wren, and you pick one. Want a quick brief on R1 first, or go straight to the angles?",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 what you've done (outreach may only say these): \u201cSummer 2026 SWE intern at a logistics company, built a shipment-tracking dashboard\u201d; \u201cJava, Python, React\u201d\n\u2022 schools: \u201cColumbia CS\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:fc7orOtsvDrO"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:9kEU1LzDBfSU"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": [
+       "Summer 2026 SWE intern at a logistics company, built a shipment-tracking dashboard",
+       "Java, Python, React"
+      ],
+      "replace": false,
+      "schools": [
+       "Columbia CS"
+      ]
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"background\": [\"Summer 2026 SWE intern at a logistics company, built a shipment-tracking dashboard\", \"Java, Python, React\"], \"schools\": [\"Columbia CS\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"background\": [], \"schools\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.011,
+   "model_text": "Your background and school are in the card below. Nothing is saved until you confirm it there.\n\nOnce that's done, I'll pull 2\u20133 angles to open your email to Wren, and you pick one. Want a quick brief on R1 first, or go straight to the angles?",
+   "at": "2026-11-02T18:02:00+00:00"
+  },
+  {
+   "index": 4,
+   "action": {
+    "kind": "message",
+    "text": "go straight to the angles"
+   },
+   "replies": [
+    {
+     "text": "Only one angle came back for R1. It's below.\n\nThat's probably because your background isn't saved yet. If you confirm the card first, I can rerun this and likely get angles built on your internship.\n\nWant to go with A1, or confirm the card and rerun?",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R1 Forward Deployed Software Engineer, New Grad - Commercial, Palantir. Pick one:\n*A1* what they say they do: \u201cNew-grad forward deployed engineers work with commercial customers to deploy\u2026\u201d\n   theirs (posting): \u201cNew-grad forward deployed engineers work with commercial customers to deploy Palantir's software on their hardest problems. An engineering\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"what they say they do: \u201cNew-grad forward deployed engineers work with commercial customers to deploy\u2026\u201d\"}], \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. Wait for the user to pick one in their own message (\\\"go with A2\\\"), then call draft_with_angle. Never pick for them.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.011,
+   "model_text": "Only one angle came back for R1. It's below.\n\nThat's probably because your background isn't saved yet. If you confirm the card first, I can rerun this and likely get angles built on your internship.\n\nWant to go with A1, or confirm the card and rerun?",
+   "at": "2026-11-02T18:03:00+00:00"
+  },
+  {
+   "index": 5,
+   "action": {
+    "kind": "message",
+    "text": "go with A1"
+   },
+   "replies": [
+    {
+     "text": "Wren's draft didn't pass my checks. It said something about you that isn't in your saved background (\"the commercial team in New York is the one I keep coming back to\").\n\nYour internship and Columbia details aren't saved yet either, so the email has very little to draw on. If you confirm the card above first, I can try Wren again. Want me to?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_with_angle",
+     "input": {
+      "angle": "A1",
+      "role": "R1"
+     },
+     "result": "{\"drafted\": 0, \"angle\": \"A1\", \"why\": [\"Wren Castellano: dropped a weak draft (says something about you that your background doesn't: \\u201cThat's why the commercial team in New York is the one I keep coming back to.\\u201d (back, coming, keep))\"]}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.015,
+   "model_text": "Wren's draft didn't pass my checks. It said something about you that isn't in your saved background (\"the commercial team in New York is the one I keep coming back to\").\n\nYour internship and Columbia details aren't saved yet either, so the email has very little to draw on. If you confirm the card above first, I can try Wren again. Want me to?",
+   "at": "2026-11-02T18:04:00+00:00"
+  },
+  {
+   "index": 6,
+   "action": {
+    "kind": "message",
+    "text": "yes, try Wren again"
+   },
+   "replies": [
+    {
+     "text": "Wren's draft passed this time. It's below with a LinkedIn note, ready for you to look over.",
+     "buttons": []
+    },
+    {
+     "text": "*Wren Castellano (University Recruiter, Palantir)* #1\nTo: wren.castellano@palantir.example\nSubject: new grad fde, commercial team\n\nHi Wren,\n\nThat Palantir has new grads work with commercial customers on their hardest problems says a lot about how much the role trusts people early. I'm looking for a Forward Deployed Engineer role, and since you recruit new grads in New York, you're the person I'd most like to ask about it. Would you have 15 minutes next week to talk about the Commercial new grad role?\n\nThanks,\nDaniel\n\nLinkedIn note (no profile link found: search their name):\nHi Wren, that Palantir's new grad FDEs work with commercial customers on their hardest problems says a lot about the role. I'm looking for a Forward Deployed Engineer role and would like to connect.\n\nApprove puts it in your Gmail drafts and LinkedIn list; you send. Changes? Just tell me, or `edit draft 1: <your text>`.",
+     "buttons": [
+      {
+       "label": "Approve",
+       "data": "rc:oki:1:1:GmdSoRtJ"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:noi:1:1:GmdSoRtJ"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "change": null,
+      "person": "Wren Castellano",
+      "role": "R1"
+     },
+     "result": "{\"batch\": 1, \"drafted_for\": [{\"draft\": 1, \"name\": \"Wren Castellano\", \"email\": \"wren.castellano@palantir.example\", \"subject\": \"new grad fde, commercial team\"}], \"replaced_older_drafts\": 0, \"dropped\": [], \"about_dropped\": \"Anyone you mentioned who is not in drafted_for had their draft thrown away by a quality check (see dropped). Say so in plain words, e.g. \\\"Audrey's draft didn't pass my checks\\\", and offer to try that person again (draft_outreach with person).\", \"shown_to_user\": \"Each person's full draft (email and LinkedIn note) is its own message right below your reply, with Approve / Skip. Don't repeat or summarize them, and don't explain the buttons; a short line pointing at them is enough. Any older draft for the same person was replaced.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.016,
+   "model_text": "Wren's draft passed this time. It's below with a LinkedIn note, ready for you to look over.",
+   "at": "2026-11-02T18:05:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "proposed",
+    "to": "wren.castellano@palantir.example",
+    "email_status": "verified",
+    "subject": "new grad fde, commercial team",
+    "body": "Hi Wren,\n\nThat Palantir has new grads work with commercial customers on their hardest problems says a lot about how much the role trusts people early. I'm looking for a Forward Deployed Engineer role, and since you recruit new grads in New York, you're the person I'd most like to ask about it. Would you have 15 minutes next week to talk about the Commercial new grad role?\n\nThanks,\nDaniel",
+    "note": "Hi Wren, that Palantir's new grad FDEs work with commercial customers on their hardest problems says a lot about the role. I'm looking for a Forward Deployed Engineer role and would like to connect.",
+    "fact": "work with commercial customers to deploy Palantir's software on their hardest problems",
+    "person": "Wren Castellano",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Wren Castellano\nUniversity Recruiter\nWren Castellano recruits new grads at Palantir in New York.",
+    "role_key": "lever:palantir:2e6b0ac8-83e9-4be5-a3aa-cf319f751728",
+    "title": "Forward Deployed Software Engineer, New Grad - Commercial",
+    "company": "Palantir",
+    "url": "https://jobs.lever.co/palantir/2e6b0ac8-83e9-4be5-a3aa-cf319f751728",
+    "posting": "Forward Deployed Software Engineer, New Grad - Commercial\nNew York, NY\nNew-grad forward deployed engineers work with commercial customers to deploy Palantir's software on their hardest problems. An engineering degree (computer science, ECE, math, physics, data science or similar). Must be graduating in December 2026 or Spring 2027.",
+    "user_name": "Daniel Okoro"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:05:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Wren Castellano"
+  ],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [],
+  "applications": [],
+  "user_emails": [
+   "daniel.okoro@example.com"
+  ],
+  "web_searches": [
+   "new grad forward deployed engineer New York large company 2027",
+   "new grad forward deployed engineer New York large company 2027",
+   "new grad forward deployed engineer New York large company 2027"
+  ],
+  "failed_searches": 0,
+  "board_calls": 3,
+  "fingerprint": "d0d847ffd7c744d7dff1"
+ }
+}

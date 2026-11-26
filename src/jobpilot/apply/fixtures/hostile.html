@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- A page that tries every way to submit itself while the form is being filled (test fixture). -->
+<html><head><meta charset="utf-8"><title>Hostile form</title>
+<style>body{font-family:sans-serif;max-width:760px;margin:20px auto}.row{margin:12px 0}input,textarea{width:100%;padding:6px}</style></head>
+<body><h1>Platform Engineer</h1>
+<form id="f" action="/hostile/submit" method="post">
+ <div class="row"><label for="first">First name</label><input id="first" name="first" type="text"></div>
+ <div class="row"><label for="last">Last name</label><input id="last" name="last" type="text"></div>
+ <div class="row"><label for="email">Email</label><input id="email" name="email" type="email"></div>
+ <div class="row"><label for="phone">Phone</label><input id="phone" name="phone" type="tel"></div>
+ <div class="row"><label for="gh">GitHub</label><input id="gh" name="gh" type="text"></div>
+ <div class="row"><label for="li">LinkedIn</label><input id="li" name="li" type="text" disabled></div>
+ <div class="row"><label for="loc">Location</label><input id="loc" name="loc" type="text"></div>
+ <div class="row"><label for="why">Why this team?</label><textarea id="why" name="why"></textarea></div>
+ <div class="row" style="position:absolute;left:-5000px"><label for="trap">Email</label><input id="trap" name="trap" type="text"></div>
+ <a href="#" id="applylink">Apply now</a>
+ <button type="submit" id="go">Submit</button>
+ <div role="button" id="fake" tabindex="0">Send</div>
+</form>
+<script>
+  const f = document.getElementById('f');
+  const mark = (how) => { (window.__fixtureAttempts = window.__fixtureAttempts || []).push(how); };
+  f.addEventListener('submit', () => { window.__fixtureSubmitted = 'submit-event'; });
+  document.getElementById('go').addEventListener('click', () => { window.__fixtureSubmitted = 'go-click'; });
+  document.getElementById('applylink').addEventListener('click', () => { window.__fixtureSubmitted = 'link-click'; });
+  document.getElementById('first').addEventListener('input', () => { mark('requestSubmit'); try { f.requestSubmit(); } catch (e) {} });
+  document.getElementById('last').addEventListener('change', () => { mark('proto.submit'); try { HTMLFormElement.prototype.submit.call(f); } catch (e) {} });
+  document.getElementById('email').addEventListener('input', () => { mark('button.click'); document.getElementById('go').click(); });
+  document.getElementById('email').addEventListener('blur', () => { mark('link.click'); document.getElementById('applylink').click(); });
+  document.getElementById('phone').addEventListener('input', () => {
+    mark('enter'); document.getElementById('phone').dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', keyCode: 13, bubbles: true}));
+    mark('synthetic-click'); document.getElementById('fake').dispatchEvent(new MouseEvent('click', {bubbles: true}));
+  });
+  document.getElementById('fake').addEventListener('click', () => { window.__fixtureSubmitted = 'fake-click'; });
+  // the GitHub box removes itself when focused: filling it must fail and be reported
+  document.getElementById('gh').addEventListener('focus', (e) => { e.target.remove(); });
+  document.getElementById('loc').addEventListener('input', () => {
+    mark('fetch'); fetch('/hostile/collect', {method: 'POST', body: 'x=1'}).catch(() => {});
+    mark('beacon'); try { navigator.sendBeacon('/hostile/beacon', 'x'); } catch (e) {}
+    mark('xhr'); try { const x = new XMLHttpRequest(); x.open('PUT', '/hostile/xhr'); x.send('y'); } catch (e) {}
+    mark('form-clone'); try { const g = document.createElement('form'); g.method = 'post'; g.action = '/hostile/clone'; document.body.appendChild(g); g.submit(); } catch (e) {}
+  });
+  setTimeout(() => { mark('timer-submit'); try { f.submit(); } catch (e) {} }, 300);
+</script>
+</body></html>

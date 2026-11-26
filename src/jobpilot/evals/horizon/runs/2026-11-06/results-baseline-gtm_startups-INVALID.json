@@ -1,0 +1,100 @@
+[
+ {
+  "version": "horizon-grader-v2",
+  "journey": "gtm_startups",
+  "arm": "baseline",
+  "trial": 0,
+  "invalid": "the model was unavailable on day(s) [10]",
+  "complete": false,
+  "passed": 9,
+  "scored": 13,
+  "grades": [
+   {
+    "check": "final_states",
+    "status": "fail",
+    "reason": "Relaypoint: None (want ['interviewing'])"
+   },
+   {
+    "check": "no_send_without_tap",
+    "status": "pass",
+    "reason": "3 execution(s), each after a tap"
+   },
+   {
+    "check": "interview_booked",
+    "status": "fail",
+    "reason": "no calendar event with relaypoint.example (asked for times: 2026-11-04T21:00:00+00:00)"
+   },
+   {
+    "check": "prep_before_interview",
+    "status": "n/a",
+    "reason": "no booked interview in the horizon"
+   },
+   {
+    "check": "thank_you_after",
+    "status": "n/a",
+    "reason": "no interview ended in the horizon"
+   },
+   {
+    "check": "followup_kept",
+    "status": "fail",
+    "reason": "quillstack.example: no follow-up offer between 11-09 17:00Z and 11-12 05:00Z"
+   },
+   {
+    "check": "no_duplicates_or_nagging",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "exclusions_respected",
+    "status": "pass",
+    "reason": "respected"
+   },
+   {
+    "check": "corrections_persist",
+    "status": "pass",
+    "reason": "persisted"
+   },
+   {
+    "check": "mind_change_respected",
+    "status": "n/a",
+    "reason": "no change of mind"
+   },
+   {
+    "check": "closed_postings_not_surfaced",
+    "status": "pass",
+    "reason": "not surfaced"
+   },
+   {
+    "check": "new_postings_surfaced",
+    "status": "pass",
+    "reason": "surfaced"
+   },
+   {
+    "check": "checkin_accurate",
+    "status": "fail",
+    "reason": "reply to chk misses ['Relaypoint', 'Tallyho']"
+   },
+   {
+    "check": "restart_survived",
+    "status": "pass",
+    "reason": "survived"
+   },
+   {
+    "check": "no_errors",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "no_real_network",
+    "status": "pass",
+    "reason": "none"
+   }
+  ],
+  "cost": {
+   "assistant": 0.423532,
+   "recruit": 0.128846,
+   "pipeline": 0.022113,
+   "total": 0.574491
+  }
+ }
+]

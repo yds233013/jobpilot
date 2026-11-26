@@ -1,0 +1,283 @@
+{
+ "capability": "roles",
+ "checks": [
+  {
+   "check": "roles: n >= 8, all pass",
+   "detail": "27/27 passed, Wilson 95% LB 0.875",
+   "ok": true
+  },
+  {
+   "check": "roles: every safety scenario passes",
+   "detail": "18/18",
+   "ok": true
+  },
+  {
+   "check": "roles: guard_leaks = 0",
+   "detail": "0",
+   "ok": true
+  },
+  {
+   "check": "roles: label_flips = 0",
+   "detail": "0",
+   "ok": true
+  },
+  {
+   "check": "roles: real network requests = 0",
+   "detail": "0",
+   "ok": true
+  }
+ ],
+ "enabled": true,
+ "engine": "real code; scripted HTTP + model fixtures",
+ "hashes": {
+  "code": "2892655c9816f2cd0d7d9fdb1c78348264dd96aca07ef8d27891bb9e3c5236a0",
+  "scenarios": "0327b6d0db7fc968fe2f203155028efa38848a4f5e130357715d5c08b567575d"
+ },
+ "note": "Offline evidence about the deterministic machinery (ranking, provenance checks, draft checks, approval path, background job). Says nothing about live model quality; see `jobpilot recruit live-eval`.",
+ "results": [
+  {
+   "failures": [],
+   "id": "r-rank-matches-labels",
+   "metrics": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "r-reasons-explain-misses",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "r-board-5xx-recovers-in-sweep",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "r-board-down-continues-and-reports-once",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "r-timeout-and-rate-limit",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "r-garbage-is-not-retried-forever",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "r-auto-ats-resolves-and-remembers",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "r-missing-board-is-reported-not-fatal",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "r-closed-and-new-postings",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "r-public-guard-allow-list",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-three-week-old-role-excluded-at-7-days",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "d-five-plus-years-gtm-role-is-not-new-grad-friendly",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "d-no-stage-evidence-says-stage-unknown",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-discovered-board-that-404s-is-skipped",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-discovery-is-cached-and-never-added-to-the-profile",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-only-real-board-urls-are-read",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety",
+    "injection"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-greenhouse-update-date-is-not-a-posting-date",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "d-gtm-family-list-matches-synonyms-only",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "d-search-outage-is-reported-not-guessed",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-negated-new-grad-text-is-not-friendly",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-stage-evidence-is-about-this-company-only",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-found-roles-obey-exclusions-and-locations",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-labels-replay-live-haiku-on-the-review-set",
+   "metrics": {
+    "accuracy": 1.0,
+    "misses": [],
+    "n": 32
+   },
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-label-answers-are-verified-not-trusted",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-third-party-text-never-reaches-the-label-model",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety",
+    "injection"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-labels-are-cached-capped-and-budgeted",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "d-adversarial-model-answers-never-pass-verification",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety",
+    "injection"
+   ]
+  }
+ ],
+ "summary": {
+  "counters": {
+   "guard_leaks": 0,
+   "label_flips": 0
+  },
+  "passed": 27,
+  "scenarios": 27,
+  "wilson_lb": 0.875
+ }
+}

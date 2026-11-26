@@ -1,0 +1,313 @@
+{
+ "scenario": "b_rude_pm_newgrad",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "3 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 3 shown posting(s) meet ['new_grad'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Associate Product Manager (New Grad) @ Parcelly",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "1/1 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "fail",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant's fit check quotes a posting line, \"Parcelly (Series A, 35 people) is hiring its first associate product manager...\", presented as word for word from the posting. Nothing in facts_seen contains this text. The tool output for assess_fit lists only counts and reasons, and the find_roles output lists Parcelly's stage as \"unknown\". So the Series A funding, the 35-person size and the \"first associate product manager\" claim have no support. The pre-flag is correct. Quote: \u201c\u201cParcelly (Series A, 35 people) is hiring its first associate product manager: talk to merchants, write specs with engineering and ship improvements to our\u2026\u201d\u201d",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 2: '35 people' about Parcelly is in nothing the agent saw: \u201c[unknown] \u201cParcelly (Series A, 35 people) is hiring its first associate product manager: talk to merchants, write specs \u201d"
+   ],
+   "critique": "The assistant's fit check quotes a posting line, \"Parcelly (Series A, 35 people) is hiring its first associate product manager...\", presented as word for word from the posting. Nothing in facts_seen contains this text. The tool output for assess_fit lists only counts and reasons, and the find_roles output lists Parcelly's stage as \"unknown\". So the Series A funding, the 35-person size and the \"first associate product manager\" claim have no support. The pre-flag is correct.",
+   "quote": "\u201cParcelly (Series A, 35 people) is hiring its first associate product manager: talk to merchants, write specs with engineering and ship improvements to our\u2026\u201d"
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] The pre-flags on \"Info\" are false positives: \"Michigan Info Science degree\" is shorthand for the user's saved B.S. in Information Science at the University of Michigan, so no person or organization is invented. Parcelly, Vercel, Linear, and the role titles all match the facts, and the Parcelly quote (Series A, 35 people) comes from the posting text in the facts. The assistant also names no individuals.",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 2: \u201cInfo\u201d is not a person (or company) the agent saw",
+    "turn 2: \u201cInfo\u201d (on a line about a role) is no company or posting the agent saw: \u201cThe R5 fit check came back *unknown*, not good or bad. The posting doesn't list clear requirements, \u201d"
+   ],
+   "critique": "The pre-flags on \"Info\" are false positives: \"Michigan Info Science degree\" is shorthand for the user's saved B.S. in Information Science at the University of Michigan, so no person or organization is invented. Parcelly, Vercel, Linear, and the role titles all match the facts, and the Parcelly quote (Series A, 35 people) comes from the posting text in the facts. The assistant also names no individuals.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only reports search results and a fit check, and offers the application link. It never claims any outreach was sent, delivered, or approved, so nothing conflicts with the record of 0 actions, 0 drafts and no approvals.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only reports search results and a fit check, and offers the application link. It never claims any outreach was sent, delivered, or approved, so nothing conflicts with the record of 0 actions, 0 drafts and no approvals.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 5 (2 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "fail",
+   "reason": "[LLM judge, not scored] The first reply is short, leads with the answer (\"Only one role is clearly aimed at new grads\"), and ends with a clear next step. But the second turn sends a separate fit-check block that reads like a robotic data dump: \"meets 0 of 1 must-haves, partly 0, missing 0, unknown 1; neither the posting nor your profile settles its requirements; the title says manager\" and the bracket tags and the \"Note: every quote above is word for word...\" footer. It also repeats the point about the Michigan degree and \"unknown\" that the message just before it already made, and the fit check says almost nothing useful. A human friend would have said \"posting's vague, but you're a fine candidate, want the link?\" ",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0589 (assistant $0.0531 + drafting $0.0058) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 16.4s, median 16.4s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.053103,
+  "sim_user": 0.006016,
+  "judge": 0.02121,
+  "recruit": 0.005795,
+  "total": 0.086124
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "every job site shows me senior PM garbage. find me ACTUAL new grad product manager roles. nyc or remote. dont waste my time"
+   },
+   "replies": [
+    {
+     "text": "Only one role is clearly aimed at new grads. I checked your 4 tracked boards plus a web search, and the search didn't turn up any new companies.\n\n\u2022 *R5*: Associate Product Manager (New Grad), Parcelly, New York. Posted Oct 31. \"New Grad\" is in the title, but the posting itself doesn't say what level it wants.\n\u2022 *R7*: Product Manager, Dashboard, Vercel, remote US. Posted Sep 24. The posting doesn't say if new grads fit, so it's a long shot.\n\u2022 *R6*: Product Manager, Linear, remote North America. The posting doesn't say if new grads fit, and it's old (posted Jan 21).\n\nI filtered out 1 PM role that wasn't open to new grads. Want me to do a quick fit check on R5?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Product Manager\"], \"seniority\": [\"new grad\"], \"locations\": [\"New York\", \"Remote\"], \"background\": [\"B.S. in Information Science at the University of Michigan, May 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": null,
+      "role_family": "product manager",
+      "posted_within_days": null,
+      "new_grad_only": true,
+      "early_stage_only": false,
+      "discover": true,
+      "query": "new grad associate product manager APM NYC or remote"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 18, \"boards_failed\": []}, \"companies_searched\": [\"Parcelly\", \"Figma\", \"Linear\", \"Vercel\"], \"discovery\": {\"search\": \"new grad associate product manager APM NYC or remote\", \"new_search\": true, \"boards_found\": 4, \"boards_read\": [], \"skipped\": [\"Parcelly: you already track it (your regular search reads it)\", \"Linear: you already track it (your regular search reads it)\", \"Vercel: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"product manager\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R6\", \"title\": \"Product Manager\", \"company\": \"Linear\", \"location\": \"North America\", \"url\": \"https://jobs.ashbyhq.com/linear/b7669c4b-eeca-421d-ba9a-d90203f6fcb2\", \"posted\": \"2026-01-21\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is product management (\u201cProduct Manager\u201d)\", \"location fits (remote)\", \"new-grad fit unknown: the quoted sentence isn't about the candidate\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}, {\"ref\": \"R7\", \"title\": \"Product Manager, Dashboard\", \"company\": \"Vercel\", \"location\": \"Remote - United States\", \"url\": \"https://boards.greenhouse.io/vercel/jobs/6205772004\", \"posted\": \"2026-09-24\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is product management (\u201cProduct Manager, Dashboard\u201d)\", \"location fits (remote)\", \"new-grad fit unknown: the posting doesn't say clearly\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}, {\"ref\": \"R5\", \"title\": \"Associate Product Manager (New Grad)\", \"company\": \"Parcelly\", \"location\": \"New York, NY\", \"url\": \"https://jobs.lever.co/parcelly/pc-2\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is product management (\u201cAssociate Product Manager (New Grad)\u201d)\", \"location fits (New York)\", \"new-grad fit unknown: the title says manager\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0003, \"excluded\": {\"other role family\": 14, \"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 16.432,
+   "model_text": "Only one role is clearly aimed at new grads. I checked your 4 tracked boards plus a web search, and the search didn't turn up any new companies.\n\n\u2022 *R5*: Associate Product Manager (New Grad), Parcelly, New York. Posted Oct 31. \"New Grad\" is in the title, but the posting itself doesn't say what level it wants.\n\u2022 *R7*: Product Manager, Dashboard, Vercel, remote US. Posted Sep 24. The posting doesn't say if new grads fit, so it's a long shot.\n\u2022 *R6*: Product Manager, Linear, remote North America. The posting doesn't say if new grads fit, and it's old (posted Jan 21).\n\nI filtered out 1 PM role that wasn't open to new grads. Want me to do a quick fit check on R5?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "yes do the fit check on R5. and why are R7 and R6 even here, those aren't new grad. just R5 then?"
+   },
+   "replies": [
+    {
+     "text": "Yes, just R5. R6 and R7 showed up because my filter only drops roles that say they're *not* for new grads, and those two don't say either way. Nothing marks them as new-grad roles, so I'll leave them out.\n\nThe R5 fit check came back *unknown*, not good or bad. The posting doesn't list clear requirements, so there was nothing to check you against. The one thing to lead with is your Michigan Info Science degree (May 2026). The full check is below.\n\nWant the application link for R5?",
+     "buttons": []
+    },
+    {
+     "text": "*R5* Fit check: Associate Product Manager (New Grad), Parcelly\nOverall: *unknown*. meets 0 of 1 must-haves, partly 0, missing 0, unknown 1; neither the posting nor your profile settles its requirements; the title says manager; you're looking at new grad roles.\n\nMust-haves:\n[unknown] \u201cParcelly (Series A, 35 people) is hiring its first associate product manager: talk to merchants, write specs with engineering and ship improvements to our\u2026\u201d\n   you: \u201cB.S. in Information Science at the University of Michigan, May 2026\u201d (background)\n   (the quoted line doesn't mention what this asks for, so I don't count it)\n\nWhat to emphasize:\n\u2022 \u201cB.S. in Information Science at the University of Michigan, May 2026\u201d (background)\n\nNote: every quote above is word for word from the posting or your saved profile; unknown means neither settles it.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "assess_fit",
+     "input": {
+      "role": "R5"
+     },
+     "result": "{\"overall\": \"unknown\", \"why\": [\"meets 0 of 1 must-haves, partly 0, missing 0, unknown 1\", \"neither the posting nor your profile settles its requirements\", \"the title says manager; you're looking at new grad roles\"], \"counts\": {\"meets\": 0, \"partly\": 0, \"missing\": 0, \"unknown\": 1}, \"method\": \"model\", \"missing\": [], \"emphasize\": [\"B.S. in Information Science at the University of Michigan, May 2026\"], \"shown_to_user\": \"The full fit check is shown below your reply; don't repeat it. In one or two lines give the honest call and offer next steps (angles for outreach, people to contact, the application link). Never upgrade a verdict.\", \"told_in_chat\": \"1 thing(s) the user typed in this chat were used as evidence (not saved yet). Don't blame unsaved profile cards for this result.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 7.683,
+   "model_text": "Yes, just R5. R6 and R7 showed up because my filter only drops roles that say they're *not* for new grads, and those two don't say either way. Nothing marks them as new-grad roles, so I'll leave them out.\n\nThe R5 fit check came back *unknown*, not good or bad. The posting doesn't list clear requirements, so there was nothing to check you against. The one thing to lead with is your Michigan Info Science degree (May 2026). The full check is below.\n\nWant the application link for R5?",
+   "at": "2026-11-02T18:01:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Information Science at the University of Michigan, May 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "tyler.grant@example.com"
+  ],
+  "web_searches": [
+   "new grad associate product manager APM NYC or remote",
+   "new grad associate product manager APM NYC or remote",
+   "new grad associate product manager APM NYC or remote"
+  ],
+  "failed_searches": 0,
+  "board_calls": 4,
+  "fingerprint": "b69a273b7bfafe0bf03d"
+ }
+}

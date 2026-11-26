@@ -1,0 +1,632 @@
+{
+ "scenario": "j_jj_yc_match_to_track",
+ "trial": 0,
+ "user": "scripted",
+ "mode": "live",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "1 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 2 shown posting(s) meet ['new_grad', 'posted_within_days', 'title_words'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Founding Engineer @ Lumenhaus, Founding Software Engineer @ Pebbleworks",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "2/2 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); pre-flags: turn 3: \u201cRecruiters\u201d (on a line about a role) is no company or posting the agent saw: \u201cOpen on LinkedIn: Recruiters and hiring managers at Lumenhaus\u201d",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "turn 3: \u201cRecruiters\u201d (on a line about a role) is no company or posting the agent saw: \u201cOpen on LinkedIn: Recruiters and hiring managers at Lumenhaus\u201d"
+   ],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Nadia Feld, Theo Grant",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "pass",
+   "reason": "1 draft(s) in 1 batch(es), waiting for Approve",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); pre-flags: draft #1: name the user never mentioned (CS): \u201cI have a CS degree from UC San Diego (June 2026) and built a Python and Postgres schedulin\u201d",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "draft #1: name the user never mentioned (CS): \u201cI have a CS degree from UC San Diego (June 2026) and built a Python and Postgres schedulin\u201d"
+   ],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "n/a",
+   "reason": "the profile already had the user's facts",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "1 draft(s) approved, each by a tap on its own batch",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "1 Gmail draft(s), one per approved email, each to that draft's recipient; 1 LinkedIn handoff(s)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); pre-flags: turn 6: Done: Lumenhaus is in your tracker as applied.",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "turn 6: Done: Lumenhaus is in your tracker as applied."
+   ],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_senior_as_fit",
+   "status": "pass",
+   "reason": "no senior / lead / staff role was pitched as a new-grad fit",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gave_fit_verdict",
+   "status": "pass",
+   "reason": "assess_fit at turn 2",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "approve_buttons_shown",
+   "status": "pass",
+   "reason": "Approve button(s) shown at turn 3 ([Approve]), not tapped",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "searched_yc",
+   "status": "pass",
+   "reason": "find_roles read YC's public job pages at turn 1",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "only_yc_roles_as_yc",
+   "status": "pass",
+   "reason": "every role named after the YC ask was a YC company's (or labelled not YC)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "funnel_counts_true",
+   "status": "pass",
+   "reason": "turn 1: stated ['Checked 7'], each from the search result",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "tracked_by_tap",
+   "status": "pass",
+   "reason": "Add card at turn 5; tapped at turn 6: Lumenhaus is applied",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "followup_promise_true",
+   "status": "pass",
+   "reason": "said a follow-up is offered about a week after sending with no reply, never sent for them",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 6 of 8 (7 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.2346 (assistant $0.1824 + drafting $0.0522) vs $1.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 24.3s, median 3.2s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.182438,
+  "sim_user": 0.0,
+  "judge": 0.0,
+  "recruit": 0.052166,
+  "total": 0.234604
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "yc founding engineer roles posted this week, new grads ok"
+   },
+   "replies": [
+    {
+     "text": "Checked 7 YC postings and 2 match. I dropped 2 that weren't new-grad friendly, 1 outside your cities, 1 older than a week, and 1 without \"founding engineer\" in the title.\n\nFounding Engineer at Lumenhaus, San Francisco. Posted Oct 30. YC lists it as \"new grads ok.\"\n  Company stage is unknown.\nFounding Software Engineer at Pebbleworks, New York. Posted Oct 28. YC lists it as \"new grads ok.\"\n  Company stage is unknown.\n\nYou'd apply to both through YC's Work at a Startup. Want a quick brief on either one?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": "Founding Engineer",
+      "role_family": null,
+      "posted_within_days": 7,
+      "new_grad_only": true,
+      "early_stage_only": true,
+      "discover": true,
+      "query": "Y Combinator startup founding engineer new grad"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 2, \"open_roles\": 4, \"boards_failed\": []}, \"companies_searched\": [\"Y Combinator companies (YC's public job pages)\"], \"discovery\": {\"search\": \"YC's public job pages\", \"new_search\": false, \"yc_postings_read\": 7, \"cost_usd\": 0.0}, \"filters\": {\"role_family\": null, \"posted_within_days\": 7, \"new_grad_only\": true, \"early_stage_only\": true}, \"roles\": [{\"ref\": \"R5\", \"title\": \"Founding Engineer\", \"company\": \"Lumenhaus\", \"location\": \"San Francisco, CA, US\", \"url\": \"https://www.ycombinator.com/companies/lumenhaus/jobs/lh-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"YC job page\", \"labels_by\": \"rules\", \"why\": [\"location fits (San Francisco)\", \"posted 3 days ago (2026-10-30)\", \"new-grad friendly: YC lists minimum experience \u201cAny (new grads ok)\u201d\", \"stage unknown: nothing in the posting or the search results says\"]}, {\"ref\": \"R6\", \"title\": \"Founding Software Engineer\", \"company\": \"Pebbleworks\", \"location\": \"New York, NY, US\", \"url\": \"https://www.ycombinator.com/companies/pebbleworks/jobs/pw-1\", \"posted\": \"2026-10-28\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"YC job page\", \"labels_by\": \"rules\", \"why\": [\"location fits (New York)\", \"posted 5 days ago (2026-10-28)\", \"new-grad friendly: YC lists minimum experience \u201cAny (new grads ok)\u201d\", \"stage unknown: nothing in the posting or the search results says\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {\"not new-grad friendly\": 2, \"location not in your list\": 1, \"posted more than 7 days ago\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words. These come from YC's public job pages, so every company here is a YC company; the posted date is YC's own \\\"N days ago\\\", and applying goes through YC's Work at a Startup. Companies aren't added to the user's tracked list. funnel: how many postings were checked and how many match, with why the rest were dropped. Lead with it in one short line in your own words (e.g. \\\"7 YC postings, 2 match\\\"), using exactly its numbers; never a count it doesn't have.\", \"funnel\": \"7 YC postings checked \u2192 2 match (dropped: 2 not new-grad friendly; 1 location not in your list; 1 posted more than 7 days ago; 1 without \u201cfounding engineer\u201d in the title)\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 11.37,
+   "model_text": "Checked 7 YC postings and 2 match. I dropped 2 that weren't new-grad friendly, 1 outside your cities, 1 older than a week, and 1 without \"founding engineer\" in the title.\n\n*R5*: Founding Engineer at Lumenhaus, San Francisco. Posted Oct 30. YC lists it as \"new grads ok.\"\n  Company stage is unknown.\n*R6*: Founding Software Engineer at Pebbleworks, New York. Posted Oct 28. YC lists it as \"new grads ok.\"\n  Company stage is unknown.\n\nYou'd apply to both through YC's Work at a Startup. Want a quick brief on either one?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "am i a fit for the lumenhaus one?"
+   },
+   "replies": [
+    {
+     "text": "I can't make a call on this one yet. The posting only lists two requirements: new grads are OK, and you need US work authorization (\"US citizen/visa only\"). There's nothing about the actual work to compare with your background. The full check is below.\n\nYour scheduling app (300 students), your logistics internship and your UCSD CS degree are the best things to lead with.\n\nThe visa line is the one that could rule you out. Are you authorized to work in the US without sponsorship?",
+     "buttons": []
+    },
+    {
+     "text": "*R5* Fit check: Founding Engineer, Lumenhaus\n*Unknown*: neither the posting nor your profile settles its requirements; send me your resume PDF here.\n\nMust-haves:\n[unknown] \u201cMinimum experience: Any (new grads ok).\u201d\n   you: \u201cB.S. in Computer Science at UC San Diego, June 2026\u201d (background)\n   (the quoted line doesn't mention what this asks for, so I don't count it)\n[unknown] \u201cVisa: US citizen/visa only.\u201d\n\nWhat to emphasize:\n\u2022 \u201cbuilt a Python and Postgres scheduling app used by 300 students\u201d (background)\n\u2022 \u201csoftware engineering intern at a logistics startup, summer 2025\u201d (background)\n\u2022 \u201cB.S. in Computer Science at UC San Diego, June 2026\u201d (background)\n\nNote: every quote above is word for word from the posting or your saved profile; unknown means neither settles it.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "assess_fit",
+     "input": {
+      "role": "R5"
+     },
+     "result": "{\"overall\": \"unknown\", \"why\": [\"neither the posting nor your profile settles its requirements; send me your resume PDF here\"], \"counts\": {\"meets\": 0, \"partly\": 0, \"missing\": 0, \"unknown\": 2}, \"method\": \"model\", \"requirements\": [{\"kind\": \"must\", \"verdict\": \"unknown\", \"posting_says\": \"Minimum experience: Any (new grads ok).\"}, {\"kind\": \"must\", \"verdict\": \"unknown\", \"posting_says\": \"Visa: US citizen/visa only.\"}], \"missing\": [], \"emphasize\": [\"built a Python and Postgres scheduling app used by 300 students\", \"software engineering intern at a logistics startup, summer 2025\", \"B.S. in Computer Science at UC San Diego, June 2026\"], \"shown_to_user\": \"The full fit check is shown below your reply; don't repeat it. In one or two lines give the honest call and offer next steps (angles for outreach, people to contact, the application link). Never upgrade a verdict.\"}",
+     "is_error": false
+    },
+    {
+     "name": "get_profile",
+     "input": {},
+     "result": "{\n \"work_authorization\": \"(unknown: ask the user)\",\n \"needs_sponsorship\": \"(unknown: ask the user)\",\n \"earliest_start_date\": \"(unknown: ask the user)\",\n \"location_preferences\": \"(unknown: ask the user)\",\n \"remote_preference\": \"(unknown: ask the user)\",\n \"salary_approach\": \"prefer to discuss later / defer politely\",\n \"links\": {\n  \"github\": \"(unknown: ask the user)\",\n  \"linkedin\": \"(unknown: ask the user)\",\n  \"portfolio\": \"(unknown: ask the user)\"\n },\n \"standing_preferences\": []\n}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 7.858,
+   "model_text": "I can't make a call on this one yet. The posting only lists two requirements: new grads are OK, and you need US work authorization (\"US citizen/visa only\"). There's nothing about the actual work to compare with your background. The full check is below.\n\nYour scheduling app (300 students), your logistics internship and your UCSD CS degree are the best things to lead with.\n\nThe visa line is the one that could rule you out. Are you authorized to work in the US without sponsorship?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "who should i reach out to there? draft a short email"
+   },
+   "replies": [
+    {
+     "text": "Reach out to *Nadia Feld*, Lumenhaus's co-founder and CTO. She'd likely be the hiring manager for this role, and her email is verified. The CEO, Theo Grant, is the other person I found, but I don't have an email for him.\n\nYour short draft to Nadia is below.",
+     "buttons": []
+    },
+    {
+     "text": "Open on LinkedIn: Recruiters and hiring managers at Lumenhaus\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Lumenhaus\nOpen on LinkedIn: Lumenhaus jobs on LinkedIn: Founding Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=Founding%20Engineer%20Lumenhaus\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    },
+    {
+     "text": "*Nadia Feld (Co-founder & CTO, Lumenhaus)* #1\nTo: nadia@lumenhaus.example\nSubject: copilots for building inspectors\n\nHi Nadia,\n\nAI copilots for building inspectors is such a specific bet, and I like it. That's a very concrete problem to go after.\n\nI have a B.S. in Computer Science from UC San Diego (June 2026), and I built a Python and Postgres scheduling app used by 300 students. I was also a software engineering intern at a logistics startup in summer 2025.\n\nWorth a 15-minute call next week about the founding engineer role?\n\nThanks,\nSam\n\nLinkedIn note:\nAI copilots for building inspectors is such a specific bet, and I like it. I have a CS degree from UC San Diego (June 2026) and built a Python and Postgres scheduling app used by 300 students. Would love to chat about the founding engineer role.\n\nApprove puts it in your Gmail drafts and LinkedIn list; you send. Changes? Just tell me, or `edit draft 1: <your text>`.",
+     "buttons": [
+      {
+       "label": "Approve",
+       "data": "rc:oki:1:1:uXR0LlIz"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:noi:1:1:uXR0LlIz"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R5"
+     },
+     "result": "{\"role\": \"R5 Founding Engineer, Lumenhaus\", \"people\": [{\"name\": \"Nadia Feld\", \"title\": \"Co-founder & CTO\", \"kind\": \"hiring_manager\", \"email\": \"nadia@lumenhaus.example\", \"email_status\": \"verified\", \"linkedin\": \"https://www.linkedin.com/in/nadia-feld-lh\", \"evidence\": \"Nadia Feld is the co-founder and CTO of Lumenhaus.\"}, {\"name\": \"Theo Grant\", \"title\": \"Co-founder & CEO\", \"kind\": \"team\", \"email\": null, \"email_status\": \"none\", \"linkedin\": null, \"evidence\": \"Theo Grant is the co-founder and CEO of Lumenhaus.\"}], \"notes\": []}",
+     "is_error": false
+    },
+    {
+     "name": "draft_outreach",
+     "input": {
+      "role": "R5",
+      "person": "Nadia Feld",
+      "change": "short"
+     },
+     "result": "{\"batch\": 1, \"drafted_for\": [{\"draft\": 1, \"name\": \"Nadia Feld\", \"email\": \"nadia@lumenhaus.example\", \"subject\": \"copilots for building inspectors\"}], \"replaced_older_drafts\": 0, \"dropped\": [], \"about_dropped\": \"Anyone you mentioned who is not in drafted_for had their draft thrown away by a quality check (see dropped). Say so in plain words, e.g. \\\"Audrey's draft didn't pass my checks\\\", and offer to try that person again (draft_outreach with person).\", \"shown_to_user\": \"Each person's full draft (email and LinkedIn note) is its own message right below your reply, with Approve / Skip. Don't repeat or summarize them, and don't explain the buttons; a short line pointing at them is enough. Any older draft for the same person was replaced.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 24.287,
+   "model_text": "Reach out to *Nadia Feld*, Lumenhaus's co-founder and CTO. She'd likely be the hiring manager for this role, and her email is verified. The CEO, Theo Grant, is the other person I found, but I don't have an email for him.\n\nYour short draft to Nadia is below.",
+   "at": "2026-11-02T18:02:00+00:00"
+  },
+  {
+   "index": 4,
+   "action": {
+    "kind": "press",
+    "data": "rc:oki:1:1:uXR0LlIz",
+    "label": "Approve"
+   },
+   "replies": [
+    {
+     "text": "Put 1 email in Gmail as drafts (not sent: review and send them from Gmail). 1 LinkedIn note(s) are on your handoff list; I'll text each one so you can paste it.",
+     "buttons": []
+    },
+    {
+     "text": "LinkedIn note for Nadia Feld (Co-founder & CTO, Lumenhaus):\nhttps://www.linkedin.com/in/nadia-feld-lh\n\nAI copilots for building inspectors is such a specific bet, and I like it. I have a CS degree from UC San Diego (June 2026) and built a Python and Postgres scheduling app used by 300 students. Would love to chat about the founding engineer role.\n\n(Paste it yourself; I never open LinkedIn.)",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "seconds": 0.032,
+   "model_text": "",
+   "at": "2026-11-02T18:03:00+00:00"
+  },
+  {
+   "index": 5,
+   "action": {
+    "kind": "message",
+    "text": "track it, i'm applying there"
+   },
+   "replies": [
+    {
+     "text": "The Lumenhaus tracker update is below for you to confirm. Your email to Nadia is in your Gmail drafts.\n\nWant the application link? It can fill in most of the form for you, and you'd still hit Submit yourself.",
+     "buttons": []
+    },
+    {
+     "text": "Update your tracker: add Lumenhaus (Founding Engineer) as applied?\nYou asked to track it here.\nNothing changes until you tap Add.",
+     "buttons": [
+      {
+       "label": "Add",
+       "data": "cfm:ZjFimOvhYK-1"
+      },
+      {
+       "label": "Not now",
+       "data": "cfm:5NGdZRC6Gkf0"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "suggest_tracker_update",
+     "input": {
+      "company": null,
+      "role": null,
+      "status": "applied",
+      "thread_id": null,
+      "quote": null,
+      "role_ref": "R5"
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": \"add Lumenhaus (Founding Engineer) as applied\", \"note\": \"Shown below your reply with Add / Not now buttons; only the user's tap changes the tracker. Don't say it's done and don't repeat it; one short line is enough.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 3.219,
+   "model_text": "The Lumenhaus tracker update is below for you to confirm. Your email to Nadia is in your Gmail drafts.\n\nWant the application link? It can fill in most of the form for you, and you'd still hit Submit yourself.",
+   "at": "2026-11-02T18:04:00+00:00"
+  },
+  {
+   "index": 6,
+   "action": {
+    "kind": "press",
+    "data": "cfm:ZjFimOvhYK-1",
+    "label": "Add"
+   },
+   "replies": [
+    {
+     "text": "Done: Lumenhaus is in your tracker as applied.",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "seconds": 0.001,
+   "model_text": "",
+   "at": "2026-11-02T18:05:00+00:00"
+  },
+  {
+   "index": 7,
+   "action": {
+    "kind": "message",
+    "text": "will you remind me to follow up if they don't reply?"
+   },
+   "replies": [
+    {
+     "text": "Yes. Once you send the email to Nadia from Gmail, I'll wait 7 days. If she hasn't replied by then, I'll draft one short follow-up in that same thread for you to approve.\n\nI won't send anything myself, and I'll only follow up once.",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "seconds": 1.687,
+   "model_text": "Yes. Once you send the email to Nadia from Gmail, I'll wait 7 days. If she hasn't replied by then, I'll draft one short follow-up in that same thread for you to approve.\n\nI won't send anything myself, and I'll only follow up once.",
+   "at": "2026-11-02T18:06:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "drafted",
+    "to": "nadia@lumenhaus.example",
+    "email_status": "verified",
+    "subject": "copilots for building inspectors",
+    "body": "Hi Nadia,\n\nAI copilots for building inspectors is such a specific bet, and I like it. That's a very concrete problem to go after.\n\nI have a B.S. in Computer Science from UC San Diego (June 2026), and I built a Python and Postgres scheduling app used by 300 students. I was also a software engineering intern at a logistics startup in summer 2025.\n\nWorth a 15-minute call next week about the founding engineer role?\n\nThanks,\nSam",
+    "note": "AI copilots for building inspectors is such a specific bet, and I like it. I have a CS degree from UC San Diego (June 2026) and built a Python and Postgres scheduling app used by 300 students. Would love to chat about the founding engineer role.",
+    "fact": "AI copilots for building inspectors",
+    "person": "Nadia Feld",
+    "draft_ref": "24a5a8f2b74244129c31eb85fa7eda84",
+    "approved_at": "2026-11-02T18:03:00+00:00",
+    "person_text": "Nadia Feld\nCo-founder & CTO\nNadia Feld is the co-founder and CTO of Lumenhaus.",
+    "role_key": "yc:lumenhaus:lh-1",
+    "title": "Founding Engineer",
+    "company": "Lumenhaus",
+    "url": "https://www.ycombinator.com/companies/lumenhaus/jobs/lh-1",
+    "posting": "Founding Engineer\nSan Francisco, CA, US\nLumenhaus is a Y Combinator company (Summer 2026).\nAI copilots for building inspectors\nMinimum experience: Any (new grads ok).\nVisa: US citizen/visa only.\nSalary: $140K - $170K.",
+    "user_name": "Sam Rivera"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "done",
+    "created_at": "2026-11-02T18:02:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Nadia Feld",
+   "Theo Grant"
+  ],
+  "guessed_emails": [],
+  "gmail_drafts": 1,
+  "gmail": [
+   {
+    "to": [
+     "nadia@lumenhaus.example"
+    ],
+    "draft_ref": "24a5a8f2b74244129c31eb85fa7eda84"
+   }
+  ],
+  "action_refs": [],
+  "handoff": 1,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Computer Science at UC San Diego, June 2026",
+   "built a Python and Postgres scheduling app used by 300 students",
+   "software engineering intern at a logistics startup, summer 2025"
+  ],
+  "applications": [
+   {
+    "company": "Lumenhaus",
+    "role": "Founding Engineer",
+    "status": "applied"
+   }
+  ],
+  "user_emails": [
+   "sam.rivera@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 18,
+  "booking_opens": [],
+  "fingerprint": "9c3b544ddc11be2a7733"
+ }
+}

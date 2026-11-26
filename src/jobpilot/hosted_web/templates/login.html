@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{% if reconnect %}Reconnect Google{% else %}Sign in{% endif %} · JobPilot{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{% if reconnect %}Reconnect Google{% else %}Sign in to JobPilot{% endif %}</h1>
+  <p>{% if reconnect %}Your weekly Google sign-in is about to expire. Tap Continue, then sign in with Google again. Nothing is lost.{% else %}You opened a sign-in link from the JobPilot bot. Tap Continue to open your account page.{% endif %}</p>
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-primary btn-block" type="submit">Continue</button>
+  </form>
+  <p class="small muted mt">This link works once and expires 15 minutes after the bot sent it. Didn't ask for it? Close this page; nothing happens.</p>
+</section>
+{% endblock %}

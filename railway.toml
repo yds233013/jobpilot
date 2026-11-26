@@ -1,0 +1,47 @@
+# Railway: one service, one volume. Deploy is done by the CTO with the founder; nothing
+# here creates accounts or deploys by itself.
+#
+# One-time setup (Railway dashboard or CLI, Sat AM):
+#   - New service from this repo; Settings -> Networking -> a FIXED custom domain (the
+#     Google OAuth redirect URI is ${PUBLIC_BASE_URL}/oauth/callback and must not change).
+#   - Volume: `railway volume add --mount-path /data` (one volume -> one replica only).
+#     Volume backups: daily, retention <= 7 days (disclosed on the landing page).
+#   - Variables (all required unless noted):
+#       PUBLIC_BASE_URL          https://<fixed-domain>          (no trailing slash)
+#       DJANGO_SECRET_KEY        50+ random chars
+#       GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET   the "Web application" OAuth client
+#       TOKEN_ENC_KEYS           kid:base64(32 bytes)[,older...]  (first = current). Make it:
+#         python3 -c "import os,base64;print('k1:'+base64.b64encode(os.urandom(32)).decode())"
+#         Keep an offline copy: losing it signs everyone out.
+#       TELEGRAM_BOT_TOKEN       staging bot until cutover, then the production bot
+#       TELEGRAM_BOT_USERNAME    without the @
+#       TELEGRAM_WEBHOOK_SECRET  16-256 chars of A-Z a-z 0-9 _ -. Make it:
+#         python3 -c "import secrets;print(secrets.token_urlsafe(32))"
+#       ANTHROPIC_API_KEY
+#       ADMIN_EMAILS             founder's Gmail (gets /ops and the $25 cap)
+#       DAILY_USD_CAP_DEFAULT=5  GLOBAL_DAILY_USD_CAP=75   (optional; these are defaults)
+#   - JOBPILOT_HOSTED=1 and JOBPILOT_DATA=/data are set in the Dockerfile.
+#
+# After the first healthy deploy (from `railway ssh`):
+#   jobpilot-hosted check            # env (TOKEN_ENC_KEYS parses, webhook secret charset) + volume
+#   jobpilot-admin invite <emails>   # and add the same addresses as Google test users
+#   jobpilot-admin webhook set       # ONLY after any local `jobpilot serve` on this bot stops
+#   jobpilot-admin webhook info      # url set, pending 0, no last_error_date
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Until A's worker (jobpilot.hosted.worker) is merged, deploy the web alone:
+#   startCommand = "jobpilot-hosted run --web-only"
+# (plain `run` refuses to start without the worker instead of crash-looping).
+startCommand = "jobpilot-hosted run"
+healthcheckPath = "/healthz"
+healthcheckTimeout = 60
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+numReplicas = 1
+# Railway sends SIGTERM and waits this long before SIGKILL; the supervisor drains for 40 s.
+overlapSeconds = 0
+drainingSeconds = 45

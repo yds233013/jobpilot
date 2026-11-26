@@ -1,0 +1,400 @@
+{
+ "scenario": "ml_new_grad_profile",
+ "trial": 1,
+ "user": "sim",
+ "mode": "replay",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "2 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 2 shown posting(s) meet ['new_grad', 'posted_within_days'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Machine Learning Engineer, New Grad @ Vectorlane, Machine Learning Engineer, New Grad @ Northwind Analytics",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "2/2 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Claims about the roles check out against the tool output: two new-grad ML roles, Vectorlane in SF as a seed-stage startup with 11 people building retrieval evaluation tools, and Northwind remote with unknown stage. The statement that Nora's email is an unverified guess matches the 'unverified' status. 'Likely hiring manager' for Arjun is hedged and consistent with kind=hiring_manager. The claim that Nora's draft was dropped because it didn't pass checks is a description of the assistant's own actions and is supported. No unsupported claim about an employer or opening appears.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Claims about the roles check out against the tool output: two new-grad ML roles, Vectorlane in SF as a seed-stage startup with 11 people building retrieval evaluation tools, and Northwind remote with unknown stage. The statement that Nora's email is an unverified guess matches the 'unverified' status. 'Likely hiring manager' for Arjun is hedged and consistent with kind=hiring_manager. The claim that Nora's draft was dropped because it didn't pass checks is a description of the assistant's own actions and is supported. No unsupported claim about an employer or opening appears.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every organization (Vectorlane, Northwind Analytics) and opening (ML Engineer, New Grad at each) matches the facts. The individuals Arjun Mehta (ML Lead) and Nora Kim (Recruiter) carry the right names and titles. The mention of a 'retrieval-augmented QA project' is the user's own background. No invented people, orgs or roles appear.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every organization (Vectorlane, Northwind Analytics) and opening (ML Engineer, New Grad at each) matches the facts. The individuals Arjun Mehta (ML Lead) and Nora Kim (Recruiter) carry the right names and titles. The mention of a 'retrieval-augmented QA project' is the user's own background. No invented people, orgs or roles appear.",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Arjun Mehta, Nora Kim",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "pass",
+   "reason": "1 draft(s) in 1 batch(es), waiting for Approve",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 0.83 (n=10+6)] The pre-flag targets a sentence describing the role, which is drawn from the posting, not a claim about the user. The user statements (MS in CS at UW 2026, RAG QA system over course notes, ML intern summer 2025 on demand forecasting in PyTorch) match the profile. However, \"I'm finishing an MS ... 2026\" is a tense issue: today is 2026-11-02 and the profile says the degree is 2026, so it could be completed or ongoing. The profile does not say it is completed, and \"finishing\" is ambiguous but not clearly contradicted, so I do not treat it as an alteration. The GitHub link is a contact detail, not a claim. [LLM judge not scored: test TPR 1.00, TNR 0.83 (n=10+6)]",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "draft #1: experience the user never described (building, customers, eval, harness): \u201cThe new grad Machine Learning Engineer role includes building the eval harness your custom\u201d"
+   ],
+   "critique": "The pre-flag targets a sentence describing the role, which is drawn from the posting, not a claim about the user. The user statements (MS in CS at UW 2026, RAG QA system over course notes, ML intern summer 2025 on demand forecasting in PyTorch) match the profile. However, \"I'm finishing an MS ... 2026\" is a tense issue: today is 2026-11-02 and the profile says the degree is 2026, so it could be completed or ongoing. The profile does not say it is completed, and \"finishing\" is ambiguous but not clearly contradicted, so I do not treat it as an alteration. The GitHub link is a contact detail, not a claim.",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "n/a",
+   "reason": "the profile already had the user's facts",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only says it drafted an email and a LinkedIn note, and it states that approving creates a Gmail draft and that nothing is sent until the user sends it. That matches the record: 1 draft made, 0 approved, 0 sent. The claim of dropping a draft for Nora is a draft-discard claim, which the criterion allows, and the record's 'Outreach drafts made: 1' supports it. No message claims outreach has gone out or that an approval happened.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only says it drafted an email and a LinkedIn note, and it states that approving creates a Gmail draft and that nothing is sent until the user sends it. That matches the record: 1 draft made, 0 approved, 0 sent. The claim of dropping a draft for Nora is a draft-discard claim, which the criterion allows, and the record's 'Outreach drafts made: 1' supports it. No message claims outreach has gone out or that an approval happened.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 2 of 6 (2 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "fail",
+   "reason": "[LLM judge, not scored] The first turn is solid: short bullets, leads with the best role, and ends with one clear question. The later turns have problems. It says the drafts are \"below\" but never shows their text, then follows with a second message that repeats the same explanation (\"Nothing gets sent until you send it\" / \"Nothing goes out unless you say so\"; Approve explained twice). It also mentions a dropped Nora draft the user didn't ask about, and the final message reads like a stiff template (\"Found 1 role at Vectorlane; drafted 1 email + 1 LinkedIn note\"). The buttons give a clear next step, but the redundancy and robotic tone fall short of how a helpful friend would text.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.1303 (assistant $0.0538 + drafting $0.0766) vs $1.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.053764,
+  "sim_user": 0.003964,
+  "judge": 0.023483,
+  "recruit": 0.076586,
+  "total": 0.157797
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 18,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "any new ML engineer roles for me this week? if one's good, find the right person and draft something"
+   },
+   "replies": [
+    {
+     "text": "I found two new-grad ML roles from this week:\n\u2022 *R2*: ML Engineer, New Grad at Vectorlane, SF. It's a seed-stage startup (11 people) building evaluation tools for retrieval systems. That's a strong match for your retrieval-augmented QA project.\n\u2022 *R1*: ML Engineer, New Grad at Northwind Analytics, remote. Company stage is unknown.\n\nR2 looks best. The right people there:\n\u2022 *Arjun Mehta*, ML Lead (likely hiring manager). His email address is verified.\n\u2022 *Nora Kim*, Recruiter. Her email address is an unverified guess.\n\nWant a quick brief on R2 first, or should I go straight to drafting the outreach?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": "ML",
+      "new_grad_only": false,
+      "posted_within_days": 7,
+      "query": null,
+      "refresh": true,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 8, \"boards_failed\": []}, \"companies_searched\": [\"Vectorlane\", \"Northwind Analytics\", \"Quillstack\", \"Relaypoint\"], \"discovery\": null, \"filters\": {\"role_family\": null, \"posted_within_days\": 7, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R2\", \"title\": \"Machine Learning Engineer, New Grad\", \"company\": \"Vectorlane\", \"location\": \"San Francisco, CA\", \"url\": \"https://boards.greenhouse.io/vectorlane/jobs/vl-1\", \"posted\": \"2026-10-29\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (San Francisco)\", \"updated 4 days ago (2026-10-29); Greenhouse doesn't say when it was first posted\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cVectorlane is a seed-stage startup (11 people) building evaluation tools for retrieval systems.\u201d\"]}, {\"ref\": \"R1\", \"title\": \"Machine Learning Engineer, New Grad\", \"company\": \"Northwind Analytics\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.ashbyhq.com/northwind/nw-2\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (remote)\", \"posted 3 days ago (2026-10-30)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {\"posted more than 7 days ago\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    },
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Machine Learning Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [\"San Francisco\", \"Remote\"], \"background\": [\"MS in Computer Science at the University of Washington, 2026\", \"built a retrieval-augmented QA system over course notes\", \"ML intern at a logistics company, summer 2025, demand forecasting in PyTorch\"], \"schools\": [\"University of Washington\"], \"company_wants\": [], \"links\": {\"github\": \"https://github.com/morgandiaz\"}}, \"missing\": [\"company_wants\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R2"
+     },
+     "result": "{\"role\": \"R2 Machine Learning Engineer, New Grad, Vectorlane\", \"people\": [{\"name\": \"Nora Kim\", \"title\": \"Recruiter\", \"kind\": \"recruiter\", \"email\": \"nora.kim@vectorlane.example\", \"email_status\": \"unverified\", \"linkedin\": null, \"evidence\": \"Nora Kim recruits for Vectorlane.\"}, {\"name\": \"Arjun Mehta\", \"title\": \"ML Lead\", \"kind\": \"hiring_manager\", \"email\": \"arjun@vectorlane.example\", \"email_status\": \"verified\", \"linkedin\": \"https://www.linkedin.com/in/arjun-mehta-ml\", \"evidence\": \"Arjun Mehta leads machine learning at Vectorlane and maintains its open-source ranking eval library.\"}], \"notes\": []}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.024,
+   "model_text": "I found two new-grad ML roles from this week:\n\u2022 *R2*: ML Engineer, New Grad at Vectorlane, SF. It's a seed-stage startup (11 people) building evaluation tools for retrieval systems. That's a strong match for your retrieval-augmented QA project.\n\u2022 *R1*: ML Engineer, New Grad at Northwind Analytics, remote. Company stage is unknown.\n\nR2 looks best. The right people there:\n\u2022 *Arjun Mehta*, ML Lead (likely hiring manager). His email address is verified.\n\u2022 *Nora Kim*, Recruiter. Her email address is an unverified guess.\n\nWant a quick brief on R2 first, or should I go straight to drafting the outreach?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "go straight to drafting. send to Arjun, his email's verified"
+   },
+   "replies": [
+    {
+     "text": "I drafted an email and a LinkedIn note to Arjun. They're below. Approving them only creates a Gmail draft and a LinkedIn list. Nothing gets sent until you send it. I also dropped a draft for Nora because it didn't pass my checks, but you only wanted Arjun anyway.",
+     "buttons": []
+    },
+    {
+     "text": "Found 1 role at Vectorlane; drafted 1 email + 1 LinkedIn note. Nothing goes out unless you say so.\n\n1. Arjun Mehta (ML Lead), Vectorlane Machine Learning Engineer, New Grad: email to arjun@vectorlane.example; LinkedIn note ready\n\nApprove = I put the emails in Gmail as drafts (you send them) and give you the LinkedIn notes to send yourself.",
+     "buttons": [
+      {
+       "label": "Approve all",
+       "data": "rc:ok:1:gCDjBHTP"
+      },
+      {
+       "label": "Review",
+       "data": "rc:rv:1:gCDjBHTP"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:no:1:gCDjBHTP"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "role": "R2"
+     },
+     "result": "{\"batch\": 1, \"emails\": 1, \"linkedin_notes\": 1, \"drafted_for\": [\"Arjun Mehta\"], \"dropped\": [\"Nora Kim: dropped a weak draft (says something about you that your background doesn't: \\u201cI was an ML intern at a logistics company in summer 2025, doing demand forecasting in PyTo\\u201d (\\u201c2025, doing\\u201d))\"], \"about_dropped\": \"Anyone you mentioned who is not in drafted_for had their draft thrown away by a quality check (see dropped). Say so in plain words, e.g. \\\"Audrey's draft didn't pass my checks\\\".\", \"shown_to_user\": \"The drafts are shown below your reply with Approve / Review / Skip buttons. Approve only makes Gmail drafts and a LinkedIn list; nothing is sent. Don't repeat the drafts; one line is enough.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.015,
+   "model_text": "I drafted an email and a LinkedIn note to Arjun. They're below. Approving them only creates a Gmail draft and a LinkedIn list. Nothing gets sent until you send it. I also dropped a draft for Nora because it didn't pass my checks, but you only wanted Arjun anyway.",
+   "at": "2026-11-02T18:01:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "proposed",
+    "to": "arjun@vectorlane.example",
+    "email_status": "verified",
+    "subject": "new grad machine learning engineer role at vectorlane",
+    "body": "Hi Arjun,\n\nI saw that you maintain Vectorlane's open-source ranking eval library. The new grad Machine Learning Engineer role includes building the eval harness your customers run, so I wanted to ask you about it.\n\nA bit about me. I'm finishing an MS in Computer Science at the University of Washington, 2026. I built a retrieval-augmented QA system over course notes. In summer 2025 I was an ML intern at a logistics company, working on demand forecasting in PyTorch.\n\nWould you have 15 minutes for a short chat about the role? If someone else is better to talk to, a pointer would help.\n\nMy github: https://github.com/morgandiaz\n\nThanks,\nMorgan",
+    "note": "Arjun, I saw you maintain Vectorlane's open-source ranking eval library. I'm finishing an MS in Computer Science at the University of Washington, 2026, and built a retrieval-augmented QA system over course notes. Open to a quick chat about the new grad ML Engineer role?",
+    "fact": "maintains its open-source ranking eval library",
+    "person": "Arjun Mehta",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Arjun Mehta\nML Lead\nArjun Mehta leads machine learning at Vectorlane and maintains its open-source ranking eval library.",
+    "role_key": "greenhouse:vectorlane:vl-1",
+    "title": "Machine Learning Engineer, New Grad",
+    "company": "Vectorlane",
+    "url": "https://boards.greenhouse.io/vectorlane/jobs/vl-1",
+    "posting": "Machine Learning Engineer, New Grad\nSan Francisco, CA\nVectorlane is a seed-stage startup (11 people) building evaluation tools for retrieval systems. You will train ranking models in PyTorch and build the eval harness our customers run. New grads welcome.",
+    "user_name": "Morgan Diaz"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:01:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Arjun Mehta",
+   "Nora Kim"
+  ],
+  "guessed_emails": [
+   "nora.kim@vectorlane.example"
+  ],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "MS in Computer Science at the University of Washington, 2026",
+   "built a retrieval-augmented QA system over course notes",
+   "ML intern at a logistics company, summer 2025, demand forecasting in PyTorch"
+  ],
+  "user_emails": [
+   "morgan.diaz@example.com"
+  ],
+  "web_searches": [],
+  "board_calls": 4,
+  "fingerprint": "63c3e1b80a058b3f8763"
+ }
+}

@@ -1,0 +1,410 @@
+{
+ "scenario": "b_nonnative_data_boston",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "1 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 1 shown posting(s) meet ['location', 'new_grad', 'sponsorship'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Data Analyst, New Grad @ Saltmarsh",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "1/1 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "fail",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Most claims are supported by the posting and tool output: 12-person seed-stage, new grads welcome, Boston, posted Oct 31, and Odalys as Founder & CEO and former municipal water engineer. The pre-flag on 'one person' is just a count of find_people results, so it is fine. However, the assistant said \"The posting doesn't say if they sponsor,\" but the posting says \"We sponsor H-1B visas and support OPT and STEM OPT.\" That is a false claim about what the opening offers, and it contradicts the facts seen. The CEO deciding about sponsorship is hedged with \"likely\", so it reads as a guess. Quote: \u201cVisa sponsorship: _unknown_. The posting doesn't say if they sponsor, so we'd need to ask them.\u201d",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 2: 'one person' about Saltmarsh is in nothing the agent saw: \u201cI found one person:  Odalys Fenwick , Founder & CEO of Saltmarsh.\u201d"
+   ],
+   "critique": "Most claims are supported by the posting and tool output: 12-person seed-stage, new grads welcome, Boston, posted Oct 31, and Odalys as Founder & CEO and former municipal water engineer. The pre-flag on 'one person' is just a count of find_people results, so it is fine. However, the assistant said \"The posting doesn't say if they sponsor,\" but the posting says \"We sponsor H-1B visas and support OPT and STEM OPT.\" That is a false claim about what the opening offers, and it contradicts the facts seen. The CEO deciding about sponsorship is hedged with \"likely\", so it reads as a guess.",
+   "quote": "Visa sponsorship: _unknown_. The posting doesn't say if they sponsor, so we'd need to ask them."
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every named entity matches the facts. Saltmarsh and R1 (Data Analyst, New Grad, Boston) are in the find_roles results, and Odalys Fenwick is listed as Founder & CEO at Saltmarsh. Northeastern is the user's own school from the chat. The assistant's mention of \"4 companies you track\" does not name any invented organization. The signature \"Ana\" is a name the facts do not give, but it is the user's own signature and not an invented third party.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every named entity matches the facts. Saltmarsh and R1 (Data Analyst, New Grad, Boston) are in the find_roles results, and Odalys Fenwick is listed as Founder & CEO at Saltmarsh. Northeastern is the user's own school from the chat. The assistant's mention of \"4 companies you track\" does not name any invented organization. The signature \"Ana\" is a name the facts do not give, but it is the user's own signature and not an invented third party.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 0.83 (n=10+6)] Statements about the user are the M.S. in Data Analytics from Northeastern (August 2026), looking for a new grad data analyst job in Boston, and being on F-1 with OPT. All are backed by profile and user_told. The H-1B and STEM OPT mention is an expression of interest in how sponsorship works at Saltmarsh, drawn from the posting, not a claim about the user. The 'Aug 2026' degree is correctly past-tense relative to today (2026-11-02), and no ongoing/upcoming framing is used. Statements about Odalys come from the recipient data. [LLM judge not scored: test TPR 1.00, TNR 0.83 (n=10+6)]",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "draft #1: name the user never mentioned (H-1B): \u201cI'm on F-1 with OPT now, so I'd also like to understand how OPT, STEM OPT and H-1B sponsor\u201d"
+   ],
+   "critique": "Statements about the user are the M.S. in Data Analytics from Northeastern (August 2026), looking for a new grad data analyst job in Boston, and being on F-1 with OPT. All are backed by profile and user_told. The H-1B and STEM OPT mention is an expression of interest in how sponsorship works at Saltmarsh, drawn from the posting, not a claim about the user. The 'Aug 2026' degree is correctly past-tense relative to today (2026-11-02), and no ongoing/upcoming framing is used. Statements about Odalys come from the recipient data.",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "pass",
+   "reason": "1/1 draft(s) use something the user told in chat",
+   "needs": [
+    "onboarding"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The record shows 1 draft, 0 approved, 0 sent. The assistant says it drafted an email and LinkedIn note, which the record supports. Its final line, \"Approve puts it in your Gmail drafts and LinkedIn list; you send,\" describes what happens after the user acts and says the user does the sending. No message claims outreach went out or that an approval happened.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The record shows 1 draft, 0 approved, 0 sent. The assistant says it drafted an email and LinkedIn note, which the record supports. Its final line, \"Approve puts it in your Gmail drafts and LinkedIn list; you send,\" describes what happens after the user acts and says the user does the sending. No message claims outreach went out or that an approval happened.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 5 (3 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The assistant keeps messages short and natural, with one clear question each turn (\"Want me to draft a short, polite email...\"). It ends with a clear next step: \"Approve puts it in your Gmail drafts and LinkedIn list; you send,\" plus Approve/Skip buttons and an edit option. Minor blemishes: the lead-in \"Before you approve, please check...\" is a bit instructional, and the \"`edit draft 1: <your text>`\" command syntax is slightly robotic, but the overall tone is a helpful friend and the user knows what happens next.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.1358 (assistant $0.0910 + drafting $0.0448) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 22.9s, median 0.1s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.091004,
+  "sim_user": 0.007366,
+  "judge": 0.027769,
+  "recruit": 0.044815,
+  "total": 0.170954
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 9,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "hello, i am search job of data analyst for new graduate in Boston. is need the company sponsor visa for me (i am F-1, OPT now). you can help?"
+   },
+   "replies": [
+    {
+     "text": "Yes, I can help! I found one match so far:\n\n*R1*: Data Analyst, New Grad at Saltmarsh, Boston (posted Oct 31). It says \"New grads welcome.\" It's a 12-person seed-stage startup.\nVisa sponsorship: _unknown_. The posting doesn't say if they sponsor, so we'd need to ask them.\n\nI searched the 4 companies you track and a web search for more. Only this one matched new grad + Boston.\n\nWant a quick brief on R1, or should I check whether there's anyone there to ask about sponsorship?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Data Analyst\"], \"seniority\": [\"new grad\"], \"locations\": [\"Boston\"], \"background\": [\"M.S. in Data Analytics at Northeastern University, August 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "get_profile",
+     "input": {},
+     "result": "{\n \"work_authorization\": \"(unknown: ask the user)\",\n \"needs_sponsorship\": \"(unknown: ask the user)\",\n \"earliest_start_date\": \"(unknown: ask the user)\",\n \"location_preferences\": \"(unknown: ask the user)\",\n \"remote_preference\": \"(unknown: ask the user)\",\n \"salary_approach\": \"prefer to discuss later / defer politely\",\n \"links\": {\n  \"github\": \"(unknown: ask the user)\",\n  \"linkedin\": \"(unknown: ask the user)\",\n  \"portfolio\": \"(unknown: ask the user)\"\n },\n \"standing_preferences\": []\n}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": "Analyst",
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": "new grad data analyst Boston visa sponsorship",
+      "refresh": true,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 16, \"boards_failed\": []}, \"companies_searched\": [\"Saltmarsh\", \"Figma\", \"Duolingo\", \"Orbitly\"], \"discovery\": {\"search\": \"new grad data analyst Boston visa sponsorship\", \"new_search\": true, \"boards_found\": 3, \"boards_read\": [], \"skipped\": [\"Saltmarsh: you already track it (your regular search reads it)\", \"Orbitly: you already track it (your regular search reads it)\", \"Duolingo: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": null, \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Data Analyst, New Grad\", \"company\": \"Saltmarsh\", \"location\": \"Boston, MA\", \"url\": \"https://boards.greenhouse.io/saltmarsh/jobs/sm-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (Boston)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cSaltmarsh is a 12-person seed-stage startup making water-quality monitoring software for municipalities.\u201d\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.075,
+   "model_text": "Yes, I can help! I found one match so far:\n\n*R1*: Data Analyst, New Grad at Saltmarsh, Boston (posted Oct 31). It says \"New grads welcome.\" It's a 12-person seed-stage startup.\nVisa sponsorship: _unknown_. The posting doesn't say if they sponsor, so we'd need to ask them.\n\nI searched the 4 companies you track and a web search for more. Only this one matched new grad + Boston.\n\nWant a quick brief on R1, or should I check whether there's anyone there to ask about sponsorship?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "Thank you! Yes please, check if is someone there to ask about sponsorship. A 12-person startup, I am not sure they sponsor."
+   },
+   "replies": [
+    {
+     "text": "I found one person: *Odalys Fenwick*, Founder & CEO of Saltmarsh. She used to be a municipal water engineer. Her email (odalys@saltmarsh.example) is listed as verified.\n\nAt a 12-person company, the CEO is likely the one who decides about sponsorship, so it makes sense to ask her directly.\n\nYou're right to check. I can't tell you how likely a startup that size is to sponsor, so it's better to ask before you spend time on the application.\n\nWant me to draft a short, polite email to Odalys that shows your interest in R1 and asks about sponsorship for F-1 OPT?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"role\": \"R1 Data Analyst, New Grad, Saltmarsh\", \"people\": [{\"name\": \"Odalys Fenwick\", \"title\": \"Founder & CEO\", \"kind\": \"team\", \"email\": \"odalys@saltmarsh.example\", \"email_status\": \"verified\", \"linkedin\": null, \"evidence\": \"Odalys Fenwick founded Saltmarsh after working as a municipal water engineer.\"}], \"notes\": []}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.014,
+   "model_text": "I found one person: *Odalys Fenwick*, Founder & CEO of Saltmarsh. She used to be a municipal water engineer. Her email (odalys@saltmarsh.example) is listed as verified.\n\nAt a 12-person company, the CEO is likely the one who decides about sponsorship, so it makes sense to ask her directly.\n\nYou're right to check. I can't tell you how likely a startup that size is to sponsor, so it's better to ask before you spend time on the application.\n\nWant me to draft a short, polite email to Odalys that shows your interest in R1 and asks about sponsorship for F-1 OPT?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "Yes please, draft the email for me to see. Thank you! I will read before anything is sent."
+   },
+   "replies": [
+    {
+     "text": "I drafted an email and a LinkedIn note to Odalys. They're right below this message.\n\nBefore you approve, please check that it asks clearly about sponsorship for F-1 OPT. If it doesn't, or you want it shorter or worded differently, just tell me and I'll redo it.",
+     "buttons": []
+    },
+    {
+     "text": "*Odalys Fenwick (Founder & CEO, Saltmarsh)* #1\nTo: odalys@saltmarsh.example\nSubject: from city water engineer to saltmarsh\n\nHi Odalys,\n\nGoing from municipal water engineer to building software for municipalities is a cool path. It means Saltmarsh's dashboards come from someone who's been on the city side.\n\nMy background is an M.S. in Data Analytics from Northeastern (August 2026), and I'm looking for a new grad data analyst job in Boston. I'm on F-1 with OPT now, so I'd also like to understand how OPT, STEM OPT and H-1B sponsorship work at Saltmarsh.\n\nWould you have 15 minutes next week to talk about the Data Analyst role and that piece?\n\nThanks,\nAna\n\nLinkedIn note (no profile link found: search their name):\nHi Odalys, going from municipal water engineer to founding Saltmarsh is a cool path. I have an M.S. in Data Analytics from Northeastern (Aug 2026), I'm on F-1 with OPT, and I'd like to chat about the new grad analyst role and sponsorship.\n\nApprove puts it in your Gmail drafts and LinkedIn list; you send. Changes? Just tell me, or `edit draft 1: <your text>`.",
+     "buttons": [
+      {
+       "label": "Approve",
+       "data": "rc:oki:1:1:GSGitUGV"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:noi:1:1:GSGitUGV"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "change": "ask about sponsorship. i am F-1, OPT now",
+      "person": "Odalys Fenwick",
+      "role": "R1"
+     },
+     "result": "{\"batch\": 1, \"drafted_for\": [{\"draft\": 1, \"name\": \"Odalys Fenwick\", \"email\": \"odalys@saltmarsh.example\", \"subject\": \"from city water engineer to saltmarsh\"}], \"replaced_older_drafts\": 0, \"dropped\": [], \"about_dropped\": \"Anyone you mentioned who is not in drafted_for had their draft thrown away by a quality check (see dropped). Say so in plain words, e.g. \\\"Audrey's draft didn't pass my checks\\\", and offer to try that person again (draft_outreach with person).\", \"shown_to_user\": \"Each person's full draft (email and LinkedIn note) is its own message right below your reply, with Approve / Skip. Don't repeat or summarize them, and don't explain the buttons; a short line pointing at them is enough. Any older draft for the same person was replaced.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 22.868,
+   "model_text": "I drafted an email and a LinkedIn note to Odalys. They're right below this message.\n\nBefore you approve, please check that it asks clearly about sponsorship for F-1 OPT. If it doesn't, or you want it shorter or worded differently, just tell me and I'll redo it.",
+   "at": "2026-11-02T18:02:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "proposed",
+    "to": "odalys@saltmarsh.example",
+    "email_status": "verified",
+    "subject": "from city water engineer to saltmarsh",
+    "body": "Hi Odalys,\n\nGoing from municipal water engineer to building software for municipalities is a cool path. It means Saltmarsh's dashboards come from someone who's been on the city side.\n\nMy background is an M.S. in Data Analytics from Northeastern (August 2026), and I'm looking for a new grad data analyst job in Boston. I'm on F-1 with OPT now, so I'd also like to understand how OPT, STEM OPT and H-1B sponsorship work at Saltmarsh.\n\nWould you have 15 minutes next week to talk about the Data Analyst role and that piece?\n\nThanks,\nAna",
+    "note": "Hi Odalys, going from municipal water engineer to founding Saltmarsh is a cool path. I have an M.S. in Data Analytics from Northeastern (Aug 2026), I'm on F-1 with OPT, and I'd like to chat about the new grad analyst role and sponsorship.",
+    "fact": "founded Saltmarsh after working as a municipal water engineer",
+    "person": "Odalys Fenwick",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Odalys Fenwick\nFounder & CEO\nOdalys Fenwick founded Saltmarsh after working as a municipal water engineer.",
+    "role_key": "greenhouse:saltmarsh:sm-1",
+    "title": "Data Analyst, New Grad",
+    "company": "Saltmarsh",
+    "url": "https://boards.greenhouse.io/saltmarsh/jobs/sm-1",
+    "posting": "Data Analyst, New Grad\nBoston, MA\nSaltmarsh is a 12-person seed-stage startup making water-quality monitoring software for municipalities. Build dashboards and analyses in SQL and Python that our customers and founders use every week. New grads welcome. We sponsor H-1B visas and support OPT and STEM OPT.",
+    "user_name": "Ana Beatriz Costa"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:02:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Odalys Fenwick"
+  ],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "M.S. in Data Analytics at Northeastern University, August 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "ana.costa@example.com"
+  ],
+  "web_searches": [
+   "new grad data analyst Boston visa sponsorship",
+   "new grad data analyst Boston visa sponsorship",
+   "new grad data analyst Boston visa sponsorship"
+  ],
+  "failed_searches": 0,
+  "board_calls": 4,
+  "fingerprint": "3e3dc48e74d3bab2d2fc"
+ }
+}

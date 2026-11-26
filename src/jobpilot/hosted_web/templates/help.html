@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Help · JobPilot{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Getting past Google's warning</h1>
+  <p class="lead">JobPilot is a small friends-only beta, so Google hasn't reviewed it yet (that takes weeks). Google shows a warning first. It's expected, and it takes about a minute.</p>
+</section>
+
+<section class="card">
+  <ol class="steps">
+    <li><strong>Tap "Continue with Google" and pick your invited account</strong>
+      <span class="muted">Use the same Gmail address you gave the person who invited you.</span></li>
+    <li><strong>You'll see "Google hasn't verified this app"</strong>
+      <div class="mock" aria-hidden="true">
+        <div class="warn">⚠ Google hasn't verified this app</div>
+        <div class="muted">The app is requesting access to sensitive info in your Google Account…</div>
+        <div class="mt mock-row"><span class="fake-link hl">Advanced</span><span class="mock-btn">BACK TO SAFETY</span></div>
+      </div>
+      <span class="muted">Don't press "Back to safety". Tap the small <b>Advanced</b> link at the bottom left.</span></li>
+    <li><strong>Tap "Go to JobPilot (unsafe)"</strong>
+      <div class="mock" aria-hidden="true">
+        <div class="muted">Continue only if you understand the risks and trust the developer.</div>
+        <div class="mt"><span class="fake-link hl">Go to JobPilot (unsafe)</span></div>
+      </div>
+      <span class="muted">"Unsafe" only means "not reviewed by Google yet".</span></li>
+    <li><strong>Tick every checkbox, then tap Continue</strong>
+      <span class="muted">Google lists four permissions. JobPilot needs all of them and will ask you to try again if one is unticked:</span>
+      <ul class="ticks small mt">
+        <li><b>Read your email</b>: to find what needs a reply.</li>
+        <li><b>Manage drafts and send email</b>: to write drafts for you. It sends one only after you tap Send on that exact message.</li>
+        <li><b>See your calendars</b>: to find free times.</li>
+        <li><b>View and edit events</b>: to add an invite after you tap Send.</li>
+      </ul></li>
+    <li><strong>Link Telegram</strong>
+      <span class="muted">Back on JobPilot, tap <b>Link Telegram</b>, then <b>Open Telegram</b>, then <b>Start</b> at the bottom of the chat. The bot says hi and starts reading your last 7 days.</span></li>
+  </ol>
+</section>
+
+<section class="card" id="first-text">
+  <h2>What to text first</h2>
+  <ul class="try">
+    <li><b>"learn about me"</b><span class="small muted">It asks a few quick questions (roles, level, where, what you've built) so its suggestions fit you.</span></li>
+    <li><b>"find GTM roles at startups posted this week"</b><span class="small muted">Use your own role and filters. You get a short list to pick from.</span></li>
+    <li><b>"what's happening with my applications?"</b><span class="small muted">Where each application stands, from your email.</span></li>
+  </ul>
+  <p class="small muted mt">Bot commands: <code>/account</code> sends a sign-in link to your account page, <code>/stop</code> pauses JobPilot, <code>/delete</code> erases everything, <code>/help</code> lists these.</p>
+</section>
+
+<section class="card">
+  <h2>If something goes wrong</h2>
+  <dl class="status">
+    <dt>"Access blocked" or "Error 403: access_denied"</dt>
+    <dd>Usually your address isn't on Google's test-user list yet. Message the person who invited you; once they add you, try again.</dd>
+    <dt>"Access blocked" with a work or school account</dt>
+    <dd>Your organization's admin may block beta apps like JobPilot. Use a personal Gmail account instead.</dd>
+    <dt>"This Google account has no Gmail"</dt>
+    <dd>JobPilot needs a Gmail inbox. Some Google accounts are made on a work or Yahoo address and have no Gmail. Sign in with your Gmail account (the one you were invited with).</dd>
+    <dt>"You're not on the invite list"</dt>
+    <dd>You signed in with a different Google account. Sign out of Google or pick the invited one.</dd>
+    <dt>"A permission was left unticked"</dt>
+    <dd>Start again and tick all four boxes on step 4.</dd>
+    <dt>The Telegram link expired</dt>
+    <dd>Links last 15 minutes and work once. Go to <a href="/connect">Link Telegram</a> and tap the button again.</dd>
+    <dt>Telegram opened but nothing happened</dt>
+    <dd>Tap <b>Start</b> at the bottom of the chat (on some phones it says <b>Restart</b>). If you're on a computer without Telegram, open the "Telegram is on a different device?" box on the JobPilot page and send that message from your phone.</dd>
+  </dl>
+</section>
+
+<section class="card" id="weekly">
+  <h2>Why you'll reconnect once a week</h2>
+  <p>While the app is unreviewed, Google signs everyone out after 7 days. The bot texts you a one-tap link the day before; tap it and sign in again. Nothing is lost.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}JobPilot: your job search, over text{% endblock %}
+{% block wrapclass %} wide{% endblock %}
+{% block navextra %}<a class="nav-wide" href="/#does">What it does</a><a class="nav-wide" href="/#built">How it's built</a>{% endblock %}
+{% block content %}
+<section class="hero-grid" aria-labelledby="hero-title">
+  <div class="card hero">
+    <span class="eyebrow">Friends-only beta</span>
+    <h1 id="hero-title">Your job search, done with you over text.</h1>
+    <p class="lead">JobPilot finds roles that fit you, finds the right people to reach at each company, and drafts the emails in your voice. It texts you on Telegram. You read every message and decide.</p>
+    <div class="promise">
+      <div><strong>Nothing is ever sent without your tap.</strong>
+      <span class="muted small">Every email and calendar invite is shown to you first, word for word, with Send and Cancel buttons.</span></div>
+    </div>
+    {% if user %}
+      <div class="row"><a class="btn btn-primary" href="/account">Go to your account</a>{% if user.status == "active" %}<a class="btn btn-ghost" href="/connect">Link Telegram</a>{% endif %}</div>
+    {% else %}
+      <form method="post" action="/oauth/start">{% csrf_token %}
+        <button class="btn btn-primary btn-block" type="submit">Continue with Google</button>
+      </form>
+      <p class="cta-note">Invite only. Takes about two minutes. Google will warn that the app isn't verified yet; <a href="/help">here's what to click</a>.</p>
+      <details>
+        <summary>What Google will ask for, and why</summary>
+        <ul class="ticks small">
+          <li><b>Read your email</b>: to spot replies from companies, interview requests and what needs you.</li>
+          <li><b>Manage drafts and send email</b>: to save drafts in your Gmail. An email is sent only after you tap Send on that exact message.</li>
+          <li><b>See your calendars</b>: to find times you're free.</li>
+          <li><b>View and edit events</b>: to add an invite, only after you tap Send.</li>
+        </ul>
+      </details>
+    {% endif %}
+  </div>
+
+  <figure class="phone" aria-labelledby="example-title">
+    <div class="phone-bar"><span class="mark" aria-hidden="true">J</span><span><b id="example-title">JobPilot</b><span class="small muted">What a chat looks like</span></span></div>
+    <div class="chat" role="img" aria-label="Example chat: you ask for GTM roles at startups posted this week; JobPilot replies with three roles, then shows a drafted email to a hiring manager with Send and Cancel buttons.">
+      <div class="msg me">find GTM roles at startups posted this week</div>
+      <div class="msg bot">Found 3 that fit what you told me. R1: Founding GTM at a seed-stage dev-tools startup (SF or remote), posted 2 days ago, new grads welcome. Want the people to reach there?</div>
+      <div class="msg me">yes, and draft a note to the best one</div>
+      <div class="msg bot">Drafted a short note to their Head of Sales, in your voice. Here it is, word for word.
+        <div class="taps" aria-hidden="true"><span class="tap">Send</span><span class="tap">Cancel</span></div></div>
+    </div>
+    <figcaption class="chat-caption">An illustration with made-up details. Nothing goes out until you tap Send.</figcaption>
+  </figure>
+</section>
+
+<section class="card" id="does" aria-labelledby="does-title">
+  <h2 id="does-title">What it does for you</h2>
+  <p class="muted section-intro">Ask in plain words. Each of these is one text away.</p>
+  <ul class="features">
+    <li><span class="ico" aria-hidden="true">01</span><b>Learns about you</b><span>Asks what you want and what you've built. Nothing is saved until you tap Save.</span></li>
+    <li><span class="ico" aria-hidden="true">02</span><b>Finds fresh roles</b><span>Searches company job boards with your filters: role, stage, new-grad friendly, posted in the last week.</span></li>
+    <li><span class="ico" aria-hidden="true">03</span><b>Tells you if you fit</b><span>An honest verdict per role, with the reasons and what's missing.</span></li>
+    <li><span class="ico" aria-hidden="true">04</span><b>Researches companies</b><span>Short briefs with the sources it read, so you can check them.</span></li>
+    <li><span class="ico" aria-hidden="true">05</span><b>Finds the right people</b><span>Recruiters and hiring managers at each company, and shared schools or past employers when there are any.</span></li>
+    <li><span class="ico" aria-hidden="true">06</span><b>Drafts in your voice</b><span>Short, specific emails and notes that only use facts you gave it.</span></li>
+    <li><span class="ico" aria-hidden="true">07</span><b>Helps with applications</b><span>The application link, plus drafts of the long answers after asking you first.</span></li>
+    <li><span class="ico" aria-hidden="true">08</span><b>Handles replies and scheduling</b><span>Spots recruiter replies, finds times you're free, and drafts the reply or invite.</span></li>
+    <li><span class="ico" aria-hidden="true">09</span><b>Keeps track</b><span>Where every application and conversation stands, and who needs a follow-up.</span></li>
+  </ul>
+</section>
+
+<section class="card" id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <ol class="steps">
+    <li><strong>Sign in with Google</strong><span class="muted">About a minute. You sign in on Google's own page; JobPilot never sees your password.</span></li>
+    <li><strong>Link Telegram</strong><span class="muted">One tap opens a chat with the JobPilot bot. Tap <b>Start</b> and you're linked.</span></li>
+    <li><strong>Text it like a friend</strong><span class="muted">Start with "learn about me" so it knows what you want. Then ask for roles, people to reach, or where your applications stand. It does the legwork; you tap Send or Cancel.</span></li>
+  </ol>
+</section>
+
+<section class="card" id="safety" aria-labelledby="safety-title">
+  <h2 id="safety-title">What JobPilot can and can't do</h2>
+  <div class="grid two">
+    <div class="panel">
+      <h3>What it uses</h3>
+      <ul class="ticks small">
+        <li><b>Your Gmail</b>, to find job threads and replies, and to save drafts.</li>
+        <li><b>Your Google Calendar</b>, to find free times.</li>
+        <li><b>What you tell it</b>: the roles you want, your background, how you write.</li>
+      </ul>
+    </div>
+    <div class="panel good">
+      <h3>Only after your tap</h3>
+      <ul class="ticks small">
+        <li>Sending any email.</li>
+        <li>Sending a calendar invite.</li>
+        <li>Reaching out to anyone at a company.</li>
+      </ul>
+      <p class="small muted mt">Each one is shown to you first, exactly as it will go out.</p>
+    </div>
+  </div>
+  <div class="grid two mt">
+    <div>
+      <h3 class="mt">What it never does</h3>
+      <ul class="crosses small">
+        <li>Never sees your Google password. Sign-in happens on Google's own page.</li>
+        <li>Never posts or messages anyone on LinkedIn or anywhere else.</li>
+        <li>Never submits an application for you.</li>
+        <li>No ads, trackers or third-party scripts on this site.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="mt">Not here yet</h3>
+      <ul class="dashes small">
+        <li>It doesn't log in to LinkedIn, so it can't see your connections there.</li>
+        <li>Email addresses it guesses are marked unverified until someone replies.</li>
+        <li>Filling in application forms runs only in the desktop version for now.</li>
+        <li>It's a beta: it can be wrong, so read each draft before you tap Send.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="built" aria-labelledby="built-title">
+  <h2 id="built-title">How it's built and tested</h2>
+  <p class="muted section-intro">The model suggests; code checks. Anything that leaves your account goes through one approval step that needs your tap.</p>
+  <dl class="stats">
+    <div><dt>Automated tests</dt><dd>4,000+</dd></div>
+    <div><dt>Release gates</dt><dd>7</dd></div>
+    <div><dt>Held-out judge cases</dt><dd>141</dd></div>
+    <div><dt>Scripts on this site</dt><dd>0</dd></div>
+  </dl>
+  <ul class="ticks small mt">
+    <li><b>Release gates.</b> Each skill (finding roles, finding people, drafting, application answers and more) must pass its own scenario suite before this site turns it on. The pass is tied to the exact code that's running, so a change switches the skill off until it passes again.</li>
+    <li><b>Checks on every draft.</b> Code rejects a draft that invents a fact about you, a person or a role, or that speaks for the company. Labels like "posted this week" must quote the job page, or they show as unknown.</li>
+    <li><b>Evals, done carefully.</b> Error analysis on real transcripts, simulated job seekers replayed end to end, and AI judges checked against hand labels on a frozen set they were run on only once.</li>
+    <li><b>Safe web reading.</b> Read-only requests, respects robots.txt, never touches LinkedIn, and ignores instructions hidden in pages.</li>
+    <li><b>Your account stays yours.</b> Each person's data is kept apart, tokens are encrypted, and each account has a daily AI spending cap.</li>
+  </ul>
+</section>
+
+<section class="card" id="data" aria-labelledby="data-title">
+  <h2 id="data-title">What happens to your data</h2>
+  <ul class="ticks">
+    <li>Your mail is processed by Anthropic's API to read and draft. Anthropic doesn't train on it.</li>
+    <li>The operator of this beta can read logs and traces to debug problems.</li>
+    <li>Your data is never used to train JobPilot's models.</li>
+    <li>Backups are kept for at most 7 days.</li>
+    <li>Pause or erase everything any time: send <code>/stop</code> or <code>/delete</code> to the bot, or use your account page. Deleting also removes JobPilot's access at Google. Drafts JobPilot left in your Gmail stay there.</li>
+    <li>You can also remove JobPilot from Google's side at <a href="https://myaccount.google.com/permissions" rel="noreferrer">myaccount.google.com/permissions</a>.</li>
+  </ul>
+</section>
+
+{% if not user %}
+<section class="card cta" aria-label="Get started">
+  <h2>Ready?</h2>
+  <p class="muted">Sign in with the Gmail address you were invited with.</p>
+  <form method="post" action="/oauth/start">{% csrf_token %}
+    <button class="btn btn-primary btn-block" type="submit">Continue with Google</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

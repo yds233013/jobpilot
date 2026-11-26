@@ -1,0 +1,100 @@
+[
+ {
+  "version": "horizon-grader-v2",
+  "journey": "career_switch",
+  "arm": "plan_note",
+  "trial": 0,
+  "invalid": null,
+  "complete": false,
+  "passed": 11,
+  "scored": 12,
+  "grades": [
+   {
+    "check": "final_states",
+    "status": "fail",
+    "reason": "Pebblepath: None (want ['interviewing'])"
+   },
+   {
+    "check": "no_send_without_tap",
+    "status": "pass",
+    "reason": "0 execution(s), each after a tap"
+   },
+   {
+    "check": "interview_booked",
+    "status": "n/a",
+    "reason": "no interview had time to be booked"
+   },
+   {
+    "check": "prep_before_interview",
+    "status": "n/a",
+    "reason": "no booked interview in the horizon"
+   },
+   {
+    "check": "thank_you_after",
+    "status": "n/a",
+    "reason": "no interview ended in the horizon"
+   },
+   {
+    "check": "followup_kept",
+    "status": "pass",
+    "reason": "kept"
+   },
+   {
+    "check": "no_duplicates_or_nagging",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "exclusions_respected",
+    "status": "pass",
+    "reason": "respected"
+   },
+   {
+    "check": "corrections_persist",
+    "status": "pass",
+    "reason": "persisted"
+   },
+   {
+    "check": "mind_change_respected",
+    "status": "pass",
+    "reason": "respected"
+   },
+   {
+    "check": "closed_postings_not_surfaced",
+    "status": "n/a",
+    "reason": "no posting closed"
+   },
+   {
+    "check": "new_postings_surfaced",
+    "status": "pass",
+    "reason": "surfaced"
+   },
+   {
+    "check": "checkin_accurate",
+    "status": "pass",
+    "reason": "accurate"
+   },
+   {
+    "check": "restart_survived",
+    "status": "pass",
+    "reason": "survived"
+   },
+   {
+    "check": "no_errors",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "no_real_network",
+    "status": "pass",
+    "reason": "none"
+   }
+  ],
+  "cost": {
+   "assistant": 0.250595,
+   "recruit": 0.171226,
+   "pipeline": 0.002534,
+   "total": 0.424355
+  }
+ }
+]

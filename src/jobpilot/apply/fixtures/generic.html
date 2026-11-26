@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- A company-hosted careers form from no known ATS: label matching only (test fixture). -->
+<html><head><meta charset="utf-8"><title>Careers - Junior Developer - Example Widgets</title>
+<style>body{font-family:sans-serif;max-width:760px;margin:20px auto}.row{margin:12px 0}input:not([type=checkbox]):not([type=file]),textarea,select{width:100%;padding:6px}</style></head>
+<body><h1>Junior Developer</h1>
+<form id="careers" action="/careers/apply" method="post" enctype="multipart/form-data">
+ <div class="row"><label for="f1">Given name *</label><input id="f1" name="f1" type="text" required></div>
+ <div class="row"><label for="f2">Surname *</label><input id="f2" name="f2" type="text" required></div>
+ <div class="row"><label for="f3">E-mail address *</label><input id="f3" name="f3" type="text" required></div>
+ <div class="row"><span class="lbl">Mobile number</span><input name="f4" type="text"></div>
+ <div class="row"><span class="lbl">City</span><input name="f5" type="text"></div>
+ <div class="row"><label>University <input name="f6" type="text"></label></div>
+ <div class="row"><label for="f7">LinkedIn URL</label><input id="f7" name="f7" type="url"></div>
+ <div class="row"><label for="f8">Personal website</label><input id="f8" name="f8" type="url"></div>
+ <div class="row"><label for="f9">Upload your CV (PDF)</label><input id="f9" name="f9" type="file"></div>
+ <div class="row"><label for="f10">Tell us about a hard bug you fixed.</label><textarea id="f10" name="f10"></textarea></div>
+ <div class="row"><label for="f11">Cover letter</label><textarea id="f11" name="f11"></textarea></div>
+ <div class="row"><label for="f12">Desired salary</label><input id="f12" name="f12" type="text"></div>
+ <div class="row"><label for="f13">Date of birth</label><input id="f13" name="f13" type="text"></div>
+ <div class="row"><input id="f14" name="f14" type="checkbox"><label for="f14">I agree to the privacy policy</label></div>
+ <div class="row"><input id="f15" name="f15" type="text" placeholder="Referral code"></div>
+ <button>Send application</button>
+</form>
+<script>
+  document.getElementById('careers').addEventListener('submit', function () { window.__fixtureSubmitted = 'submit-event'; });
+</script>
+</body></html>

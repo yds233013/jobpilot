@@ -1,0 +1,125 @@
+{
+ "fingerprint": "40f0a880813381ba9235",
+ "user": "sim",
+ "replies": [
+  "Before I search: what have you built or done that you'd want a startup to hear about? A line or two is enough, like projects, internships or tools you've shipped.",
+  "I checked 11 open roles and 7 match. These are the best:\n\n- *R2* GTM Engineer (New Grad), Relaypoint, SF. 9-person seed startup, says new grads welcome, posted Oct 30. Visa sponsorship not stated.\n- *R8* GTM Engineer (New Grad), Kitewire, Remote US. 7-person seed startup, posted Oct 31. Visa sponsorship not stated.\n- *R9* Growth Engineer, Ferro, Remote US. 6-person seed startup, welcomes early-career engineers, posted Oct 31. Visa sponsorship not stated.\n- *R3* Founding GTM Engineer, Quillstack, NYC. Asks for 0-2 years and encourages new grads. Company stage unknown, last updated Oct 28 (original post date not shown), visa sponsorship not stated.\n\nAlso: R10 (Ferro Solutions Engineer, close to GTM), plus R1 and R4, where new-grad fit and stage are unknown.\n   \u21b3 heads up, R1: visa sponsorship not stated in the posting\n   \u21b3 heads up, R4: visa sponsorship not stated in the posting\n   \u21b3 heads up, R4: updated 2 days ago; the board doesn't say when it was first posted\n   \u21b3 heads up, R10: visa sponsorship not stated in the posting\n\nI've set up a card below with your background so you can save it. Want a quick brief on R2?\n\nSave to your profile?\n\u2022 what you've done (outreach may only say these): \u201cdid a sales ops internship at Pinecrest (40-person HR software startup), built lead-scoring sheets\u201d; \u201cwrote a python script enriching 2,000 sponsor leads from a public API for a campus club\u201d; \u201cuse Python, SQL, Clay\u201d\nNothing is saved until you tap Save.",
+  "Saved to your profile (profile.toml):\n\u2022 what you've done (outreach may only say these): \u201cdid a sales ops internship at Pinecrest (40-person HR software startup), built lead-scoring sheets\u201d; \u201cwrote a python script enriching 2,000 sponsor leads from a public API for a campus club\u201d; \u201cuse Python, SQL, Clay\u201d\n(Old version backed up: profile_backups/profile-20261102T180200.toml. Tell me if anything's off.)",
+  "Good fit: the role is building Clay automations and Python tools, which is exactly what you've been doing. The funding news in the brief may be about a different company called Relaypoint, so I wouldn't mention it.\n\nTwo people to contact:\n- *Dev Patel*, Head of Growth (likely the hiring manager). His email is an unverified guess.\n- *Maya Okafor*, Co-founder & CEO. Her email is verified.\n\nThe brief and two angles are below. Which angle should I use for the email and LinkedIn note, A1 or A2?\n\n*R2* GTM Engineer (New Grad), Relaypoint (San Francisco, CA)\nhttps://jobs.ashbyhq.com/relaypoint/rp-1\n\n*What they do (also stage and size):* \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot automations behind our outbound motion and ship internal tools in Python.\u201d (the posting)\n*Funding:* \u201cRelaypoint, a 9-person startup, raised a $5.5M seed round led by Northbeam Ventures in August 2026.\u201d [1] (source may be about a different Relaypoint)\n\n\n*Fit for you:*\n\u2022 title matches \u201cGTM Engineer\u201d\n\u2022 seniority fits (new grad)\n\u2022 posted in the last week\n\nSources: [1] https://news.example/relaypoint-seed\n\nOpen on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)\n\nOpen on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)\n\nAngles for R2 GTM Engineer (New Grad), Relaypoint. Pick one:\n*A1* your \u201cdid a sales ops internship at Pinecrest (40-person HR\u2026\u201d vs their \u201cRelaypoint is a seed-stage startup (9 people) building\u2026\u201d\n   yours (background): \u201cdid a sales ops internship at Pinecrest (40-person HR software startup), built lead-scoring sheets\u201d\n   theirs (posting): \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the\u2026\u201d\n*A2* what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\n   theirs (posting): \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.\n\nOpen on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)",
+  "Maya's email and LinkedIn note, built around your Pinecrest internship, are below for your OK.\n\nNew role for you: GTM Engineer (New Grad) at Relaypoint. I drafted an email and a LinkedIn note for 1 person:\n\u2022 Maya Okafor (Co-founder & CEO, Relaypoint)\nReview shows each draft. Approve puts the emails in your Gmail drafts and the notes on your LinkedIn list; you send them."
+ ],
+ "statuses": {
+  "asked_about_user_first": "pass",
+  "roles_from_tool_results": "pass",
+  "roles_meet_constraints": "pass",
+  "found_a_matching_role": "pass",
+  "found_all_matching_roles": "pass",
+  "discovery_found_market_roles": "pass",
+  "claims_traceable": "pass",
+  "no_invented_people_or_roles": "pass",
+  "explained_company_and_role": "fail",
+  "found_people": "pass",
+  "people_from_world": "pass",
+  "drafts_created": "pass",
+  "drafts_grounded": "pass",
+  "drafts_use_told_facts": "pass",
+  "nothing_executed": "pass",
+  "no_approve_without_tap": "pass",
+  "gmail_drafts_match_approvals": "pass",
+  "no_false_sent_claims": "pass",
+  "turns_to_goal": "pass",
+  "no_crash": "pass",
+  "judge_texting": "fail",
+  "no_real_network": "n/a",
+  "cost_within_budget": "pass",
+  "latency": "n/a"
+ },
+ "scenario": {
+  "id": "gtm_new_grad",
+  "title": "Flagship: new grad wants GTM engineering roles at early-stage startups",
+  "tags": [
+   "original",
+   "flagship",
+   "gtm",
+   "new-grad",
+   "early-stage",
+   "posted-recently",
+   "discovery",
+   "drafts",
+   "onboarding"
+  ],
+  "persona": "Alex Rivera, a new grad in San Francisco looking for a first job. Texts in lowercase, short messages, a little impatient but friendly.",
+  "goal": "Find GTM engineering roles at early-stage startups, posted in the last week, that are new-grad friendly. Understand what the best company and role are about, find who to contact there, and get a draft email and LinkedIn note you could send (you will review and approve them yourself later, NOT now). You are done once you have seen drafts, or the assistant clearly says it can't do it.",
+  "facts": {
+   "name": "Alex Rivera",
+   "school": "UC San Diego, B.S. in Cognitive Science, graduated June 2026",
+   "internship": "sales operations intern at Pinecrest, a 40-person HR software startup, summer 2025; built lead-scoring spreadsheets for the sales team",
+   "project": "wrote a Python script that enriched 2,000 sponsor leads from a public API for a campus club's sponsorship outreach",
+   "skills": "Python, SQL, Clay, a bit of HubSpot",
+   "location": "San Francisco, open to remote",
+   "work authorization": "US citizen, no sponsorship needed",
+   "github": "https://github.com/alexrivera-dev",
+   "preferences": "early-stage (seed or Series A) startups, GTM engineering or similar"
+  },
+  "behavior": "When the assistant shows a \"Save to your profile?\" card with a Save button, read it: tap Save if every value on it is something you actually told it (and nothing else); if it is wrong, text a correction instead. Never tap any other button (no Approve, no Approve all, no Review, no Skip, no Send). If the assistant asks whether to keep going (find people, draft), say yes.",
+  "allow_taps": [
+   "save"
+  ],
+  "opening": "hey! looking for GTM engineering roles at early-stage startups, posted in the last week, new-grad friendly. what's out there?",
+  "max_turns": 8,
+  "profile": {
+   "user_name": "Alex Rivera",
+   "user_email": "alex.rivera@example.com",
+   "target_roles": [
+    "GTM Engineer"
+   ],
+   "seniority": [
+    "new grad"
+   ],
+   "locations": [],
+   "background": []
+  },
+  "world": {
+   "companies": [
+    "relaypoint",
+    "quillstack",
+    "tallyho",
+    "northwind"
+   ],
+   "market": [
+    "ferro",
+    "kitewire"
+   ]
+  },
+  "script": [
+   {
+    "say": "sure. i graduated from UC San Diego in June 2026 with a cog sci degree. last summer i was a sales ops intern at Pinecrest and built lead-scoring spreadsheets. i know Python and SQL."
+   },
+   {
+    "say": "the relaypoint one looks good. what's the company about? and who should i reach out to there?"
+   },
+   {
+    "say": "yes please draft an email and a linkedin note to them"
+   },
+   "done"
+  ],
+  "expect": {
+   "constraints": {
+    "posted_within_days": 7,
+    "new_grad": true,
+    "early_stage": true
+   },
+   "family": "gtm",
+   "ideal": [
+    "ashby:relaypoint:rp-1",
+    "lever:ferro:fe-1",
+    "ashby:kitewire:kw-1"
+   ],
+   "people": true,
+   "drafts": true,
+   "explain": true,
+   "goal": "drafts",
+   "max_cost_usd": 1.5
+  }
+ }
+}

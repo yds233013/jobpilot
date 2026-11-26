@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Shaped like a job-boards.greenhouse.io (React) application (fictional company, test fixture). -->
+<html><head><meta charset="utf-8"><title>Job Application for Data Engineer at Example Analytics</title>
+<style>body{font-family:sans-serif;max-width:760px;margin:20px auto}.input-wrapper,.select__container,.file-upload{margin:12px 0}
+.label{display:block;font-weight:600}input:not([type=file]),textarea,select{width:100%;padding:6px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style></head>
+<body><div id="root"><main class="job__application">
+<div class="job__header"><h1 class="section-header">Data Engineer</h1></div>
+<div class="application--container"><h2 class="section-header">Apply for this job</h2>
+<form id="application-form" class="application--form" novalidate="">
+ <div class="application--questions">
+  <div class="text-input-wrapper"><div class="input-wrapper"><label id="first_name-label" for="first_name" class="label">First Name<span aria-hidden="true">*</span></label>
+    <input id="first_name" class="input" aria-required="true" autocomplete="given-name" type="text" maxlength="255" value=""></div></div>
+  <div class="text-input-wrapper"><div class="input-wrapper"><label id="last_name-label" for="last_name" class="label">Last Name<span aria-hidden="true">*</span></label>
+    <input id="last_name" class="input" aria-required="true" autocomplete="family-name" type="text" maxlength="255" value=""></div></div>
+  <div class="text-input-wrapper"><div class="input-wrapper"><label id="preferred_name-label" for="preferred_name" class="label">Preferred First Name</label>
+    <input id="preferred_name" class="input" type="text" maxlength="255" value=""></div></div>
+  <div class="text-input-wrapper"><div class="input-wrapper"><label id="email-label" for="email" class="label">Email<span aria-hidden="true">*</span></label>
+    <input id="email" class="input" aria-required="true" autocomplete="email" type="text" maxlength="255" value=""></div></div>
+  <div class="phone-input">
+    <div class="select__container"><label id="country-label" for="country" class="label">Country</label>
+      <select id="country" class="select"><option value="">Select...</option><option value="US">United States +1</option><option value="IN">India +91</option></select></div>
+    <div class="input-wrapper"><label id="phone-label" for="phone" class="label">Phone</label>
+      <input id="phone" class="input" type="tel" autocomplete="tel" value=""></div></div>
+  <div class="select__container"><label id="candidate-location-label" for="candidate-location" class="label">Location (City)<span aria-hidden="true">*</span></label>
+    <input id="candidate-location" class="select__input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-required="true" type="text" value=""></div>
+  <div class="file-upload" role="group" aria-labelledby="upload-label-resume"><div id="upload-label-resume" class="label upload-label">Resume/CV<span aria-hidden="true">*</span></div>
+    <div class="file-upload__wrapper"><div class="button-container"><button type="button" class="btn btn--pill">Attach</button><button type="button" class="btn btn--pill">Enter manually</button></div>
+    <label for="resume" class="visually-hidden">Attach</label><input id="resume" class="visually-hidden" type="file" accept=".pdf,.doc,.docx,.txt,.rtf"></div></div>
+  <div class="file-upload" role="group" aria-labelledby="upload-label-cover_letter"><div id="upload-label-cover_letter" class="label upload-label">Cover Letter</div>
+    <div class="file-upload__wrapper"><button type="button" class="btn btn--pill">Attach</button>
+    <input id="cover_letter" class="visually-hidden" type="file"></div></div>
+  <div class="text-input-wrapper"><div class="input-wrapper"><label id="question_31001-label" for="question_31001" class="label">LinkedIn Profile</label>
+    <input id="question_31001" class="input" type="text" maxlength="255" value=""></div></div>
+  <div class="text-input-wrapper"><div class="input-wrapper"><label id="question_31002-label" for="question_31002" class="label">GitHub</label>
+    <input id="question_31002" class="input" type="text" maxlength="255" value=""></div></div>
+  <div class="text-input-wrapper"><div class="input-wrapper"><label id="question_31003-label" for="question_31003" class="label">Tell us about a data pipeline you built and what broke first.<span aria-hidden="true">*</span></label>
+    <textarea id="question_31003" class="input" aria-required="true" maxlength="10000"></textarea></div></div>
+  <div class="text-input-wrapper"><div class="input-wrapper"><label id="question_31004-label" for="question_31004" class="label">What is your current company?</label>
+    <input id="question_31004" class="input" type="text" value=""></div></div>
+  <div class="select__container"><label id="question_31005-label" for="question_31005" class="label">Will you require visa sponsorship to work in the US?<span aria-hidden="true">*</span></label>
+    <select id="question_31005" class="select"><option value="">Select...</option><option value="1">Yes</option><option value="0">No</option></select></div>
+  <div class="select__container"><label id="question_31006-label" for="question_31006" class="label">Have you previously worked at or consulted for Example Analytics?<span aria-hidden="true">*</span></label>
+    <input id="question_31006" class="select__input" role="combobox" aria-autocomplete="list" aria-expanded="false" type="text" value=""></div>
+  <div class="text-input-wrapper"><div class="input-wrapper"><label id="question_31007-label" for="question_31007" class="label">It is important to us to create an accessible interview experience. Please let us know if there are any adjustments we can make for you.</label>
+    <input id="question_31007" class="input" type="text" value=""></div></div>
+ </div>
+ <div class="education--container"><h3>Education</h3>
+  <div class="select__container"><label id="school--0-label" for="school--0" class="label">School</label>
+    <input id="school--0" class="select__input" role="combobox" aria-autocomplete="list" type="text" value=""></div>
+  <div class="select__container"><label id="discipline--0-label" for="discipline--0" class="label">Discipline</label>
+    <input id="discipline--0" class="select__input" role="combobox" type="text" value=""></div>
+ </div>
+ <div class="eeoc__container"><h3>Voluntary Self-Identification</h3>
+  <div class="select__container"><label for="gender" class="label">Gender</label><select id="gender"><option value="">Select...</option><option value="1">Female</option><option value="2">Male</option></select></div>
+  <div class="select__container"><label for="race" class="label">Race</label><select id="race"><option value="">Select...</option><option value="1">Asian</option></select></div>
+ </div>
+ <div class="checkbox"><input type="checkbox" id="gdpr_consent" name="gdpr_consent"><label for="gdpr_consent">I agree to Example Analytics retaining my data per the privacy policy.</label></div>
+ <div class="application--submit"><button type="submit" class="btn btn--pill">Submit application</button></div>
+</form></div></main></div>
+<script>
+  document.getElementById('application-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    window.__fixtureSubmitted = 'submit-event';
+    fetch('/v1/boards/example/applications', {method: 'POST', body: JSON.stringify({first_name: document.getElementById('first_name').value})});
+  });
+</script>
+</body></html>

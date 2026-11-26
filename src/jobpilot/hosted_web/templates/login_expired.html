@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Link expired · JobPilot{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>This link has expired.</h1>
+  <p>Sign-in links work once and last 15 minutes, to keep your account safe. Send <code>/account</code> to the bot for a fresh one, or sign in with Google.</p>
+  <form method="post" action="/oauth/start">{% csrf_token %}
+    <button class="btn btn-primary" type="submit">Continue with Google</button>
+  </form>
+</section>
+{% endblock %}

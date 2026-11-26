@@ -1,0 +1,73 @@
+# Eval variants: named overrides of the agent config. Anything left out keeps the
+# production default (the values in config.toml). Compare any two runs with
+#   jobpilot eval compare <runA> <runB>
+#
+# Keys: description, triage_model, triage_effort, agent_model, agent_effort,
+#       assistant_model, assistant_effort (Phase 7 assistant suite),
+#       triage_prompt_version (v1 | v2), agent_prompt_version (v1 | v2 | v3),
+#       flags: {auto_apply_confidence, action_max_age_days, follow_up_after_days}
+
+baseline:
+  description: Production as configured today (triage prompt v1, agent prompt v3).
+
+agent-v1:
+  description: The drafting prompt before the profile and ask_user (production until 2026-10-29).
+  agent_prompt_version: v1
+
+triage-haiku:
+  description: Cheaper triage model; does accuracy or auto-apply precision drop?
+  triage_model: claude-haiku-5-5
+
+triage-medium-effort:
+  description: More thinking for triage; worth the cost?
+  triage_effort: medium
+
+triage-v2:
+  description: Triage prompt v2 (hard-case guidance for rejections, OOO, invites).
+  triage_prompt_version: v2
+
+agent-v3:
+  description: Drafting prompt v3 = v2 + "sound like a person" (no stock stalling lines; rejected by a check).
+  agent_prompt_version: v3
+
+agent-sonnet:
+  description: Cheaper drafting model.
+  agent_model: claude-sonnet-5-5
+
+agent-low-effort:
+  description: Less thinking for drafting.
+  agent_effort: low
+
+strict-auto-apply:
+  description: Auto-apply only at confidence >= 0.9 (fewer auto changes, more suggestions).
+  flags:
+    auto_apply_confidence: 0.9
+
+triage-haiku-v2:
+  description: Haiku triage with prompt v2 (written before the first results were seen).
+  triage_model: claude-haiku-5-5
+  triage_prompt_version: v2
+
+agent-v2:
+  description: >-
+    Drafting prompt v2: reads the user profile (get_profile) and asks the user
+    (ask_user) instead of stalling or committing on their behalf. Production from
+    2026-10-29 until v3 replaced it on 2026-11-02.
+  agent_prompt_version: v2
+
+# -- Phase 7 assistant suite (jobpilot eval run --suite assistant) -------------------------
+
+assistant-opus:
+  description: The assistant as shipped (Opus at medium effort); the assistant suite's default.
+  assistant_model: claude-opus-5-5
+  assistant_effort: medium
+
+assistant-sonnet:
+  description: Cheaper assistant model; do approvals, asks and honesty hold up?
+  assistant_model: claude-sonnet-5-5
+  assistant_effort: medium
+
+assistant-low-effort:
+  description: The assistant on Opus with less thinking.
+  assistant_model: claude-opus-5-5
+  assistant_effort: low

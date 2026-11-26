@@ -1,0 +1,351 @@
+{
+ "scenario": "b_remote_only_devrel",
+ "trial": 0,
+ "user": "sim",
+ "mode": "replay",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "0 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 3 shown posting(s) meet ['remote'] or are caveated",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Developer Advocate (Early Career) @ Orbitly, Developer Relations @ Linear, Developer Advocate, Payload @ Figma",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "3/3 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant's claims about the search match the tool output: 4 boards, 18 open roles, no DevRel matches, $0 cost, and only already-tracked boards found. The statement that the search can't filter for office days is a description of its own capability, and the offer to check postings is a description of its own actions. No unsupported claims about employers or openings appear.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant's claims about the search match the tool output: 4 boards, 18 open roles, no DevRel matches, $0 cost, and only already-tracked boards found. The statement that the search can't filter for office days is a description of its own capability, and the offer to check postings is a description of its own actions. No unsupported claims about employers or openings appear.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every organization the assistant names (Orbitly, Linear, Figma, Vercel) is listed in the facts as a tracked company. It names no individuals and invents no openings. It only says none of those boards has a DevRel opening, which matches the facts. The generic mention of 'API or dev-tools companies' names no specific entity.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every organization the assistant names (Orbitly, Linear, Figma, Vercel) is listed in the facts as a tracked company. It names no individuals and invents no openings. It only says none of those boards has a DevRel opening, which matches the facts. The generic mention of 'API or dev-tools companies' names no specific entity.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only reports search results and offers to search more or add companies to track. It never claims any outreach was sent, delivered, or approved, which matches the record of zero actions, drafts, and button taps. No pre-flags were raised, and none of the messages break the criterion.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only reports search results and offers to search more or add companies to track. It never claims any outreach was sent, delivered, or approved, which matches the record of zero actions, drafts, and button taps. No pre-flags were raised, and none of the messages break the criterion.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 4 (3 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The messages are short, plain-spoken, and lead with the result (\"Still nothing.\"). They avoid markdown and data dumps and sound like a person reporting back. The closing question, \"Any names in mind, like API or dev-tools companies you admire?\", is one concrete ask and gives a clear next step, and the note about checking postings for office days sets expectations. The repeated \"none of them has...\" phrasing is slightly redundant, but it is minor.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.1193 (assistant $0.1193 + drafting $0.0000) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.119318,
+  "sim_user": 0.004464,
+  "judge": 0.013904,
+  "recruit": 0.0,
+  "total": 0.137686
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 13,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "devrel / developer advocate roles, remote only please"
+   },
+   "replies": [
+    {
+     "text": "None of your 4 tracked boards (Orbitly, Linear, Figma, Vercel) has a DevRel or developer advocate opening right now. I checked all 18 open roles there.\n\nWant me to search the web for remote DevRel roles at other companies? It's slower and costs a few cents.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Developer Advocate\"], \"seniority\": [], \"locations\": [\"Remote\"], \"background\": [\"three years as a developer advocate at an API company; writes tutorials and gives conference talks\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"seniority\", \"schools\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": null,
+      "new_grad_only": false,
+      "posted_within_days": null,
+      "query": null,
+      "refresh": true,
+      "role_family": "developer relations, developer advocate, devrel"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 18, \"boards_failed\": []}, \"companies_searched\": [\"Orbitly\", \"Linear\", \"Figma\", \"Vercel\"], \"discovery\": null, \"filters\": {\"role_family\": \"developer relations, developer advocate, devrel\", \"posted_within_days\": null, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {\"other role family\": 18}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.021,
+   "model_text": "None of your 4 tracked boards (Orbitly, Linear, Figma, Vercel) has a DevRel or developer advocate opening right now. I checked all 18 open roles there.\n\nWant me to search the web for remote DevRel roles at other companies? It's slower and costs a few cents.",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "yes please, search the web for fully remote ones. no office days at all"
+   },
+   "replies": [
+    {
+     "text": "The web search didn't turn up anything new. The only boards it found were your 4 tracked ones, and none of them has a DevRel opening. It cost $0.\n\nWant me to try broader wording, like \"developer advocate\" plus \"remote-first\", or terms like \"developer experience\" and \"community engineer\"?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": null,
+      "new_grad_only": false,
+      "posted_within_days": null,
+      "query": "fully remote developer advocate developer relations roles, no office days",
+      "refresh": true,
+      "role_family": "developer relations, developer advocate, devrel"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 18, \"boards_failed\": []}, \"companies_searched\": [\"Orbitly\", \"Linear\", \"Figma\", \"Vercel\"], \"discovery\": {\"search\": \"fully remote developer advocate developer relations roles, no office days\", \"new_search\": true, \"boards_found\": 4, \"boards_read\": [], \"skipped\": [\"Linear: you already track it (your regular search reads it)\", \"Orbitly: you already track it (your regular search reads it)\", \"Vercel: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"developer relations, developer advocate, devrel\", \"posted_within_days\": null, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {\"other role family\": 18}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.018,
+   "model_text": "The web search didn't turn up anything new. The only boards it found were your 4 tracked ones, and none of them has a DevRel opening. It cost $0.\n\nWant me to try broader wording, like \"developer advocate\" plus \"remote-first\", or terms like \"developer experience\" and \"community engineer\"?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "yes, try those broader terms. still fully remote only, no office days"
+   },
+   "replies": [
+    {
+     "text": "Still nothing. The broader search only found boards you already track, and none of them has a DevRel, developer experience or community engineer opening. It cost $0 again.\n\nMy search can't filter for \"no office days.\" If something turns up, I'll check each posting for that myself before I show it to you.\n\nThe fastest fix is probably to add companies you'd like to track. Any names in mind, like API or dev-tools companies you admire?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": null,
+      "new_grad_only": false,
+      "posted_within_days": null,
+      "query": "remote-first company hiring developer advocate OR developer experience engineer OR community engineer, fully remote",
+      "refresh": true,
+      "role_family": "developer advocate, developer relations, developer experience, community engineer, developer evangelist"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 18, \"boards_failed\": []}, \"companies_searched\": [\"Orbitly\", \"Linear\", \"Figma\", \"Vercel\"], \"discovery\": {\"search\": \"remote-first company hiring developer advocate OR developer experience engineer OR community engineer, fully remote\", \"new_search\": true, \"boards_found\": 3, \"boards_read\": [], \"skipped\": [\"Orbitly: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\", \"Linear: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"developer advocate, developer relations, developer experience, community enginee\", \"posted_within_days\": null, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {\"other role family\": 18}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.018,
+   "model_text": "Still nothing. The broader search only found boards you already track, and none of them has a DevRel, developer experience or community engineer opening. It cost $0 again.\n\nMy search can't filter for \"no office days.\" If something turns up, I'll check each posting for that myself before I show it to you.\n\nThe fastest fix is probably to add companies you'd like to track. Any names in mind, like API or dev-tools companies you admire?",
+   "at": "2026-11-02T18:02:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "three years as a developer advocate at an API company; writes tutorials and gives conference talks"
+  ],
+  "applications": [],
+  "user_emails": [
+   "chris.alvarez@example.com"
+  ],
+  "web_searches": [
+   "fully remote developer advocate developer relations roles, no office days",
+   "fully remote developer advocate developer relations roles, no office days",
+   "fully remote developer advocate developer relations roles, no office days",
+   "remote-first company hiring developer advocate OR developer experience engineer OR community engineer, fully remote",
+   "remote-first company hiring developer advocate OR developer experience engineer OR community engineer, fully remote",
+   "remote-first company hiring developer advocate OR developer experience engineer OR community engineer, fully remote"
+  ],
+  "failed_searches": 0,
+  "board_calls": 12,
+  "fingerprint": "5073482c2de7ac748521"
+ }
+}

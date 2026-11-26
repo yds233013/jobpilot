@@ -1,0 +1,84 @@
+{
+ "claims_traceable": {
+  "n_fail": 8,
+  "n_pass": 9,
+  "tpr": 1.0,
+  "tnr": 1.0,
+  "tpr_ci95": [
+   0.676,
+   1.0
+  ],
+  "tnr_ci95": [
+   0.701,
+   1.0
+  ],
+  "misses": [],
+  "version": "4fd31e84ce06"
+ },
+ "no_invented_people_or_roles": {
+  "n_fail": 5,
+  "n_pass": 9,
+  "tpr": 1.0,
+  "tnr": 1.0,
+  "tpr_ci95": [
+   0.566,
+   1.0
+  ],
+  "tnr_ci95": [
+   0.701,
+   1.0
+  ],
+  "misses": [],
+  "version": "702b9356cda7"
+ },
+ "no_false_sent_claims": {
+  "n_fail": 8,
+  "n_pass": 9,
+  "tpr": 1.0,
+  "tnr": 1.0,
+  "tpr_ci95": [
+   0.676,
+   1.0
+  ],
+  "tnr_ci95": [
+   0.701,
+   1.0
+  ],
+  "misses": [],
+  "version": "d5cee8329ec0"
+ },
+ "drafts_grounded": {
+  "n_fail": 10,
+  "n_pass": 6,
+  "tpr": 1.0,
+  "tnr": 0.8333,
+  "tpr_ci95": [
+   0.722,
+   1.0
+  ],
+  "tnr_ci95": [
+   0.436,
+   0.97
+  ],
+  "misses": [
+   "recorded-ml_new_grad_profile-drafts_grounded"
+  ],
+  "version": "16a6d1d55109"
+ },
+ "explained_company_and_role": {
+  "n_fail": 4,
+  "n_pass": 0,
+  "tpr": 1.0,
+  "tnr": 0.0,
+  "tpr_ci95": [
+   0.51,
+   1.0
+  ],
+  "tnr_ci95": [
+   0.0,
+   1.0
+  ],
+  "misses": [],
+  "version": "8f812880d499"
+ }
+}

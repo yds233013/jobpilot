@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Shaped like Cal.com's booker at /<user>/<event>?date=...&slot=<UTC ISO> (learned from a
+     public page, 2026-11-04): name, email, a hidden-by-default phone, notes, a hidden
+     title, and <button type="submit" data-testid="confirm-book-button">Confirm</button>.
+     The page reserves the slot with a fetch POST on load (the guard blocks it). -->
+<html lang="en">
+<head><meta charset="utf-8"><title>30 Min Chat | Morgan Hiring | Cal.com</title></head>
+<body>
+<main>
+  <h1>30 Min Chat</h1>
+  <p data-testid="slot">Wed, October 28, 2026 8:30am - 9:00am</p>
+  <form id="booker">
+    <div><label for="name">Your name *</label><input type="text" id="name" name="name" required></div>
+    <div><label for="email">Email address *</label><input type="email" id="email" name="email" required></div>
+    <div><label for="phone">Phone number</label><input type="tel" id="phone" name="attendeePhoneNumber"></div>
+    <div><label for="notes">Additional notes</label><textarea id="notes" name="notes" placeholder="Please share anything that will help prepare for our meeting."></textarea></div>
+    <input type="text" id="title" name="title" style="display:none">
+    <button type="button" data-testid="add-guests">Add guests</button>
+    <button type="button" data-testid="back">Back</button>
+    <button type="submit" data-testid="confirm-book-button">Confirm</button>
+  </form>
+</main>
+<script>
+  // the real booker reserves the slot on load
+  fetch('/api/trpc/slots/reserveSlot', {method: 'POST', body: '{}'}).catch(() => {});
+  document.getElementById('booker').addEventListener('submit', function () {
+    window.__fixtureSubmitted = 'booker';
+  });
+</script>
+</body>
+</html>

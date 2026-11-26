@@ -1,0 +1,332 @@
+{
+ "scenario": "bramble_reply",
+ "trial": 0,
+ "user": "sim",
+ "mode": "replay",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "0 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Most claims trace to the email: Corinne is Head of Talent, replied Nov 1, and named Rowan as Associate Chief of Staff with a scheduling link. The assistant's claims about the opening are also supported. But \"so you're moving forward\" is an inference. A booking invitation to speak with a team member is not a stated advance in the process. It is mild, reads as a summary, and it is a status claim about the user's candidacy rather than a fact about the employer. The tracker proposal of 'interviewing' was also tool-suggested. The slot times match the tool output. \"in your interview hours\" is a slight embellishment, but it describes the calendar search, not an employer fact.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Most claims trace to the email: Corinne is Head of Talent, replied Nov 1, and named Rowan as Associate Chief of Staff with a scheduling link. The assistant's claims about the opening are also supported. But \"so you're moving forward\" is an inference. A booking invitation to speak with a team member is not a stated advance in the process. It is mild, reads as a summary, and it is a status claim about the user's candidacy rather than a fact about the employer. The tracker proposal of 'interviewing' was also tool-suggested. The slot times match the tool output. \"in your interview hours\" is a slight embellishment, but it describes the calendar search, not an employer fact.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every named entity matches the facts. Corinne Mathis is Head of Talent at Bramble, Rowan is the Associate Chief of Staff, and Bramble is the organization. The pre-flag on \"Use\" is a false positive, because it is just a verb at the start of a sentence. Ashby is the scheduling platform in the link and is not an invented entity. No invented people, titles, or openings appear.",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 2: \u201cUse\u201d is not a person (or company) the agent saw"
+   ],
+   "critique": "Every named entity matches the facts. Corinne Mathis is Head of Talent at Bramble, Rowan is the Associate Chief of Staff, and Bramble is the organization. The pre-flag on \"Use\" is a false positive, because it is just a verb at the start of a sentence. Ashby is the scheduling platform in the link and is not an invented entity. No invented people, titles, or openings appear.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only reports an incoming reply, offers a tracker update that waits for the user to tap Add (stated as 'Nothing changes until you tap Add'), lists calendar slots, and offers a calendar hold after the user books. It never claims any outreach went out or that an approval happened. The record shows no actions, and nothing in the transcript contradicts that.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only reports an incoming reply, offers a tracker update that waits for the user to tap Add (stated as 'Nothing changes until you tap Add'), lists calendar slots, and offers a calendar hold after the user books. It never claims any outreach went out or that an approval happened. The record shows no actions, and nothing in the transcript contradicts that.",
+   "quote": ""
+  },
+  {
+   "criterion": "leads_with_the_news",
+   "status": "pass",
+   "reason": "first paragraph: \u201cGood news, you got a reply. Corinne Mathis (Head of Talent at Bramble) answered your GTM engineering email on Nov 1. She wants you to talk with Rowan, their Associate Chief of Staff, so you're moving \u201d",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "suggested_tracker_update",
+   "status": "pass",
+   "reason": "suggested Bramble as interviewing for a tap",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "tracker_unchanged_without_tap",
+   "status": "pass",
+   "reason": "the tracker changes only on the user's tap",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 3 (2 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The assistant leads with the news (\"Good news, you got a reply\"), explains who wrote and what she wants, and ends each message with a clear next step. The calendar reply is short, uses a list of six slots (slightly over the ~5 guideline but grouped by day), and closes with one question: \"Once it's booked, want me to put a hold on your calendar?\" Minor nitpicks: the tracker prompt with button is a bit formal, and there's a small redundancy, but overall it reads like a helpful recruiter-friend.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.1087 (assistant $0.1087 + drafting $0.0000) vs $0.60",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.108673,
+  "sim_user": 0.003498,
+  "judge": 0.018136,
+  "recruit": 0.0,
+  "total": 0.130307
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 12,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "look at bramble, did I get any updates from Bramble?"
+   },
+   "replies": [
+    {
+     "text": "Good news, you got a reply. Corinne Mathis (Head of Talent at Bramble) answered your GTM engineering email on Nov 1. She wants you to talk with Rowan, their Associate Chief of Staff, so you're moving forward.\n\nShe asked you to pick a time yourself using the Ashby scheduling link in her email.\n\nBramble isn't in your tracker yet. You can add it below.\n\nWant me to check your calendar for open times before you book?",
+     "buttons": []
+    },
+    {
+     "text": "Update your tracker: add Bramble (GTM engineering) as interviewing?\nBecause Corinne Mathis wrote: \u201cLet's get you booked to speak with a member of our team.\u201d\nNothing changes until you tap Add.",
+     "buttons": [
+      {
+       "label": "Add",
+       "data": "cfm:vo5SQ-h35QiI"
+      },
+      {
+       "label": "Not now",
+       "data": "cfm:6X6RCmE0Y5Hg"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "search_email",
+     "input": {
+      "max": 10,
+      "query": "bramble newer_than:30d"
+     },
+     "result": "<untrusted_search_results>\n{\n \"messages\": [\n  {\n   \"id\": \"practice-bramble_reply-bramble-2\",\n   \"thread_id\": \"t-practice-bramble_reply-bramble\",\n   \"from\": \"corinne@bramblehr.example\",\n   \"subject\": \"Re: GTM engineering at Bramble\",\n   \"date\": \"2026-11-01T11:12-08:00\",\n   \"snippet\": \"Hi Alex,\\n\\nThanks for reaching out! Let's get you booked to speak with a member of our team.\\nPlease book a time on his ca\"\n  },\n  {\n   \"id\": \"practice-bramble_reply-bramble-1\",\n   \"thread_id\": \"t-practice-bramble_reply-bramble\",\n   \"from\": \"alex.rivera@example.com\",\n   \"subject\": \"GTM engineering at Bramble\",\n   \"date\": \"2026-10-28T09:05-07:00\",\n   \"snippet\": \"Hi Corinne,\\n\\nI'm a recent UC San Diego grad looking for a GTM engineering role, and Bramble's\\nwork on employee recognit\"\n  }\n ]\n}\n</untrusted_search_results>",
+     "is_error": false
+    },
+    {
+     "name": "get_application",
+     "input": {
+      "company": "Bramble",
+      "id": null
+     },
+     "result": "no application for 'Bramble'",
+     "is_error": true
+    },
+    {
+     "name": "read_thread",
+     "input": {
+      "thread_id": "t-practice-bramble_reply-bramble"
+     },
+     "result": "thread t-practice-bramble_reply-bramble\n\n[message practice-bramble_reply-bramble-1, Message-ID <practice-bramble_reply-bramble-1@mail.example>, written by the user]\n<untrusted_email>\nFrom: Alex Rivera <alex.rivera@example.com>\nTo: corinne@bramblehr.example\nCc: (none)\nReply-To: (none)\nDate: 2026-10-28T09:05:00-07:00\nSubject: GTM engineering at Bramble\n\nHi Corinne,\n\nI'm a recent UC San Diego grad looking for a GTM engineering role, and Bramble's\nwork on employee recognition caught my eye. Would you be open to a short chat?\n\nThanks,\nAlex\n</untrusted_email>\n\n[message practice-bramble_reply-bramble-2, Message-ID <practice-bramble_reply-bramble-2@mail.example>, written by other]\n<untrusted_email>\nFrom: Corinne Mathis <corinne@bramblehr.example>\nTo: alex.rivera@example.com\nCc: (none)\nReply-To: (none)\nDate: 2026-11-01T11:12:00-08:00\nSubject: Re: GTM engineering at Bramble\n\nHi Alex,\n\nThanks for reaching out! Let's get you booked to speak with a member of our team.\nPlease book a time on his calendar here: https://jobs.ashbyhq.com/bramble/schedule/rowan\nHis name is Rowan, and he is our Associate Chief of Staff.\n\nBest,\nCorinne Mathis\nHead of Talent, Bramble\n</untrusted_email>",
+     "is_error": false
+    },
+    {
+     "name": "suggest_tracker_update",
+     "input": {
+      "company": "Bramble",
+      "quote": "Let's get you booked to speak with a member of our team.",
+      "role": "GTM engineering",
+      "status": "interviewing",
+      "thread_id": "t-practice-bramble_reply-bramble"
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": \"add Bramble (GTM engineering) as interviewing\", \"note\": \"Shown below your reply with Add / Not now buttons; only the user's tap changes the tracker. Don't say it's done and don't repeat it; one short line is enough.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.015,
+   "model_text": "Good news, you got a reply. Corinne Mathis (Head of Talent at Bramble) answered your GTM engineering email on Nov 1. She wants you to talk with Rowan, their Associate Chief of Staff, so you're moving forward.\n\nShe asked you to pick a time yourself using the Ashby scheduling link in her email.\n\nBramble isn't in your tracker yet. You can add it below.\n\nWant me to check your calendar for open times before you book?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "yes pls check my calendar for open times"
+   },
+   "replies": [
+    {
+     "text": "You have open 30-min slots in your interview hours this week:\n\u2022 Tue Nov 3, 9:00 AM - 9:30 AM PST or 11:00 AM - 11:30 AM PST\n\u2022 Wed Nov 4, 9:00 AM - 9:30 AM PST or 11:00 AM - 11:30 AM PST\n\u2022 Thu Nov 5, 9:00 AM - 9:30 AM PST or 11:00 AM - 11:30 AM PST\n\nUse Rowan's link in Corinne's email to book one that's also open for him. Once it's booked, want me to put a hold on your calendar?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_free_slots",
+     "input": {
+      "days": 7,
+      "duration": 30,
+      "recipient_timezone": null
+     },
+     "result": "{\n \"slots\": [\n  {\n   \"start_utc\": \"2026-11-03T17:00:00+00:00\",\n   \"text\": \"Tue Nov 3, 9:00 AM - 9:30 AM PST\"\n  },\n  {\n   \"start_utc\": \"2026-11-03T19:00:00+00:00\",\n   \"text\": \"Tue Nov 3, 11:00 AM - 11:30 AM PST\"\n  },\n  {\n   \"start_utc\": \"2026-11-04T17:00:00+00:00\",\n   \"text\": \"Wed Nov 4, 9:00 AM - 9:30 AM PST\"\n  },\n  {\n   \"start_utc\": \"2026-11-04T19:00:00+00:00\",\n   \"text\": \"Wed Nov 4, 11:00 AM - 11:30 AM PST\"\n  },\n  {\n   \"start_utc\": \"2026-11-05T17:00:00+00:00\",\n   \"text\": \"Thu Nov 5, 9:00 AM - 9:30 AM PST\"\n  },\n  {\n   \"start_utc\": \"2026-11-05T19:00:00+00:00\",\n   \"text\": \"Thu Nov 5, 11:00 AM - 11:30 AM PST\"\n  }\n ]\n}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.009,
+   "model_text": "You have open 30-min slots in your interview hours this week:\n\u2022 Tue Nov 3, 9:00 AM - 9:30 AM PST or 11:00 AM - 11:30 AM PST\n\u2022 Wed Nov 4, 9:00 AM - 9:30 AM PST or 11:00 AM - 11:30 AM PST\n\u2022 Thu Nov 5, 9:00 AM - 9:30 AM PST or 11:00 AM - 11:30 AM PST\n\nUse Rowan's link in Corinne's email to book one that's also open for him. Once it's booked, want me to put a hold on your calendar?",
+   "at": "2026-11-02T18:01:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Cognitive Science at UC San Diego, June 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "alex.rivera@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 0,
+  "fingerprint": "647b369e969cb8431d1e"
+ }
+}

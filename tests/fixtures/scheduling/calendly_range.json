@@ -1,0 +1,106 @@
+{
+ "invitee_publisher_error": false,
+ "today": "2026-10-27",
+ "availability_timezone": "America/New_York",
+ "days": [
+  {
+   "date": "2026-10-27",
+   "status": "available",
+   "spots": [
+    {
+     "status": "available",
+     "start_time": "2026-10-27T15:00:00-04:00",
+     "invitees_remaining": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-10-28",
+   "status": "available",
+   "spots": [
+    {
+     "status": "available",
+     "start_time": "2026-10-28T11:00:00-04:00",
+     "invitees_remaining": 1
+    },
+    {
+     "status": "available",
+     "start_time": "2026-10-28T13:00:00-04:00",
+     "invitees_remaining": 1
+    },
+    {
+     "status": "available",
+     "start_time": "2026-10-28T17:00:00-04:00",
+     "invitees_remaining": 1
+    },
+    {
+     "status": "unavailable",
+     "start_time": "2026-10-28T18:00:00-04:00",
+     "invitees_remaining": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-29",
+   "status": "available",
+   "spots": [
+    {
+     "status": "available",
+     "start_time": "2026-10-29T14:00:00-04:00",
+     "invitees_remaining": 1
+    },
+    {
+     "status": "available",
+     "start_time": "2026-10-29T21:30:00-04:00",
+     "invitees_remaining": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-10-30",
+   "status": "unavailable",
+   "spots": []
+  },
+  {
+   "date": "2026-11-02",
+   "status": "available",
+   "spots": [
+    {
+     "status": "available",
+     "start_time": "2026-11-02T11:00:00-05:00",
+     "invitees_remaining": 1
+    },
+    {
+     "status": "available",
+     "start_time": "2026-11-02T12:00:00-05:00",
+     "invitees_remaining": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-11-03",
+   "status": "available",
+   "spots": [
+    {
+     "status": "available",
+     "start_time": "2026-11-03T19:00:00Z",
+     "invitees_remaining": 1
+    },
+    {
+     "status": "available",
+     "start_time": "not a time",
+     "invitees_remaining": 1
+    },
+    {
+     "status": "available",
+     "start_time": "2026-11-03T12:00:00",
+     "invitees_remaining": 1
+    }
+   ]
+  }
+ ],
+ "diagnostic_data": null,
+ "current_user": {
+  "is_logged_in": false
+ }
+}

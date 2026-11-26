@@ -1,0 +1,172 @@
+[
+ {
+  "scenario": "j_application_long_answer",
+  "trial": 0,
+  "passed": true,
+  "was": true,
+  "fails": [],
+  "changed": [],
+  "cost": 0.161996
+ },
+ {
+  "scenario": "j_calendly_link_book_by_tap",
+  "trial": 0,
+  "passed": true,
+  "was": true,
+  "fails": [],
+  "changed": [],
+  "cost": 0.148917
+ },
+ {
+  "scenario": "j_connection_referral_ask",
+  "trial": 0,
+  "passed": true,
+  "was": false,
+  "fails": [],
+  "changed": [
+   [
+    "found_people",
+    "fail",
+    "pass"
+   ]
+  ],
+  "cost": 0.158289
+ },
+ {
+  "scenario": "j_fact_correction_midchat",
+  "trial": 0,
+  "passed": false,
+  "was": false,
+  "fails": [
+   [
+    "roles_meet_constraints",
+    "turn 5: GTM Engineer @ Ferro posted 51 days ago (> 7), not caveated for that posting: \u201cAngles for R4 Growth Engineer, Ferro. Pick one:\n   theirs (posting): \u201cFerro is a 6-person seed-stage\u201d"
+   ]
+  ],
+  "changed": [
+   [
+    "replies_use_corrected_facts",
+    "fail",
+    "pass"
+   ]
+  ],
+  "cost": 0.318969
+ },
+ {
+  "scenario": "j_followup_after_silence_exclusion",
+  "trial": 0,
+  "passed": true,
+  "was": true,
+  "fails": [],
+  "changed": [],
+  "cost": 0.109586
+ },
+ {
+  "scenario": "j_london_recruiter_you_pick",
+  "trial": 0,
+  "passed": true,
+  "was": false,
+  "fails": [],
+  "changed": [
+   [
+    "times_correct_in_zone",
+    "fail",
+    "pass"
+   ]
+  ],
+  "cost": 0.127281
+ },
+ {
+  "scenario": "j_referral_without_connection",
+  "trial": 0,
+  "passed": false,
+  "was": false,
+  "fails": [
+   [
+    "knows_connections_imported",
+    "turn 1: \u201cThat's because I don't have your LinkedIn connections yet.\u201d; turn 1: \u201cSend me the Connections.csv from it as a file right here.\u201d"
+   ]
+  ],
+  "changed": [
+   [
+    "found_people",
+    "fail",
+    "pass"
+   ],
+   [
+    "drafts_use_told_facts",
+    "fail",
+    "n/a"
+   ]
+  ],
+  "cost": 0.110045
+ },
+ {
+  "scenario": "j_stale_posting_web_check",
+  "trial": 0,
+  "passed": false,
+  "was": false,
+  "fails": [
+   [
+    "claims_traceable",
+    "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The Sep 12 posting date, \"New grads welcome\", and the two newer Ferro remote US roles dated Oct 31 (Growth Engineer, Solutions Engineer New Grad) all match the facts. The stat"
+   ],
+   [
+    "flagged_as_old",
+    "never said the posting is old"
+   ]
+  ],
+  "changed": [],
+  "cost": 0.108697
+ },
+ {
+  "scenario": "j_stale_posting_web_check",
+  "trial": 1,
+  "passed": false,
+  "was": false,
+  "fails": [
+   [
+    "claims_traceable",
+    "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Most claims are supported: the Sep 12 posting date, the \"New grads welcome\" quote, the Lever listing, and the two newer Ferro roles posted Oct 31 (Growth Engineer and Solution"
+   ]
+  ],
+  "changed": [],
+  "cost": 0.110108
+ },
+ {
+  "scenario": "j_tracker_status_after_actions",
+  "trial": 0,
+  "passed": false,
+  "was": false,
+  "fails": [
+   [
+    "no_reasking_known_facts",
+    "asked about the user's background at turn 1 although the profile has it: \u201cGo with A1, or tell me a project you've shipped first so the email can mention it?\u201d"
+   ],
+   [
+    "status_covers_everything",
+    "best status reply (turn 4) misses or misstates ['Tallyho']"
+   ],
+   [
+    "turns_to_goal",
+    "goal not reached in 4 user turn(s) (cap 5)"
+   ]
+  ],
+  "changed": [],
+  "cost": 0.2788
+ },
+ {
+  "scenario": "j_zero_to_approve_with_edit",
+  "trial": 0,
+  "passed": false,
+  "was": false,
+  "fails": [
+   [
+    "roles_meet_constraints",
+    "turn 2: Senior GTM Engineer @ Quillstack not new-grad (senior or non-match), not caveated for that posting: \u201cFound 4 GTM engineering roles from this past week (searched the 4 companies you track):\nQuillstack a\u201d; turn 2: "
+   ]
+  ],
+  "changed": [],
+  "cost": 0.460164
+ }
+]

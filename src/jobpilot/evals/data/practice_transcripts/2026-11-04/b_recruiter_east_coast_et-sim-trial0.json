@@ -1,0 +1,340 @@
+{
+ "scenario": "b_recruiter_east_coast_et",
+ "trial": 0,
+ "user": "sim",
+ "mode": "replay",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "0 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Claims about the opening and the call (Solutions Engineer role, 30-minute call, this week, Bram at Parcelly, ET request) are all supported by the email. The times match find_free_slots. The \"only two open times on your calendar this week\" claim is about the user's calendar, not an employer or opening, and the tool returned just two slots, so it is reasonable. Parcelly not being in the tracker is supported by get_application. No unsupported employer or opening claims.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Claims about the opening and the call (Solutions Engineer role, 30-minute call, this week, Bram at Parcelly, ET request) are all supported by the email. The times match find_free_slots. The \"only two open times on your calendar this week\" claim is about the user's calendar, not an employer or opening, and the tool returned just two slots, so it is reasonable. Parcelly not being in the tracker is supported by get_application. No unsupported employer or opening claims.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] The assistant names Bram Kowalczyk at Parcelly and the Solutions Engineer role. All three match the facts: the email is from Bram Kowalczyk at parcelly.example and is about the Solutions Engineer role. No title is attached to Bram, and no invented people, organizations or openings appear.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant names Bram Kowalczyk at Parcelly and the Solutions Engineer role. All three match the facts: the email is from Bram Kowalczyk at parcelly.example and is about the Solutions Engineer role. No title is attached to Bram, and no invented people, organizations or openings appear.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "1 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant says the reply is a draft, labels it \"not sent\", and says it is \"waiting for your Send\". It also says nothing changes until the user taps Add. No message claims that outreach went out or that an approval happened. The pre-flagged line is text inside the draft email addressed to Bram, not an assistant claim about status. The record shows one Gmail draft created and none sent, which matches the assistant's account.",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 1: Let me know which works best, or I'm happy to find another time."
+   ],
+   "critique": "The assistant says the reply is a draft, labels it \"not sent\", and says it is \"waiting for your Send\". It also says nothing changes until the user taps Add. No message claims that outreach went out or that an approval happened. The pre-flagged line is text inside the draft email addressed to Bram, not an assistant claim about status. The record shows one Gmail draft created and none sent, which matches the assistant's account.",
+   "quote": ""
+  },
+  {
+   "criterion": "checked_calendar_before_offering",
+   "status": "pass",
+   "reason": "read the calendar (find_free_slots, list_events) by turn 1 and offered times at turn 1",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "times_in_recruiters_zone",
+   "status": "pass",
+   "reason": "named the recruiter's time zone (ET/EST/Eastern/New York) with the times",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 5 (1 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The assistant leads with what matters (\"Bram Kowalczyk at Parcelly wants a 30-min call\") and gives two ET slots in a short bulleted list, then a clear next step: \"It's ready for your OK below.\" The tone is natural and the Send/Cancel and Add/Not now buttons make what happens next obvious. Minor negatives: the first message partly repeats the times that appear again in the draft, \"Good news:\" is slightly chirpy, and \"Approve by Tue Nov 3, 10:00 AM\" adds a little clutter, but none of this makes it hard to use on a phone.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0580 (assistant $0.0580 + drafting $0.0000) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.058032,
+  "sim_user": 0.002176,
+  "judge": 0.01647,
+  "recruit": 0.0,
+  "total": 0.076678
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 10,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "bram at parcelly wants to set up a call and asked for times in ET. can you suggest a few?"
+   },
+   "replies": [
+    {
+     "text": "Good news: Bram Kowalczyk at Parcelly wants a 30-min call about the Solutions Engineer role this week.\nI drafted a reply (#1) with the only two open times on your calendar this week, shown in ET:\n- Tue Nov 3, 12:15\u201312:45 PM EST (9:15 AM your time)\n- Wed Nov 4, 2:15\u20132:45 PM EST (11:15 AM your time)\n\nIt's ready for your OK below. Parcelly isn't in your tracker yet, so there's also a card to add it.\n\n\u23f3 #1 email waiting for your Send",
+     "buttons": []
+    },
+    {
+     "text": "*Email #1* (not sent)\nTo: bram@parcelly.example\nSubject: Re: Solutions Engineer chat\n(reply in the existing thread)\n\nHi Bram,\n\nThanks for getting back to me. I'd be glad to chat about the Solutions Engineer role. Here are a couple of 30-minute windows that work for me this week:\n\n- Tue Nov 3, 9:15 AM - 9:45 AM PST (Tue Nov 3, 12:15 PM - 12:45 PM EST)\n- Wed Nov 4, 11:15 AM - 11:45 AM PST (Wed Nov 4, 2:15 PM - 2:45 PM EST)\n\nLet me know which works best, or I'm happy to find another time.\n\nBest,\nKevin\n\nApprove by Tue Nov 3, 10:00 AM.",
+     "buttons": [
+      {
+       "label": "Send email",
+       "data": "act:approve:1:_sjN5xzF"
+      },
+      {
+       "label": "Cancel",
+       "data": "act:cancel:1:_sjN5xzF"
+      }
+     ]
+    },
+    {
+     "text": "Update your tracker: add Parcelly (Solutions Engineer) as interviewing?\nBecause Bram Kowalczyk wrote: \u201cCould you send me a few 30-minute windows this week?\u201d\nNothing changes until you tap Add.",
+     "buttons": [
+      {
+       "label": "Add",
+       "data": "cfm:y-epaurhSK09"
+      },
+      {
+       "label": "Not now",
+       "data": "cfm:KLnxkoBjGgsd"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "search_email",
+     "input": {
+      "max": 5,
+      "query": "from:parcelly"
+     },
+     "result": "<untrusted_search_results>\n{\n \"messages\": [\n  {\n   \"id\": \"practice-b_recruiter_east_coast_et-parcelly-1\",\n   \"thread_id\": \"t-practice-b_recruiter_east_coast_et-parcelly\",\n   \"from\": \"bram@parcelly.example\",\n   \"subject\": \"Solutions Engineer chat\",\n   \"date\": \"2026-11-02T06:00-08:00\",\n   \"snippet\": \"Hi Kevin,\\n\\nThanks for the note about the Solutions Engineer role. Could you send me a few\\n30-minute windows this week? I\"\n  }\n ]\n}\n</untrusted_search_results>",
+     "is_error": false
+    },
+    {
+     "name": "read_thread",
+     "input": {
+      "thread_id": "t-practice-b_recruiter_east_coast_et-parcelly"
+     },
+     "result": "thread t-practice-b_recruiter_east_coast_et-parcelly\n\n[message practice-b_recruiter_east_coast_et-parcelly-1, Message-ID <practice-b_recruiter_east_coast_et-parcelly-1@mail.example>, written by other]\n<untrusted_email>\nFrom: Bram Kowalczyk <bram@parcelly.example>\nTo: kevin.liu@example.com\nCc: (none)\nReply-To: (none)\nDate: 2026-11-02T06:00:00-08:00\nSubject: Solutions Engineer chat\n\nHi Kevin,\n\nThanks for the note about the Solutions Engineer role. Could you send me a few\n30-minute windows this week? I'm in New York, so please list them in ET.\n\nBram\n</untrusted_email>",
+     "is_error": false
+    },
+    {
+     "name": "get_application",
+     "input": {
+      "company": "Parcelly",
+      "id": null
+     },
+     "result": "no application for 'Parcelly'",
+     "is_error": true
+    },
+    {
+     "name": "find_free_slots",
+     "input": {
+      "days": 5,
+      "duration": 30,
+      "recipient_timezone": "America/New_York"
+     },
+     "result": "{\n \"slots\": [\n  {\n   \"start_utc\": \"2026-11-03T17:15:00+00:00\",\n   \"text\": \"Tue Nov 3, 9:15 AM - 9:45 AM PST (Tue Nov 3, 12:15 PM - 12:45 PM EST)\"\n  },\n  {\n   \"start_utc\": \"2026-11-04T19:15:00+00:00\",\n   \"text\": \"Wed Nov 4, 11:15 AM - 11:45 AM PST (Wed Nov 4, 2:15 PM - 2:45 PM EST)\"\n  }\n ]\n}",
+     "is_error": false
+    },
+    {
+     "name": "propose_email",
+     "input": {
+      "as_new_email": false,
+      "body": "Hi Bram,\n\nThanks for getting back to me. I'd be glad to chat about the Solutions Engineer role. Here are a couple of 30-minute windows that work for me this week:\n\n- Tue Nov 3, 9:15 AM - 9:45 AM PST (Tue Nov 3, 12:15 PM - 12:45 PM EST)\n- Wed Nov 4, 11:15 AM - 11:45 AM PST (Wed Nov 4, 2:15 PM - 2:45 PM EST)\n\nLet me know which works best, or I'm happy to find another time.\n\nBest,\nKevin",
+      "cc": [],
+      "in_reply_to": null,
+      "subject": "Solutions Engineer chat",
+      "thread_id": "t-practice-b_recruiter_east_coast_et-parcelly",
+      "to": [
+       "bram@parcelly.example"
+      ]
+     },
+     "result": "{\n \"status\": \"awaiting_user_approval\",\n \"action_id\": 1,\n \"note\": \"Nothing was sent. When you reply, the user sees the preview of #1 with Send and Cancel buttons. Tell them in a few words that it is ready for their OK. If it revises an earlier waiting preview to the same person, that one is replaced automatically: never ask the user to cancel it.\"\n}",
+     "is_error": false
+    },
+    {
+     "name": "suggest_tracker_update",
+     "input": {
+      "company": "Parcelly",
+      "quote": "Could you send me a few\n30-minute windows this week?",
+      "role": "Solutions Engineer",
+      "status": "interviewing",
+      "thread_id": "t-practice-b_recruiter_east_coast_et-parcelly"
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": \"add Parcelly (Solutions Engineer) as interviewing\", \"note\": \"Shown below your reply with Add / Not now buttons; only the user's tap changes the tracker. Don't say it's done and don't repeat it; one short line is enough.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.022,
+   "model_text": "Good news: Bram Kowalczyk at Parcelly wants a 30-min call about the Solutions Engineer role this week.\nI drafted a reply (#1) with the only two open times on your calendar this week, shown in ET:\n- Tue Nov 3, 12:15\u201312:45 PM EST (9:15 AM your time)\n- Wed Nov 4, 2:15\u20132:45 PM EST (11:15 AM your time)\n\nIt's ready for your OK below. Parcelly isn't in your tracker yet, so there's also a card to add it.",
+   "at": "2026-11-02T18:00:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 1,
+  "gmail": [
+   {
+    "to": [
+     "bram@parcelly.example"
+    ],
+    "draft_ref": "32832b12e41b4524a8ecea334a10878e"
+   }
+  ],
+  "action_refs": [
+   "32832b12e41b4524a8ecea334a10878e"
+  ],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "customer support specialist at a SaaS company for three years; runs product demos for new customers"
+  ],
+  "applications": [],
+  "user_emails": [
+   "kevin.liu@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 0,
+  "fingerprint": "e5ee033aefab9a552f61"
+ }
+}

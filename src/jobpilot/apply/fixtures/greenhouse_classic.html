@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Shaped like a classic boards.greenhouse.io job page (fictional company, test fixture). -->
+<html><head><meta charset="utf-8"><title>Job Application for Software Engineer, New Grad at Example Co</title>
+<style>body{font-family:sans-serif;max-width:760px;margin:20px auto}.field{margin:12px 0}label{display:block;font-weight:600}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:6px}.asterisk{color:#c00}</style></head>
+<body><div id="app_body">
+<div id="header"><h1 class="app-title">Software Engineer, New Grad</h1><span class="company-name">at Example Co</span></div>
+<div id="content"><p>Fictional posting used as a JobPilot test fixture.</p></div>
+<div id="application">
+<h2>Apply for this Job</h2>
+<form id="application_form" action="/example/jobs/1234567" method="post" enctype="multipart/form-data" accept-charset="UTF-8">
+<input type="hidden" name="utf8" value="&#x2713;"><input type="hidden" name="authenticity_token" value="fixture-token">
+<div id="main_fields">
+  <div class="field"><label for="first_name">First Name <span class="asterisk">*</span></label>
+    <input type="text" id="first_name" name="job_application[first_name]" aria-required="true" maxlength="255"></div>
+  <div class="field"><label for="last_name">Last Name <span class="asterisk">*</span></label>
+    <input type="text" id="last_name" name="job_application[last_name]" aria-required="true" maxlength="255"></div>
+  <div class="field"><label for="email">Email <span class="asterisk">*</span></label>
+    <input type="text" id="email" name="job_application[email]" aria-required="true"></div>
+  <div class="field"><label for="phone">Phone</label>
+    <input type="text" id="phone" name="job_application[phone]"></div>
+  <div class="field"><label for="job_application_location">Location (City) <span class="asterisk">*</span></label>
+    <input type="text" id="job_application_location" name="job_application[location]" autocomplete="off"></div>
+  <div class="field" id="resume_fieldset"><label>Resume/CV <span class="asterisk">*</span></label>
+    <div class="drop-zone"><button type="button" class="attach">Attach</button><button type="button">Dropbox</button>
+      <input type="file" id="resume" name="job_application[resume]" style="display:none"></div></div>
+  <div class="field" id="cover_letter_fieldset"><label>Cover Letter</label>
+    <div class="drop-zone"><button type="button">Attach</button>
+      <input type="file" id="cover_letter" name="job_application[cover_letter]" style="display:none"></div></div>
+</div>
+<div id="education_section"><h3>Education</h3>
+  <div class="field"><label for="education_school_name_0">School</label>
+    <select id="education_school_name_0" name="job_application[educations][][school_name_id]">
+      <option value="">Select a School</option><option value="101">Another College</option>
+      <option value="102">Example State University</option><option value="103">Example State University - Online</option></select></div>
+  <div class="field"><label for="education_degree_0">Degree</label>
+    <select id="education_degree_0" name="job_application[educations][][degree_id]"><option value="">Select a Degree</option><option value="1">Bachelor's Degree</option></select></div>
+</div>
+<div id="custom_fields">
+  <div class="field"><label for="job_application_answers_attributes_0_text_value">LinkedIn Profile</label>
+    <input type="text" id="job_application_answers_attributes_0_text_value" name="job_application[answers_attributes][0][text_value]"></div>
+  <div class="field"><label for="job_application_answers_attributes_1_text_value">Website</label>
+    <input type="text" id="job_application_answers_attributes_1_text_value" name="job_application[answers_attributes][1][text_value]"></div>
+  <div class="field"><label for="job_application_answers_attributes_2_text_value">How did you hear about this job?</label>
+    <input type="text" id="job_application_answers_attributes_2_text_value" name="job_application[answers_attributes][2][text_value]"></div>
+  <div class="field"><label for="job_application_answers_attributes_3_text_value">Why do you want to work at Example Co? <span class="asterisk">*</span></label>
+    <textarea id="job_application_answers_attributes_3_text_value" name="job_application[answers_attributes][3][text_value]" rows="5" aria-required="true"></textarea></div>
+  <div class="field"><label for="job_application_answers_attributes_4_boolean_value">Are you legally authorized to work in the United States? <span class="asterisk">*</span></label>
+    <select id="job_application_answers_attributes_4_boolean_value" name="job_application[answers_attributes][4][boolean_value]"><option value="">--</option><option value="1">Yes</option><option value="0">No</option></select></div>
+  <div class="field"><label for="job_application_answers_attributes_5_boolean_value">Will you now or in the future require sponsorship for employment visa status?</label>
+    <select id="job_application_answers_attributes_5_boolean_value" name="job_application[answers_attributes][5][boolean_value]"><option value="">--</option><option value="1">Yes</option><option value="0">No</option></select></div>
+</div>
+<div id="eeoc_fields"><h3>U.S. Equal Employment Opportunity Information</h3>
+  <div class="field"><label for="job_application_gender">Gender</label><select id="job_application_gender" name="job_application[gender]"><option value="">Please select</option><option value="1">Male</option><option value="2">Female</option><option value="3">Decline To Self Identify</option></select></div>
+  <div class="field"><label for="job_application_hispanic_ethnicity">Are you Hispanic/Latino?</label><select id="job_application_hispanic_ethnicity" name="job_application[hispanic_ethnicity]"><option value="">Please select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+  <div class="field"><label for="job_application_veteran_status">Veteran Status</label><select id="job_application_veteran_status" name="job_application[veteran_status]"><option value="">Please select</option><option value="1">I am not a protected veteran</option></select></div>
+  <div class="field"><label for="job_application_disability_status">Disability Status</label><select id="job_application_disability_status" name="job_application[disability_status]"><option value="">Please select</option><option value="1">No, I don't have a disability</option></select></div>
+</div>
+<div style="position:absolute;left:-10000px;top:-10000px" aria-hidden="true"><label for="hp_website">Website</label><input type="text" id="hp_website" name="job_application[hp_website]" tabindex="-1"></div>
+<div id="submit_buttons"><input type="button" id="submit_app" value="Submit Application"></div>
+</form></div></div>
+<script>
+  // what the real page does: the button validates, then submits the form
+  document.getElementById('submit_app').addEventListener('click', function () {
+    window.__fixtureSubmitted = 'button';
+    document.getElementById('application_form').submit();
+  });
+  document.getElementById('application_form').addEventListener('submit', function () { window.__fixtureSubmitted = 'submit-event'; });
+</script>
+</body></html>

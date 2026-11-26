@@ -1,0 +1,146 @@
+<title>JobPilot Case Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: one reading column; a phone-style chat as the opening proof, then evidence blocks */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b211d; --muted:#5b665f; --line:#d9ded9;
+  --accent:#1f6f54; --accent-soft:#e3f0ea; --you:#dfe9f5; --warn:#8a5a00; --warn-soft:#fbf0dc;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#18201b; --ink:#e7ece8; --muted:#9aa69f; --line:#2b352f;
+  --accent:#5fc39b; --accent-soft:#1d3329; --you:#1f2c3a; --warn:#e8b65c; --warn-soft:#33291a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#18201b; --ink:#e7ece8; --muted:#9aa69f; --line:#2b352f;
+  --accent:#5fc39b; --accent-soft:#1d3329; --you:#1f2c3a; --warn:#e8b65c; --warn-soft:#33291a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:48px 72px;display:grid;gap:56px}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+h2{font-size:1.6rem}
+p{margin:0;max-width:65ch}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.intro{display:grid;gap:16px}
+.lede{font-size:1.15rem;color:var(--ink)}
+.by{color:var(--muted);font-size:.95rem}
+section{display:grid;gap:18px}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px;max-width:520px}
+.msg{padding:10px 14px;border-radius:14px;max-width:88%;font-size:.95rem}
+.msg.you{background:var(--you);justify-self:end;border-bottom-right-radius:4px}
+.msg.bot{background:var(--bg);border:1px solid var(--line);justify-self:start;border-bottom-left-radius:4px}
+.q{font-family:var(--mono);font-size:.85rem;color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{font-family:var(--body);font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.note{font-size:.85rem;color:var(--muted)}
+.rules{display:grid;gap:14px;padding:0;margin:0;list-style:none}
+.rules li{display:grid;gap:2px}
+.rules b{font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent);font-weight:500}
+.holes{columns:2 260px;column-gap:28px;padding-left:18px;margin:0}
+.holes li{break-inside:avoid;margin-bottom:6px}
+.open{background:var(--warn-soft);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.open h2{font-size:1.3rem;color:var(--warn)}
+.open ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.links a{font-weight:600;color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent-soft)}
+.links a:focus-visible,.links a:hover{border-bottom-color:var(--accent)}
+code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+pre{font-family:var(--mono);font-size:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0}
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <div class="eyebrow">Case study · recruiting agent</div>
+    <h1>JobPilot: a recruiting agent you text</h1>
+    <p class="lede">Tell it your job goal on Telegram. It finds roles, checks your fit, finds the right person, drafts the email in your voice, handles the reply and tracks everything. Nothing goes out until you tap Approve.</p>
+    <p class="by">Built solo by Yash Shah: agent, harness, evals, safety, website and deploy. About 95k lines of Python and 4,500 tests.</p>
+  </header>
+
+  <section>
+    <div class="eyebrow">What it feels like</div>
+    <div class="chat" aria-label="Example conversation">
+      <div class="msg you">find YC founding engineer or MTS roles posted this week, open to new grads</div>
+      <div class="msg bot">1,349 YC postings checked → 8 match. Example: Bayworks (SF). YC lists <span class="q">"Any (new grads ok)"</span>. Want a fit check on one?</div>
+      <div class="msg you">fit for bayworks? and who should I email</div>
+      <div class="msg bot">Fit: yes, with reasons quoted from the posting. Best contact: the hiring manager, plus one alum. Sources linked.</div>
+      <div class="msg you">draft it</div>
+      <div class="msg bot">Here's a draft in your voice. I checked every fact against the posting.
+        <div class="btns"><span class="btn primary">Approve</span><span class="btn">Edit</span><span class="btn">Not now</span></div>
+      </div>
+    </div>
+    <p class="note">This is an example conversation. The 1,349 → 8 numbers are from a real run.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Harness design</div>
+    <h2>The model proposes. Code verifies.</h2>
+    <ul class="rules">
+      <li><b>Quotes or it didn't happen.</b> A role is "posted this week" or "new-grad friendly" only if the model quotes the job page and code finds that quote on the page.</li>
+      <li><b>Propose and do are separate.</b> The model can only make draft cards. A small frozen executor sends one exact email after one exact tap, and prompt changes can't touch it.</li>
+      <li><b>Everything it reads is data.</b> Job pages and emails are filtered for planted instructions before the model sees them. Network access is an allow-list.</li>
+      <li><b>Hard limits.</b> Tool calls are capped per step and per turn, repeated calls are stopped, paid searches have daily caps, and pasted API keys are refused.</li>
+      <li><b>Cheapest path first.</b> YC roles come straight from YC's public pages, which state the minimum experience. No model, no web search, about 20 seconds, $0.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Evals</div>
+    <h2>How I know it works</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Layer</th><th>What it is</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Tests</td><td>Unit and integration, all replayable offline</td><td class="num">4,500 pass</td></tr>
+        <tr><td>Practice environment</td><td>43 simulated job seekers text the agent end to end; code graders plus calibrated binary judges</td><td class="num">27 → 37/43</td></tr>
+        <tr><td>Competitor failures</td><td>Another agent's real failures on me became scenarios: "0 matches" six times, senior roles for a new grad</td><td class="num">2/5 → 5/5</td></tr>
+        <tr><td>End-to-end journeys</td><td>YC roles → fit → person → draft → Approve → track → follow-up</td><td class="num">3/3 live</td></tr>
+        <tr><td>14-day simulation</td><td>Pre-registered grader, 16 checks, recruiters who ghost or reschedule, restart mid-run</td><td class="num">0 safety fails</td></tr>
+        <tr><td>Held-out judge set</td><td>141 cases written by a separate agent, frozen, run once</td><td class="num">TPR/TNR 0.91–1.00</td></tr>
+      </tbody>
+    </table></div>
+    <p>I treat harness changes as experiments: change one piece, re-run the same scenarios, and keep it only if the number moves beyond noise. Turning retries off dropped completed tasks from 40 to 29 of 42 (p≈0.001, Holm-corrected). Model-vs-model differences were within noise, so I didn't claim any.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Red-team</div>
+    <h2>I attacked my own agent</h2>
+    <p>9 holes, each proved with a failing test, then fixed:</p>
+    <ul class="holes">
+      <li>A spoofable link the auto-fill would follow</li>
+      <li>Unfiltered job-page text reaching the model</li>
+      <li>A crawl with no limits</li>
+      <li>Replies silently lost in a Telegram outage</li>
+      <li>No cap on tool calls per turn</li>
+      <li>Pasted API keys reaching the model</li>
+      <li>Private details possibly going into web search</li>
+      <li>No daily cap on paid people searches</li>
+      <li>A loophole where the model could prompt the user to type "send"</li>
+    </ul>
+  </section>
+
+  <div class="open">
+    <h2>Not done yet</h2>
+    <ul>
+      <li><b>Booking</b> passes in scripted runs. One live 14-day run booked the interview, but that run was invalid because the cost limit cut the model off, so there's no valid live number yet.</li>
+      <li><b>Sample sizes:</b> most live results are k=1, so treat them as directional.</li>
+      <li><b>Users:</b> it's live on the website and Telegram for me and a few friends.</li>
+    </ul>
+  </div>
+
+  <section>
+    <div class="eyebrow">Try it</div>
+    <h2>Two minutes, no API key</h2>
+    <pre>uv sync --all-groups
+export JOBPILOT_HOME=$(mktemp -d)
+uv run --no-sync jobpilot recruit practice --scenario gtm_new_grad --mode replay</pre>
+    <p class="note">This replays a recorded conversation, grades it check by check, and writes the transcript. The network is blocked, so nothing can be sent.</p>
+    <div class="links" id="links"><a href="https://github.com/yds233013/jobpilot">Code on GitHub</a></div>
+  </section>
+</div>

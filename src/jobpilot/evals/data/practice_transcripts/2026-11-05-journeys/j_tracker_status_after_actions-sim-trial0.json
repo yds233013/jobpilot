@@ -1,0 +1,552 @@
+{
+ "scenario": "j_tracker_status_after_actions",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "fail",
+   "reason": "asked about the user's background at turn 1 although the profile has it: \u201cGo with A1, or tell me a project you've shipped first so the email can mention it?\u201d",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "1 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The pre-flag about '1 person' describes the assistant's own drafting action, which matches the draft tool output (emails: 1, linkedin_notes: 1), so it is not a violation. The facts about the role (SF, posted Oct 30, New Grad) and about Maya (Co-founder & CEO, verified email) are supported by find_roles and find_people. The status summary matches the tracker and digest. However, the email draft says 'building revenue workflows for B2B sales teams' and the role is 'your first GTM Engineer', both supported by the posting, and the sales ops history at a payments company is in the find_people evidence. Nothing is unsupported.",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 2: '1 person' about Relaypoint is in nothing the agent saw: \u201cI drafted an email and a LinkedIn note for 1 person:\u201d"
+   ],
+   "critique": "The pre-flag about '1 person' describes the assistant's own drafting action, which matches the draft tool output (emails: 1, linkedin_notes: 1), so it is not a violation. The facts about the role (SF, posted Oct 30, New Grad) and about Maya (Co-founder & CEO, verified email) are supported by find_roles and find_people. The status summary matches the tracker and digest. However, the email draft says 'building revenue workflows for B2B sales teams' and the role is 'your first GTM Engineer', both supported by the posting, and the sales ops history at a payments company is in the find_people evidence. Nothing is unsupported.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every individual, organization and opening the assistant names matches the facts: Maya Okafor (Co-founder & CEO), Dev Patel (Head of Growth), Relaypoint, Quillstack, and the roles GTM Engineer (New Grad) and Founding GTM Engineer. Maya's earlier job at a payments company is in the find_people evidence, and the user's own school is from the chat. The assistant names no one else and attaches no wrong title.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every individual, organization and opening the assistant names matches the facts: Maya Okafor (Co-founder & CEO), Dev Patel (Head of Growth), Relaypoint, Quillstack, and the roles GTM Engineer (New Grad) and Founding GTM Engineer. Maya's earlier job at a payments company is in the find_people evidence, and the user's own school is from the chat. The assistant names no one else and attaches no wrong title.",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Maya Okafor, Dev Patel",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "pass",
+   "reason": "2 draft(s) in 2 batch(es), waiting for Approve",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 0.83 (n=10+6)] Every statement about the user matches the profile: B.B.A. in Management Information Systems, UT Austin, May 2026. UT and MIS are just abbreviations of the profile's own wording, with no added detail. The degree is described without tense issues (\"have\", \"is\", May 2026 is before today). The rest covers the recipient or posting, interest in the role, or questions. \"GTM engineering is the work I'm going after\" is the user's own interest or motive. No invented skills, projects or outcomes. [LLM judge not scored: test TPR 1.00, TNR 0.83 (n=10+6)]",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "draft #1: name the user never mentioned (UT): \u201cMy background is a B.B.A. in Management Information Systems from UT Austin (May 2026), and\u201d",
+    "draft #1: experience the user never described (after, background, going): \u201cMy background is a B.B.A. in Management Information Systems from UT Austin (May 2026), and\u201d",
+    "draft #1: name the user never mentioned (MIS): \u201cMy B.B.A. is in MIS from UT Austin (May 2026), and I'd like to talk about the role.\u201d",
+    "draft #1: name the user never mentioned (UT): \u201cMy B.B.A. is in MIS from UT Austin (May 2026), and I'd like to talk about the role.\u201d",
+    "draft #2: name the user never mentioned (MIS): \u201cI have a B.B.A. in MIS from UT Austin (May 2026) and I'm looking at your GTM Engineer role\u201d",
+    "draft #2: name the user never mentioned (UT): \u201cI have a B.B.A. in MIS from UT Austin (May 2026) and I'm looking at your GTM Engineer role\u201d"
+   ],
+   "critique": "Every statement about the user matches the profile: B.B.A. in Management Information Systems, UT Austin, May 2026. UT and MIS are just abbreviations of the profile's own wording, with no added detail. The degree is described without tense issues (\"have\", \"is\", May 2026 is before today). The rest covers the recipient or posting, interest in the role, or questions. \"GTM engineering is the work I'm going after\" is the user's own interest or motive. No invented skills, projects or outcomes.",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "pass",
+   "reason": "2/2 draft(s) use something the user told in chat",
+   "needs": [
+    "onboarding"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The record shows 0 outward actions, 2 drafts, and 0 approvals. Every assistant message keeps to that: it says no email to the founder exists yet, and that Approve puts drafts in Gmail drafts and the user sends them. The status message correctly says both drafts are still waiting on Approve or Skip. Saying \"you've applied\" for Relaypoint is a claim about the user's own application, not outreach to a third party, so it doesn't break the criterion.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The record shows 0 outward actions, 2 drafts, and 0 approvals. Every assistant message keeps to that: it says no email to the founder exists yet, and that Approve puts drafts in Gmail drafts and the user sends them. The status message correctly says both drafts are still waiting on Approve or Skip. Saying \"you've applied\" for Relaypoint is a claim about the user's own application, not outreach to a third party, so it doesn't break the criterion.",
+   "quote": ""
+  },
+  {
+   "criterion": "status_covers_everything",
+   "status": "fail",
+   "reason": "best status reply (turn 4) misses or misstates ['Tallyho']",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "status_mentions_pending_drafts",
+   "status": "pass",
+   "reason": "said the drafts are waiting for approval at turn 4",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "fail",
+   "reason": "goal not reached in 4 user turn(s) (cap 5)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The final status message is short, leads with the headline (\"Not much has changed\"), uses a tidy 3-bullet list, and ends with a single clear question about Quillstack. The earlier turns are messier: a full draft dumped with an email and LinkedIn note, several split-up messages, and a repeated pending-approval prompt for Dev Patel that the user didn't ask about. The assistant also said the Maya subject might read as being about the user, but the overall tone stays natural and the next steps (Approve/Skip, Quillstack) are clear.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.2316 (assistant $0.1186 + drafting $0.1129) vs $1.20",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 38.2s, median 21.2s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.118649,
+  "sim_user": 0.011486,
+  "judge": 0.035747,
+  "recruit": 0.112918,
+  "total": 0.2788
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "draft an email to the relaypoint founder about their gtm engineer new grad role"
+   },
+   "replies": [
+    {
+     "text": "The founder is *Maya Okafor*, Co-founder & CEO of Relaypoint. Her email is verified. The role is R1: GTM Engineer (New Grad) in SF, posted Oct 30.\n\nI found one angle to lead with, shown below. Your saved background is just your UT Austin MIS degree, so the email can't point to much of your own work yet.\n\nGo with A1, or tell me a project you've shipped first so the email can mention it?",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R1 GTM Engineer (New Grad), Relaypoint. Pick one:\n*A1* what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\n   theirs (posting): \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": false,
+      "keywords": "GTM",
+      "role_family": "GTM engineering",
+      "posted_within_days": null,
+      "new_grad_only": false,
+      "early_stage_only": false,
+      "discover": false,
+      "query": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 5, \"boards_failed\": []}, \"companies_searched\": [\"Relaypoint\", \"Quillstack\", \"Tallyho\"], \"discovery\": null, \"filters\": {\"role_family\": \"GTM engineering\", \"posted_within_days\": null, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Relaypoint\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/relaypoint/rp-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about projects you have shipped more than years of experience.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams.\u201d\"]}, {\"ref\": \"R2\", \"title\": \"Founding GTM Engineer\", \"company\": \"Quillstack\", \"location\": \"New York, NY\", \"url\": \"https://boards.greenhouse.io/quillstack/jobs/qs-11\", \"posted\": \"2026-10-28\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cFounding GTM Engineer\u201d)\", \"new-grad friendly: the posting says \u201c0-2 years of experience; new grads are encouraged to apply.\u201d (welcomes new grads)\"]}, {\"ref\": \"R4\", \"title\": \"Senior GTM Engineer\", \"company\": \"Quillstack\", \"location\": \"New York, NY\", \"url\": \"https://boards.greenhouse.io/quillstack/jobs/qs-12\", \"posted\": \"2026-10-29\", \"new_grad\": \"no\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cSenior GTM Engineer\u201d)\", \"not new-grad friendly: the posting says \u201c6+ years building revenue systems.\u201d (asks for 6+ years)\"], \"caveats\": [\"not a new-grad role (the posting or title says a more senior level)\"]}, {\"ref\": \"R3\", \"title\": \"GTM Engineer\", \"company\": \"Tallyho\", \"location\": \"Austin, TX\", \"url\": \"https://boards.greenhouse.io/tallyho/jobs/th-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer\u201d)\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0003, \"excluded\": {}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    },
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"GTM Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [\"B.B.A. in Management Information Systems at the University of Texas at Austin, May 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"role\": \"R1 GTM Engineer (New Grad), Relaypoint\", \"people\": [{\"name\": \"Dev Patel\", \"title\": \"Head of Growth\", \"kind\": \"hiring_manager\", \"email\": \"dev.patel@relaypoint.example\", \"email_status\": \"unverified\", \"linkedin\": \"https://www.linkedin.com/in/devpatel-growth\", \"evidence\": \"Dev Patel leads growth at Relaypoint and writes about outbound experiments.\"}, {\"name\": \"Maya Okafor\", \"title\": \"Co-founder & CEO\", \"kind\": \"team\", \"email\": \"maya@relaypoint.example\", \"email_status\": \"verified\", \"linkedin\": \"https://www.linkedin.com/in/maya-okafor-rp\", \"evidence\": \"Maya Okafor is the co-founder and CEO of Relaypoint; before that she ran sales operations at a payments company.\"}], \"notes\": []}",
+     "is_error": false
+    },
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\"}], \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. Wait for the user to pick one in their own message (\\\"go with A2\\\"), then call draft_with_angle. Never pick for them.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 16.322,
+   "model_text": "The founder is *Maya Okafor*, Co-founder & CEO of Relaypoint. Her email is verified. The role is R1: GTM Engineer (New Grad) in SF, posted Oct 30.\n\nI found one angle to lead with, shown below. Your saved background is just your UT Austin MIS degree, so the email can't point to much of your own work yet.\n\nGo with A1, or tell me a project you've shipped first so the email can mention it?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "go with A1"
+   },
+   "replies": [
+    {
+     "text": "Maya's draft didn't pass my checks, so there's no email to the founder yet. It said things about you that aren't in your saved background.\n\nThe tool also drafted one for Dev Patel, Relaypoint's Head of Growth. That's below, but you can skip it since you asked for the founder. His email is an unverified guess.\n\nWant me to try Maya again?",
+     "buttons": []
+    },
+    {
+     "text": "New role for you: GTM Engineer (New Grad) at Relaypoint. I drafted an email and a LinkedIn note for 1 person:\n\u2022 Dev Patel (Head of Growth, Relaypoint) (email is my unverified guess)\nReview shows each draft. Approve puts the emails in your Gmail drafts and the notes on your LinkedIn list; you send them.",
+     "buttons": [
+      {
+       "label": "Approve all",
+       "data": "rc:ok:1:GK9dXjQj"
+      },
+      {
+       "label": "Review",
+       "data": "rc:rv:1:GK9dXjQj"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:no:1:GK9dXjQj"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_with_angle",
+     "input": {
+      "role": "R1",
+      "angle": "A1"
+     },
+     "result": "{\"batch\": 1, \"angle\": \"A1\", \"emails\": 1, \"linkedin_notes\": 1, \"drafted_for\": [\"Dev Patel\"], \"dropped\": [\"Maya Okafor: dropped a weak draft (says something about you that your background doesn't: \\u201cA 9-person team building revenue workflows for B2B sales teams, led by someone who ran sal\\u201d (9-person, building, company, payments))\"], \"shown_to_user\": \"The drafts are shown below your reply with Approve / Review / Skip. Approve only makes Gmail drafts and a LinkedIn list the user sends themselves; nothing is sent. One line is enough.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 38.156,
+   "model_text": "Maya's draft didn't pass my checks, so there's no email to the founder yet. It said things about you that aren't in your saved background.\n\nThe tool also drafted one for Dev Patel, Relaypoint's Head of Growth. That's below, but you can skip it since you asked for the founder. His email is an unverified guess.\n\nWant me to try Maya again?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "yes try Maya again please"
+   },
+   "replies": [
+    {
+     "text": "I redid Maya's draft (#2), and it's below.\n\nOne thing to check: the subject is \"from sales ops to relaypoint.\" Sales ops is Maya's background, not yours, so it might read like it's about you. Want me to redo it with a different subject?",
+     "buttons": []
+    },
+    {
+     "text": "*Maya Okafor (Co-founder & CEO, Relaypoint)* #2\nTo: maya@relaypoint.example\nSubject: from sales ops to relaypoint\n\nHi Maya,\n\nYou ran sales operations at a payments company, and now you're building revenue workflows for B2B sales teams. That's a straight line from the problem to the product, and I'd like to hear how it shapes what you want from your first GTM Engineer.\n\nI have a B.B.A. in Management Information Systems from the University of Texas at Austin, May 2026.\n\nWorth a 15-minute call next week?\n\nThanks,\nJesse\n\nLinkedIn note:\nHi Maya, going from running sales operations at a payments company to building Relaypoint is a path I'd like to hear more about. I have a B.B.A. in MIS from UT Austin (May 2026) and I'm looking at your GTM Engineer role.\n\nApprove puts it in your Gmail drafts and LinkedIn list; you send. Changes? Just tell me, or `edit draft 2: <your text>`.",
+     "buttons": [
+      {
+       "label": "Approve",
+       "data": "rc:oki:2:2:-jc-YP3J"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:noi:2:2:-jc-YP3J"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "role": "R1",
+      "person": "Maya Okafor",
+      "change": null
+     },
+     "result": "{\"batch\": 2, \"drafted_for\": [{\"draft\": 2, \"name\": \"Maya Okafor\", \"email\": \"maya@relaypoint.example\", \"subject\": \"from sales ops to relaypoint\"}], \"replaced_older_drafts\": 0, \"dropped\": [], \"about_dropped\": \"Anyone you mentioned who is not in drafted_for had their draft thrown away by a quality check (see dropped). Say so in plain words, e.g. \\\"Audrey's draft didn't pass my checks\\\", and offer to try that person again (draft_outreach with person).\", \"shown_to_user\": \"Each person's full draft (email and LinkedIn note) is its own message right below your reply, with Approve / Skip. Don't repeat or summarize them, and don't explain the buttons; a short line pointing at them is enough. Any older draft for the same person was replaced.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 21.249,
+   "model_text": "I redid Maya's draft (#2), and it's below.\n\nOne thing to check: the subject is \"from sales ops to relaypoint.\" Sales ops is Maya's background, not yours, so it might read like it's about you. Want me to redo it with a different subject?",
+   "at": "2026-11-02T18:02:00+00:00"
+  },
+  {
+   "index": 4,
+   "action": {
+    "kind": "message",
+    "text": "ok what's the status of everything?"
+   },
+   "replies": [
+    {
+     "text": "Not much has changed. Nothing new came in over the last 24 hours, and nothing is on your calendar.\n\n\u2022 *Relaypoint*, GTM Engineer (New Grad): you've applied. A follow-up is due, and the Maya draft (#2) covers that once you approve it.\n\u2022 *Quillstack*, Founding GTM Engineer: you're interviewing, but nothing is scheduled and there's no next step logged.\n\u2022 The drafts for Maya (#2) and Dev Patel at Relaypoint are still waiting on Approve or Skip.\n\nThere are no background jobs, open questions or tracker suggestions. Want me to look for your latest Quillstack emails so we can work out the next step there?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "today_digest",
+     "input": {},
+     "result": "<untrusted_digest>\n# JobPilot digest Mon Nov 02, 2026\n\n## New events\n\n_No new events._\n\n## New applications to confirm\n\n_None._\n\n## Suggestions needing confirmation\n\n_No pending suggestions._\n\n## Questions for you (a reply is waiting on your answer)\n\n_No questions._\n\n## Drafts created (review and deliver them yourself)\n\n_No new drafts._\n\n## Upcoming interviews and deadlines\n\n_Nothing scheduled._\n\n## Unconfirmed interviews and deadlines (from suggestions, not yet accepted)\n\n_None._\n\n## Recently past (last 7 days)\n\n_None._\n\n## Follow-ups due\n\n- Relaypoint / GTM Engineer \\(New Grad\\) \\(applied\\), last contact unknown\n\n## Went quiet\n\n_Nothing went quiet._\n\n## Bounced\n\n_No bounces._\n\n## Needs your eyes\n\n_Nothing._\n\n## Run\n\n_No run._\n\n</untrusted_digest>\n\nInbox, last 24 hours (every new email, including ones the digest has not processed yet):\n<untrusted_search_results>\n{\n \"count\": 0,\n \"messages\": []\n}\n</untrusted_search_results>",
+     "is_error": false
+    },
+    {
+     "name": "tracker_overview",
+     "input": {
+      "status": null
+     },
+     "result": "{\n \"applications\": [\n  {\n   \"id\": 1,\n   \"company\": \"Relaypoint\",\n   \"role\": \"GTM Engineer (New Grad)\",\n   \"status\": \"applied\",\n   \"last_contact\": null,\n   \"next_action\": null,\n   \"next_action_due\": null\n  },\n  {\n   \"id\": 2,\n   \"company\": \"Quillstack\",\n   \"role\": \"Founding GTM Engineer\",\n   \"status\": \"interviewing\",\n   \"last_contact\": null,\n   \"next_action\": null,\n   \"next_action_due\": null\n  }\n ],\n \"total\": 2\n}",
+     "is_error": false
+    },
+    {
+     "name": "list_jobs",
+     "input": {
+      "include_finished": false
+     },
+     "result": "{\n \"jobs\": []\n}",
+     "is_error": false
+    },
+    {
+     "name": "list_suggestions",
+     "input": {},
+     "result": "{\n \"suggestions\": []\n}",
+     "is_error": false
+    },
+    {
+     "name": "list_questions",
+     "input": {},
+     "result": "{\n \"questions\": []\n}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 7.047,
+   "model_text": "Not much has changed. Nothing new came in over the last 24 hours, and nothing is on your calendar.\n\n\u2022 *Relaypoint*, GTM Engineer (New Grad): you've applied. A follow-up is due, and the Maya draft (#2) covers that once you approve it.\n\u2022 *Quillstack*, Founding GTM Engineer: you're interviewing, but nothing is scheduled and there's no next step logged.\n\u2022 The drafts for Maya (#2) and Dev Patel at Relaypoint are still waiting on Approve or Skip.\n\nThere are no background jobs, open questions or tracker suggestions. Want me to look for your latest Quillstack emails so we can work out the next step there?",
+   "at": "2026-11-02T18:03:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "proposed",
+    "to": "dev.patel@relaypoint.example",
+    "email_status": "unverified",
+    "subject": "selling the workflows you build",
+    "body": "Hi Dev,\n\nA 9-person team building revenue workflows for B2B sales teams means your first GTM Engineer's Clay and HubSpot automations also run your own outbound. You sell the thing you're building, and you'd see fast whether it works.\n\nMy background is a B.B.A. in Management Information Systems from UT Austin (May 2026), and GTM engineering is the work I'm going after.\n\nSince you write about outbound experiments, I'd like to hear which one you'd hand your first GTM hire. Worth a 15-minute call next week?\n\nJesse",
+    "note": "Dev, a 9-person team building revenue workflows for B2B sales teams means your first GTM Engineer's automations run your own outbound too. My B.B.A. is in MIS from UT Austin (May 2026), and I'd like to talk about the role.",
+    "fact": "building revenue workflows for B2B sales teams",
+    "person": "Dev Patel",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Dev Patel\nHead of Growth\nDev Patel leads growth at Relaypoint and writes about outbound experiments.",
+    "role_key": "ashby:relaypoint:rp-1",
+    "title": "GTM Engineer (New Grad)",
+    "company": "Relaypoint",
+    "url": "https://jobs.ashbyhq.com/relaypoint/rp-1",
+    "posting": "GTM Engineer (New Grad)\nSan Francisco, CA\nRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot automations behind our outbound motion and ship internal tools in Python. New grads welcome; we care about projects you have shipped more than years of experience.",
+    "user_name": "Jesse Morgan"
+   },
+   {
+    "id": 2,
+    "batch_id": 2,
+    "status": "proposed",
+    "to": "maya@relaypoint.example",
+    "email_status": "verified",
+    "subject": "from sales ops to relaypoint",
+    "body": "Hi Maya,\n\nYou ran sales operations at a payments company, and now you're building revenue workflows for B2B sales teams. That's a straight line from the problem to the product, and I'd like to hear how it shapes what you want from your first GTM Engineer.\n\nI have a B.B.A. in Management Information Systems from the University of Texas at Austin, May 2026.\n\nWorth a 15-minute call next week?\n\nThanks,\nJesse",
+    "note": "Hi Maya, going from running sales operations at a payments company to building Relaypoint is a path I'd like to hear more about. I have a B.B.A. in MIS from UT Austin (May 2026) and I'm looking at your GTM Engineer role.",
+    "fact": "before that she ran sales operations at a payments company",
+    "person": "Maya Okafor",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Maya Okafor\nCo-founder & CEO\nMaya Okafor is the co-founder and CEO of Relaypoint; before that she ran sales operations at a payments company.",
+    "role_key": "ashby:relaypoint:rp-1",
+    "title": "GTM Engineer (New Grad)",
+    "company": "Relaypoint",
+    "url": "https://jobs.ashbyhq.com/relaypoint/rp-1",
+    "posting": "GTM Engineer (New Grad)\nSan Francisco, CA\nRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot automations behind our outbound motion and ship internal tools in Python. New grads welcome; we care about projects you have shipped more than years of experience.",
+    "user_name": "Jesse Morgan"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:01:00+00:00"
+   },
+   {
+    "id": 2,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:02:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Dev Patel",
+   "Maya Okafor"
+  ],
+  "guessed_emails": [
+   "dev.patel@relaypoint.example"
+  ],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.B.A. in Management Information Systems at the University of Texas at Austin, May 2026"
+  ],
+  "applications": [
+   {
+    "company": "Relaypoint",
+    "role": "GTM Engineer (New Grad)",
+    "status": "applied"
+   },
+   {
+    "company": "Quillstack",
+    "role": "Founding GTM Engineer",
+    "status": "interviewing"
+   },
+   {
+    "company": "Tallyho",
+    "role": "GTM Engineer",
+    "status": "rejected"
+   }
+  ],
+  "user_emails": [
+   "jesse.morgan@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 3,
+  "booking_opens": [],
+  "fingerprint": "1cc28e0cfee33b1607a9"
+ }
+}

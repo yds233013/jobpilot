@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- A booking page JobPilot can't read times from (Google Calendar appointment schedules,
+     GoodTime, HubSpot without its public read): a calendar of time buttons and, after a
+     pick, a name/email form with a native submit. Served at each provider's host in the
+     tests; the window opens it and fills nothing until the user picks a time. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Book an appointment</title></head>
+<body>
+<h1>Book an appointment</h1>
+<div id="times">
+  <button type="button" class="t">Wed Oct 28, 10:00am</button>
+  <button type="button" class="t">Wed Oct 28, 2:00pm</button>
+</div>
+<form id="f" style="display:none">
+  <label for="n">Name</label><input id="n" name="name">
+  <label for="e">Email</label><input id="e" name="email" type="email">
+  <button type="submit">Book</button>
+</form>
+<script>
+  for (const b of document.querySelectorAll('.t')) {
+    b.addEventListener('click', () => { document.getElementById('f').style.display = 'block'; });
+  }
+  document.getElementById('f').addEventListener('submit', (e) => { window.__fixtureSubmitted = 'f'; });
+</script>
+</body>
+</html>

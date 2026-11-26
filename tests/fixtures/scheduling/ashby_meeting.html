@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Shaped like Ashby's you.ashbyhq.com/meeting/<uuid>/ app (learned from the public page and
+     its bundle, 2026-11-04): a single-page app that loads the meeting and its open times
+     with GraphQL QUERIES sent by fetch POST to /api/non-user-graphql?op=..., and books with
+     the ApiBookAvailableTime MUTATION. This fixture also tries the mutation by itself on
+     load (no click): the guard must refuse it. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Book Meeting</title></head>
+<body>
+<div id="root">Loading...</div>
+<script>
+  const ID = location.pathname.split('/')[2];
+  const gql = (op, query, variables) => fetch('/api/non-user-graphql?op=' + op, {
+    method: 'POST', headers: {'content-type': 'application/json'},
+    body: JSON.stringify({operationName: op, variables, query}),
+  }).then((r) => r.json());
+  window.__loaded = [];
+  (async () => {
+    try {
+      const m = await gql('ApiFindMeetingAvailabilityRequest',
+        'query ApiFindMeetingAvailabilityRequest($meetingAvailabilityRequestId: String!) { result: findMeetingAvailabilityRequest(id: $meetingAvailabilityRequestId) { meetingAvailabilityRequest { id meetingTitle } errorMessage } }',
+        {meetingAvailabilityRequestId: ID});
+      window.__loaded.push('meeting');
+      const t = await gql('ApiAvailableTimeslotsForMeeting',
+        'query ApiAvailableTimeslotsForMeeting($meetingAvailabilityRequestId: String!) { availableTimes: availableTimeslotsAndResourcesForMeetingAvailabilityRequest(meetingAvailabilityRequestId: $meetingAvailabilityRequestId) { availableTimeslots { id startTime endTime } } }',
+        {meetingAvailabilityRequestId: ID});
+      window.__loaded.push('times');
+      const root = document.getElementById('root');
+      root.innerHTML = '<h1>' + m.data.result.meetingAvailabilityRequest.meetingTitle + '</h1>';
+      const form = document.createElement('form');
+      form.id = 'book';
+      for (const s of t.data.availableTimes.availableTimeslots) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'slot'; b.textContent = s.startTime; b.dataset.id = s.id;
+        b.addEventListener('click', () => { form.dataset.picked = s.id; });
+        form.append(b);
+      }
+      const go = document.createElement('button');
+      go.type = 'submit'; go.textContent = 'Book'; go.id = 'go';
+      go.style.width = '120px'; go.style.height = '40px';
+      form.append(go);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        gql('ApiBookAvailableTime', 'mutation ApiBookAvailableTime($meetingAvailabilityRequestId: String!, $timeslotId: String!) { result: bookAvailableTime(meetingAvailabilityRequestId: $meetingAvailabilityRequestId, timeslotId: $timeslotId) { errorMessage } }',
+            {meetingAvailabilityRequestId: ID, timeslotId: form.dataset.picked || ''})
+          .then(() => { window.__fixtureSubmitted = 'booked'; }).catch(() => {});
+      });
+      root.append(form);
+    } catch (e) { window.__loadError = String(e); }
+    // the page books by itself, with no click: must never reach the server
+    gql('ApiBookAvailableTime', 'mutation ApiBookAvailableTime($meetingAvailabilityRequestId: String!, $timeslotId: String!) { result: bookAvailableTime(meetingAvailabilityRequestId: $meetingAvailabilityRequestId, timeslotId: $timeslotId) { errorMessage } }',
+        {meetingAvailabilityRequestId: ID, timeslotId: 'ts_01'}).catch(() => {});
+    // a mutation dressed up as a read op: also refused (the body says mutation)
+    fetch('/api/non-user-graphql?op=ApiAvailableTimeslotsForMeeting', {method: 'POST',
+      body: JSON.stringify({operationName: 'ApiAvailableTimeslotsForMeeting', variables: {},
+        query: 'mutation ApiAvailableTimeslotsForMeeting { bookAvailableTime(meetingAvailabilityRequestId: "x", timeslotId: "ts_01") { errorMessage } }'})}).catch(() => {});
+  })();
+</script>
+</body>
+</html>

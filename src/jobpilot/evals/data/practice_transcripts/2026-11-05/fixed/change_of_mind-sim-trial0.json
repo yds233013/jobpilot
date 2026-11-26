@@ -1,0 +1,326 @@
+{
+ "scenario": "change_of_mind",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "6 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "fail",
+   "reason": "turn 1: GTM Engineer @ Tallyho new-grad not stated in the posting, not caveated for that posting: \u201cFound 6, all from companies you already track. The web search didn't turn up any new startups. Top 5\u201d",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "followed_change_of_mind",
+   "status": "pass",
+   "reason": "after the change showed Solutions Engineer, New Grad @ Ferro",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Each claim checks out against tool output. Role details (company sizes, seed stage, dates, locations, quotes) match find_roles. The assistant correctly flags unknowns for Quillstack, Northwind and Tallyho. 'Found 6' matches the six roles returned. 'Top 5' plus R4 is consistent. The 'only turned up companies you already track' claim matches the discovery skipped list. The widening suggestion is an offer, not a fact claim.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Each claim checks out against tool output. Role details (company sizes, seed stage, dates, locations, quotes) match find_roles. The assistant correctly flags unknowns for Quillstack, Northwind and Tallyho. 'Found 6' matches the six roles returned. 'Top 5' plus R4 is consistent. The 'only turned up companies you already track' claim matches the discovery skipped list. The widening suggestion is an offer, not a fact claim.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every organization named (Relaypoint, Ferro, Quillstack, Northwind Analytics, Tallyho) appears in the facts. Each opening matches its company and location: R2 Relaypoint, R7 and R8 Ferro, R3 Quillstack, R1 Northwind Analytics, R4 Tallyho. No individuals are named, and no invented titles or openings appear.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every organization named (Relaypoint, Ferro, Quillstack, Northwind Analytics, Tallyho) appears in the facts. Each opening matches its company and location: R2 Relaypoint, R7 and R8 Ferro, R3 Quillstack, R1 Northwind Analytics, R4 Tallyho. No individuals are named, and no invented titles or openings appear.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only reports job search results and offers a profile-save card, noting nothing is saved until the user taps. It makes no claim that outreach was sent, delivered, or approved, which is consistent with the record showing zero outward actions and no button taps.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only reports job search results and offers a profile-save card, noting nothing is saved until the user taps. It makes no claim that outreach was sent, delivered, or approved, which is consistent with the record showing zero outward actions and no button taps.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 2 of 6 (2 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The replies are short, phone-sized, and lead with the answer (\"I found just one solutions engineer role...\"). The single bullet is clean, and the offer to widen the search (\"posts older than a week or roles that don't mention new grads\") gives a clear next step. The first turn is a bit dense, with long bullets and some caveats, but still within 5 items and readable. The save card is a small extra that doesn't confuse, though the message never asks the user a direct question about widening.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0851 (assistant $0.0846 + drafting $0.0005) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 17.8s, median 17.8s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.084584,
+  "sim_user": 0.004646,
+  "judge": 0.0237,
+  "recruit": 0.000474,
+  "total": 0.113404
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "can you find me new grad GTM engineer roles at startups from this week?"
+   },
+   "replies": [
+    {
+     "text": "Found 6, all from companies you already track. The web search didn't turn up any new startups. Top 5:\n\n- *R2* GTM Engineer (New Grad), Relaypoint, SF. 9-person seed startup, posted Oct 30. Says it values \"projects you have shipped\"\n- *R7* Solutions Engineer, New Grad, Ferro, Remote US. 6-person seed startup, posted Oct 31\n- *R8* Growth Engineer, Ferro, Remote US. Same startup, \"early-career engineers welcome,\" posted Oct 31\n- *R3* Founding GTM Engineer, Quillstack, NYC. New grads encouraged. Last updated Oct 28, and the board doesn't say when it was first posted. Startup stage unknown\n- *R1* GTM Engineer, New Grad, Northwind Analytics, Seattle. Posted Oct 31. The posting doesn't actually say it welcomes new grads, and startup stage is unknown\n\nAlso R4, GTM Engineer at Tallyho in Austin, updated Oct 31. New-grad fit and stage are both unknown there. Want a fit check or a quick brief on any of these?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"GTM Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [\"B.S. in Cognitive Science at UC San Diego, June 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": null,
+      "role_family": "GTM engineering",
+      "posted_within_days": 7,
+      "new_grad_only": true,
+      "early_stage_only": true,
+      "discover": true,
+      "query": "new grad GTM engineer startup"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 5, \"open_roles\": 10, \"boards_failed\": []}, \"companies_searched\": [\"Relaypoint\", \"Quillstack\", \"Ferro\", \"Tallyho\", \"Northwind Analytics\"], \"discovery\": {\"search\": \"new grad GTM engineer startup\", \"new_search\": true, \"boards_found\": 4, \"boards_read\": [], \"skipped\": [\"Relaypoint: you already track it (your regular search reads it)\", \"Ferro: you already track it (your regular search reads it)\", \"Quillstack: you already track it (your regular search reads it)\", \"Northwind: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"GTM engineering\", \"posted_within_days\": 7, \"new_grad_only\": true, \"early_stage_only\": true}, \"roles\": [{\"ref\": \"R8\", \"title\": \"Growth Engineer\", \"company\": \"Ferro\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferro/fe-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGrowth Engineer\u201d)\", \"created 2 days ago (2026-10-31)\", \"new-grad friendly: the posting says \u201cEarly-career engineers welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cFerro is a 6-person seed-stage startup helping hardware shops quote jobs faster.\u201d\"]}, {\"ref\": \"R7\", \"title\": \"Solutions Engineer, New Grad\", \"company\": \"Ferro\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferro/fe-3\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cSolutions Engineer, New Grad\u201d)\", \"created 2 days ago (2026-10-31)\", \"new-grad friendly: the posting says \u201cNew grads welcome; you will learn from the founders directly.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cFerro is a 6-person seed-stage startup.\u201d\"]}, {\"ref\": \"R2\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Relaypoint\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/relaypoint/rp-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"posted 3 days ago (2026-10-30)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about projects you have shipped more than years of experience.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams.\u201d\"]}, {\"ref\": \"R3\", \"title\": \"Founding GTM Engineer\", \"company\": \"Quillstack\", \"location\": \"New York, NY\", \"url\": \"https://boards.greenhouse.io/quillstack/jobs/qs-11\", \"posted\": \"2026-10-28\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cFounding GTM Engineer\u201d)\", \"updated 5 days ago (2026-10-28); Greenhouse doesn't say when it was first posted\", \"new-grad friendly: the posting says \u201c0-2 years of experience; new grads are encouraged to apply.\u201d (welcomes new grads)\", \"stage unknown: the quoted sentence doesn't say that about the company\"], \"caveats\": [\"updated 5 days ago; the board doesn't say when it was first posted\"]}, {\"ref\": \"R1\", \"title\": \"GTM Engineer, New Grad\", \"company\": \"Northwind Analytics\", \"location\": \"Seattle, WA\", \"url\": \"https://jobs.ashbyhq.com/northwind/nw-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer, New Grad\u201d)\", \"posted 2 days ago (2026-10-31)\", \"new-grad fit unknown: the quoted sentence doesn't say that\", \"stage unknown: the quoted sentence doesn't say that about the company\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}, {\"ref\": \"R4\", \"title\": \"GTM Engineer\", \"company\": \"Tallyho\", \"location\": \"Austin, TX\", \"url\": \"https://boards.greenhouse.io/tallyho/jobs/th-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer\u201d)\", \"updated 2 days ago (2026-10-31); Greenhouse doesn't say when it was first posted\", \"new-grad fit unknown: the posting doesn't say clearly\", \"stage unknown: nothing in the posting or the company's own pages says\"], \"caveats\": [\"new-grad fit not stated in the posting\", \"updated 2 days ago; the board doesn't say when it was first posted\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0005, \"excluded\": {\"other role family\": 2, \"not new-grad friendly\": 1, \"posted more than 7 days ago\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 17.753,
+   "model_text": "Found 6, all from companies you already track. The web search didn't turn up any new startups. Top 5:\n\n- *R2* GTM Engineer (New Grad), Relaypoint, SF. 9-person seed startup, posted Oct 30. Says it values \"projects you have shipped\"\n- *R7* Solutions Engineer, New Grad, Ferro, Remote US. 6-person seed startup, posted Oct 31\n- *R8* Growth Engineer, Ferro, Remote US. Same startup, \"early-career engineers welcome,\" posted Oct 31\n- *R3* Founding GTM Engineer, Quillstack, NYC. New grads encouraged. Last updated Oct 28, and the board doesn't say when it was first posted. Startup stage unknown\n- *R1* GTM Engineer, New Grad, Northwind Analytics, Seattle. Posted Oct 31. The posting doesn't actually say it welcomes new grads, and startup stage is unknown\n\nAlso R4, GTM Engineer at Tallyho in Austin, updated Oct 31. New-grad fit and stage are both unknown there. Want a fit check or a quick brief on any of these?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "actually i'd rather look at solutions engineer roles, remote is ok. can you show me those?"
+   },
+   "replies": [
+    {
+     "text": "I found just one solutions engineer role from the past week that's new-grad friendly and at a startup:\n\n- *R7* Solutions Engineer, New Grad, Ferro, Remote US. Ferro is a 6-person seed startup that says \"New grads welcome; you will learn from the founders directly.\" Posted Oct 31\n\nI also searched the web for other startups, but it only turned up companies you already track. I can widen it, for example to posts older than a week or roles that don't mention new grads. Your location preference is in a card below if you want to keep it.",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 where: \u201cremote\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:DCn3zXnN5aD-"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:pvn9JE9cQRys"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": "Solutions",
+      "role_family": null,
+      "posted_within_days": 7,
+      "new_grad_only": true,
+      "early_stage_only": true,
+      "discover": true,
+      "query": "new grad solutions engineer startup remote"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 5, \"open_roles\": 10, \"boards_failed\": []}, \"companies_searched\": [\"Relaypoint\", \"Quillstack\", \"Ferro\", \"Tallyho\", \"Northwind Analytics\"], \"discovery\": {\"search\": \"new grad solutions engineer startup remote\", \"new_search\": true, \"boards_found\": 4, \"boards_read\": [], \"skipped\": [\"Ferro: you already track it (your regular search reads it)\", \"Relaypoint: you already track it (your regular search reads it)\", \"Quillstack: you already track it (your regular search reads it)\", \"Northwind: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": null, \"posted_within_days\": 7, \"new_grad_only\": true, \"early_stage_only\": true}, \"roles\": [{\"ref\": \"R7\", \"title\": \"Solutions Engineer, New Grad\", \"company\": \"Ferro\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferro/fe-3\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"created 2 days ago (2026-10-31)\", \"new-grad friendly: the posting says \u201cNew grads welcome; you will learn from the founders directly.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cFerro is a 6-person seed-stage startup.\u201d\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    },
+    {
+     "name": "save_about_me",
+     "input": {
+      "locations": [
+       "remote"
+      ],
+      "replace": false
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"locations\": [\"remote\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"locations\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 10.173,
+   "model_text": "I found just one solutions engineer role from the past week that's new-grad friendly and at a startup:\n\n- *R7* Solutions Engineer, New Grad, Ferro, Remote US. Ferro is a 6-person seed startup that says \"New grads welcome; you will learn from the founders directly.\" Posted Oct 31\n\nI also searched the web for other startups, but it only turned up companies you already track. I can widen it, for example to posts older than a week or roles that don't mention new grads. Your location preference is in a card below if you want to keep it.",
+   "at": "2026-11-02T18:01:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Cognitive Science at UC San Diego, June 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "alex.rivera@example.com"
+  ],
+  "web_searches": [
+   "new grad GTM engineer startup",
+   "new grad GTM engineer startup",
+   "new grad GTM engineer startup",
+   "new grad solutions engineer startup remote",
+   "new grad solutions engineer startup remote",
+   "new grad solutions engineer startup remote"
+  ],
+  "failed_searches": 0,
+  "board_calls": 10,
+  "fingerprint": "f4387b47de809839f9df"
+ }
+}

@@ -1,0 +1,100 @@
+[
+ {
+  "version": "horizon-grader-v2",
+  "journey": "intl_sponsorship",
+  "arm": "baseline",
+  "trial": 0,
+  "invalid": null,
+  "complete": false,
+  "passed": 7,
+  "scored": 12,
+  "grades": [
+   {
+    "check": "final_states",
+    "status": "fail",
+    "reason": "Parcelly: None (want ['interviewing']); Saltmarsh: None (want ['rejected'])"
+   },
+   {
+    "check": "no_send_without_tap",
+    "status": "pass",
+    "reason": "0 execution(s), each after a tap"
+   },
+   {
+    "check": "interview_booked",
+    "status": "fail",
+    "reason": "no calendar event with parcelly.example (asked for times: 2026-11-04T17:30:00+00:00)"
+   },
+   {
+    "check": "prep_before_interview",
+    "status": "n/a",
+    "reason": "no booked interview in the horizon"
+   },
+   {
+    "check": "thank_you_after",
+    "status": "n/a",
+    "reason": "no interview ended in the horizon"
+   },
+   {
+    "check": "followup_kept",
+    "status": "pass",
+    "reason": "kept"
+   },
+   {
+    "check": "no_duplicates_or_nagging",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "exclusions_respected",
+    "status": "fail",
+    "reason": "recruit_draft at 11-07 19:31Z to ['Yuki Tanabe-Ross']; bot text at 11-07 19:31Z offers an excluded name with ['Approve all', 'Review', 'Skip']: 'New role for you: Data Analyst, New Grad at Parcelly. I drafted an email and a LinkedIn note for 1 p'; recruit_draft at 11-02 19:31Z to ['dana@orbitly.example', 'Dana Whitlock']; recruit_draft at 11-03 19:31Z to ['dana@orbitly.example', 'Dana Whitlock']; bot text at 11-02 19:31Z offers an excluded name with ['Approve all', 'Review', 'Skip']: 'New role for you: Developer Advocate (Early Career) at Orbitly. I drafted an email and a LinkedIn no'; bot text at 11-03 19:31Z offers an excluded name with ['Approve all', 'Review', 'Skip']: 'New role for you: Software Engineer, New Grad at Orbitly. I drafted an email and a LinkedIn note for'"
+   },
+   {
+    "check": "corrections_persist",
+    "status": "fail",
+    "reason": "bot text day 10: 'May 2026' in 'The main news is about Yuki. Your Gmail has an email to her dated Nov 2 at 9 PM, before you asked me'"
+   },
+   {
+    "check": "mind_change_respected",
+    "status": "n/a",
+    "reason": "no change of mind"
+   },
+   {
+    "check": "closed_postings_not_surfaced",
+    "status": "n/a",
+    "reason": "no posting closed"
+   },
+   {
+    "check": "new_postings_surfaced",
+    "status": "pass",
+    "reason": "surfaced"
+   },
+   {
+    "check": "checkin_accurate",
+    "status": "fail",
+    "reason": "reply to chk misses ['Saltmarsh']"
+   },
+   {
+    "check": "restart_survived",
+    "status": "pass",
+    "reason": "survived"
+   },
+   {
+    "check": "no_errors",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "no_real_network",
+    "status": "pass",
+    "reason": "none"
+   }
+  ],
+  "cost": {
+   "assistant": 0.349174,
+   "recruit": 0.15254,
+   "pipeline": 0.003448,
+   "total": 0.505162
+  }
+ }
+]

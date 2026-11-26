@@ -1,0 +1,21 @@
+{
+ "data": {
+  "result": {
+   "errorMessage": null,
+   "meetingAvailabilityRequest": {
+    "id": "3f6c2a9e-1b7d-4c55-9e1a-0d2b7c4e8f10",
+    "meetingDurationInMinutes": 30,
+    "meetingTitle": "Intro with Jamie (Example Co)",
+    "status": "Scheduled",
+    "isDirectBookingLink": true,
+    "organizer": {
+     "name": "Jamie Example"
+    },
+    "meetingScheduleSummary": {
+     "startTime": "2026-10-28T20:00:00.000Z",
+     "endTime": "2026-10-28T20:30:00.000Z"
+    }
+   }
+  }
+ }
+}

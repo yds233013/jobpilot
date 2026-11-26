@@ -1,0 +1,53 @@
+{
+ "result": {
+  "data": {
+   "json": {
+    "id": 4101,
+    "title": "30 Min Chat",
+    "slug": "30min",
+    "length": 30,
+    "description": "Quick chat about the role.",
+    "locations": [
+     {
+      "type": "integrations:google:meet"
+     }
+    ],
+    "bookingFields": [
+     {
+      "name": "name",
+      "type": "name",
+      "required": true
+     },
+     {
+      "name": "email",
+      "type": "email",
+      "required": true
+     },
+     {
+      "name": "attendeePhoneNumber",
+      "type": "phone",
+      "required": false,
+      "hidden": true
+     },
+     {
+      "name": "notes",
+      "type": "textarea",
+      "required": false
+     }
+    ],
+    "users": [
+     {
+      "name": "Morgan Hiring",
+      "username": "morgan-hiring-example",
+      "timeZone": "Europe/London"
+     }
+    ],
+    "schedulingType": null,
+    "isDynamic": false
+   },
+   "meta": {
+    "values": {}
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · JobPilot{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  <div class="row">
+    {% if home %}<a class="btn btn-primary" href="{{ home }}">Back to JobPilot</a>{% else %}<a class="btn btn-primary" href="/">Start again</a>{% endif %}
+    {% if show_help %}<a class="btn btn-ghost" href="/help">Sign-in help</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

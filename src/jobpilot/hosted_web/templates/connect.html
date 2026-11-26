@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{% if linked %}You're all set{% else %}Link Telegram{% endif %} · JobPilot{% endblock %}
+{% block content %}
+<section class="card">
+  {% if linked %}
+    <p class="stepper">Done</p>
+    <h1>You're all set.</h1>
+    <div class="notice ok">Telegram is linked to {{ user.google_email }}.</div>
+    <p>Check Telegram: the bot said hi there. Right after you link, it reads your last 7 days of mail and texts you a short brief within a minute or two.</p>
+    <h2 class="mt">Things to try first</h2>
+    <ul class="try">
+      <li><b>"learn about me"</b><span class="small muted">A few quick questions about the roles you want and what you've done, so it can find good fits.</span></li>
+      <li><b>"find GTM roles at startups posted this week"</b><span class="small muted">Swap in your own role. It comes back with a short list.</span></li>
+      <li><b>"what's happening with my applications?"</b><span class="small muted">Where each one stands, from your email.</span></li>
+    </ul>
+    <div class="row">
+      {% if bot_username %}<a class="btn btn-primary" href="https://t.me/{{ bot_username }}">Open Telegram</a>{% endif %}
+      <a class="btn btn-ghost" href="/account">Your account</a>
+    </div>
+  {% elif user.status != "active" %}
+    <h1>Your account is paused.</h1>
+    <p>JobPilot isn't reading your mail or texting you. You can resume it, or delete your data, on your account page.</p>
+    <div class="row"><a class="btn btn-primary" href="/account">Resume or delete</a></div>
+  {% elif deep_link %}
+    <p class="stepper">Step 2 of 2 · Link Telegram</p>
+    <h1>Open Telegram to finish.</h1>
+    <ol class="steps mt">
+      <li><strong>Tap Open Telegram</strong><span class="muted">It opens a chat with <b>@{{ bot_username }}</b>, the JobPilot bot.</span></li>
+      <li><strong>Tap Start at the bottom of the chat</strong><span class="muted">The bot replies within a few seconds to say you're linked.</span></li>
+    </ol>
+    <div class="row"><a class="btn btn-primary btn-block" href="{{ deep_link }}">Open Telegram</a></div>
+    <details>
+      <summary>Telegram is on a different device?</summary>
+      <p class="small">On your phone, open a chat with <b>@{{ bot_username }}</b> and send this exact message:</p>
+      <span class="code big">/start {{ token }}</span>
+    </details>
+    <p class="small muted mt">This link works once and expires in 15 minutes. Once the bot says hi, <a href="/connect">refresh this page</a>.</p>
+  {% else %}
+    <p class="stepper">Step 2 of 2 · Link Telegram</p>
+    <h1>Signed in. One more step.</h1>
+    <p>JobPilot texts you on Telegram, so link the Telegram account you want the messages on. It takes one tap.</p>
+    <form method="post" action="/connect">{% csrf_token %}
+      <button class="btn btn-primary btn-block" type="submit">Link Telegram</button>
+    </form>
+    <p class="small muted mt">No Telegram yet? Install it from your app store, then come back to this page.</p>
+  {% endif %}
+</section>
+{% if user.status == "active" %}
+<section class="card">
+  <h2>Your time zone</h2>
+  <p class="small">JobPilot is using <b>{{ tz_label }}</b> for your morning brief, quiet hours and the meeting times it offers people. Wrong? Pick yours:</p>
+  <form class="tz" method="post" action="/account/timezone">{% csrf_token %}
+    <select name="timezone" aria-label="Time zone">{% for tz, label in timezones %}<option value="{{ tz }}"{% if tz == user.timezone %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <button class="btn btn-ghost btn-sm" type="submit">Save</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

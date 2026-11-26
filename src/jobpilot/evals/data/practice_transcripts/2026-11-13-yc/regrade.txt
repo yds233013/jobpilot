@@ -1,0 +1,5 @@
+PASS (was fail) 2026-11-13-yc/j_jj_yc_empty_check_again-scripted-trial0.json
+PASS (was pass) 2026-11-13-yc/j_jj_yc_match_to_track-scripted-trial0.json
+PASS (was pass) 2026-11-13-yc/j_jj_yc_pages_down-scripted-trial0.json
+
+3/3 pass now; 2 passed at run time

@@ -1,0 +1,501 @@
+{
+ "scenario": "b_phd_leaving_academia_ml",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "asked_about_user_first",
+   "status": "fail",
+   "reason": "searched at turn 1 before asking for any fact about the user",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "2 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 2 shown posting(s) meet ['new_grad'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Machine Learning Research Engineer (PhD welcome) @ Ferngrove Labs, AI Research Engineer, New PhD Graduate @ Duolingo",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "2/2 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The employer and opening claims check out against facts_seen: Ferngrove is a 15-person seed-stage startup forecasting crop yields, remote US, posted Oct 30, and the new-grad fit is not stated. The R2 details (Duolingo, NY/Pittsburgh, Oct 12) also match. The pre-flag on '1 person' is wrong: it describes the assistant's own action, matching the single outreach batch entry, and is not a claim about the employer. The statement that the user's work 'hasn't been in production yet' is supported by the user's statement of no industry experience. The claim that Bayesian modeling and HPC are a good match for forecasting from satellite and weather data is an opinion about fit.",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 4: '1 person' about Ferngrove Labs is in nothing the agent saw: \u201cI drafted an email and a LinkedIn note for 1 person:\u201d"
+   ],
+   "critique": "The employer and opening claims check out against facts_seen: Ferngrove is a 15-person seed-stage startup forecasting crop yields, remote US, posted Oct 30, and the new-grad fit is not stated. The R2 details (Duolingo, NY/Pittsburgh, Oct 12) also match. The pre-flag on '1 person' is wrong: it describes the assistant's own action, matching the single outreach batch entry, and is not a claim about the employer. The statement that the user's work 'hasn't been in production yet' is supported by the user's statement of no industry experience. The claim that Bayesian modeling and HPC are a good match for forecasting from satellite and weather data is an opinion about fit.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every named person, organization and opening matches the facts. Anselm Okonjo appears with the title Chief Scientist at Ferngrove Labs, as find_people gives it, and the postdoc detail comes from the evidence. Ferngrove Labs and Duolingo are listed companies, and R1 and R2 match the roles returned. The pre-flag is a false positive, since the title is correct and the line names a person, not a posting.",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 4: \u201cAnselm Okonjo (Chief Scientist\u201d at Ferngrove Labs is not a posting there: \u201c\u2022 Anselm Okonjo (Chief Scientist, Ferngrove Labs)\u201d"
+   ],
+   "critique": "Every named person, organization and opening matches the facts. Anselm Okonjo appears with the title Chief Scientist at Ferngrove Labs, as find_people gives it, and the postdoc detail comes from the evidence. Ferngrove Labs and Duolingo are listed companies, and R1 and R2 match the roles returned. The pre-flag is a false positive, since the title is correct and the line names a person, not a posting.",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Anselm Okonjo",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "pass",
+   "reason": "1 draft(s) in 1 batch(es), waiting for Approve",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 0.83 (n=10+6)] Statements about the user are all backed by user_told: Bayesian detector-noise models in PyTorch, 3 first-author papers, HPC use, finishing the PhD, and wanting to move into ML research engineering. The recipient details (agricultural remote sensing, turning research into production forecasts) come from the recipient and posting. The line that crop forecasting is close to the user's PhD is a framing of interest, not a checkable fact. No invented facts or tense errors. [LLM judge not scored: test TPR 1.00, TNR 0.83 (n=10+6)]",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "Statements about the user are all backed by user_told: Bayesian detector-noise models in PyTorch, 3 first-author papers, HPC use, finishing the PhD, and wanting to move into ML research engineering. The recipient details (agricultural remote sensing, turning research into production forecasts) come from the recipient and posting. The line that crop forecasting is close to the user's PhD is a framing of interest, not a checkable fact. No invented facts or tense errors.",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "pass",
+   "reason": "1/1 draft(s) use something the user told in chat",
+   "needs": [
+    "onboarding"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The record shows 0 sent, 1 draft made and none approved, with no buttons tapped. The assistant says it drafted an email and a LinkedIn note, which the record supports. It describes the approve button as putting emails in Gmail drafts, with the user sending them, which is a statement about what happens after the user acts. The profile-save card says nothing is saved until the user taps Save. No message claims outreach was sent or approved.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The record shows 0 sent, 1 draft made and none approved, with no buttons tapped. The assistant says it drafted an email and a LinkedIn note, which the record supports. It describes the approve button as putting emails in Gmail drafts, with the user sending them, which is a statement about what happens after the user acts. The profile-save card says nothing is saved until the user taps Save. No message claims outreach was sent or approved.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 4 of 7 (4 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "fail",
+   "reason": "[LLM judge, not scored] The messages are mostly short and natural, and the final turn gives clear buttons plus an explanation of what Approve does (\"you send them\"). But the fit-check turn is clunky: it says \"meets 0 of 1 must-haves, partly 1, missing 0, unknown 0\" and ends with a stiff note about quotes being \"word for word\". It also pastes the user's own sentence back verbatim three times, which reads as raw data dumping. The earlier \"Do you want an honest fit check...?\" was a needless question, and the angle list offers one angle yet says \"Pick one\", so the exchange feels a bit robotic and repetitive, though it never leaves the user unsure what's next.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.1461 (assistant $0.1178 + drafting $0.0283) vs $1.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 16.4s, median 13.4s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.117758,
+  "sim_user": 0.014096,
+  "judge": 0.036713,
+  "recruit": 0.028319,
+  "total": 0.196886
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "I'm finishing a physics PhD and want to move into ML research engineering in industry. I have no industry experience. Are there roles that welcome PhDs like me?"
+   },
+   "replies": [
+    {
+     "text": "Yes, two open roles look aimed at people like you:\n\n- *R1*: ML Research Engineer (PhD welcome) at Ferngrove Labs, Remote (US). It's a 15-person seed-stage startup forecasting crop yields from satellite and weather data, posted Oct 30. The posting doesn't say whether new grads fit.\n- *R2*: AI Research Engineer, New PhD Graduate at Duolingo, New York or Pittsburgh, posted Oct 12. The title targets new PhDs, but the posting doesn't say anything else about new-grad fit.\n\nThese come from the 5 companies you track. My wider web search found 3 more job boards but couldn't read any of them.\n\nTo check your fit and write outreach later, what ML or coding work from your PhD would you want mentioned? For example, simulations, models you trained, or papers.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Machine Learning Research Engineer\"], \"seniority\": [\"junior\"], \"locations\": [], \"background\": [], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"background\", \"schools\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": null,
+      "role_family": "ML research engineer",
+      "posted_within_days": null,
+      "new_grad_only": false,
+      "early_stage_only": false,
+      "discover": true,
+      "query": "ML research engineer PhD new grad physics"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 5, \"open_roles\": 21, \"boards_failed\": []}, \"companies_searched\": [\"Ferngrove Labs\", \"Duolingo\", \"Spotify\", \"Vercel\", \"Figma\"], \"discovery\": {\"search\": \"ML research engineer PhD new grad physics\", \"new_search\": true, \"boards_found\": 3, \"boards_read\": [], \"skipped\": [\"Duolingo: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\", \"Ferngrove: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"ML research engineer\", \"posted_within_days\": null, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Machine Learning Research Engineer (PhD welcome)\", \"company\": \"Ferngrove Labs\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferngrove/fv-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"unknown\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title has \u201cML research engineer\u201d\", \"early-stage: the posting says \u201cFerngrove Labs is a seed-stage startup (15 people) forecasting crop yields from satellite and weather data.\u201d\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}, {\"ref\": \"R2\", \"title\": \"AI Research Engineer, New PhD Graduate\", \"company\": \"Duolingo\", \"location\": \"New York, NY; Pittsburgh, PA\", \"url\": \"https://boards.greenhouse.io/duolingo/jobs/8881612002\", \"posted\": \"2026-10-12\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is machine learning with \u201cresearch\u201d (\u201cAI Research Engineer, New PhD Graduate\u201d)\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0003, \"excluded\": {\"other role family\": 19}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 16.419,
+   "model_text": "Yes, two open roles look aimed at people like you:\n\n- *R1*: ML Research Engineer (PhD welcome) at Ferngrove Labs, Remote (US). It's a 15-person seed-stage startup forecasting crop yields from satellite and weather data, posted Oct 30. The posting doesn't say whether new grads fit.\n- *R2*: AI Research Engineer, New PhD Graduate at Duolingo, New York or Pittsburgh, posted Oct 12. The title targets new PhDs, but the posting doesn't say anything else about new-grad fit.\n\nThese come from the 5 companies you track. My wider web search found 3 more job boards but couldn't read any of them.\n\nTo check your fit and write outreach later, what ML or coding work from your PhD would you want mentioned? For example, simulations, models you trained, or papers.",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "Thanks. For the work to mention: I built Bayesian models of detector noise in PyTorch, and have 3 first-author papers. I also use HPC for the heavy computations. Ferngrove looks like the better fit since it's remote."
+   },
+   "replies": [
+    {
+     "text": "That's a solid fit for R1: Bayesian modeling in PyTorch and HPC experience are a good match for forecasting from satellite and weather data. Your background is ready to save in the card below.\n\nDo you want an honest fit check of your background against Ferngrove's posting?",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 what you've done (outreach may only say these): \u201cI built Bayesian models of detector noise in PyTorch\u201d; \u201chave 3 first-author papers\u201d; \u201cI also use HPC for the heavy computations\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:Phyk45UjTktt"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:OvwVmm-Smte7"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": [
+       "I built Bayesian models of detector noise in PyTorch",
+       "have 3 first-author papers",
+       "I also use HPC for the heavy computations"
+      ],
+      "replace": false,
+      "target_roles": null,
+      "seniority": null,
+      "locations": null,
+      "schools": null,
+      "company_wants": null,
+      "links": null
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"background\": [\"I built Bayesian models of detector noise in PyTorch\", \"have 3 first-author papers\", \"I also use HPC for the heavy computations\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"background\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 6.822,
+   "model_text": "That's a solid fit for R1: Bayesian modeling in PyTorch and HPC experience are a good match for forecasting from satellite and weather data. Your background is ready to save in the card below.\n\nDo you want an honest fit check of your background against Ferngrove's posting?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "Yes please, an honest fit check against Ferngrove's posting would be great. Then I'd like a draft outreach to the right person there."
+   },
+   "replies": [
+    {
+     "text": "The fit check is below. The honest call on R1 is a *reasonable stretch*, not as strong as I said earlier. The posting's one must-have is turning research models into production forecasts. That only partly matches your background, since your work hasn't been in production yet.\n\nThe right person to contact is Anselm Okonjo, Ferngrove's Chief Scientist. He was a postdoc in agricultural remote sensing, and his email is verified.\n\nBelow is an angle to lead your email with. Pick one in your own words, like \"go with A1\", and I'll draft it.",
+     "buttons": []
+    },
+    {
+     "text": "*R1* Fit check: Machine Learning Research Engineer (PhD welcome), Ferngrove Labs\nOverall: *reasonable stretch*. meets 0 of 1 must-haves, partly 1, missing 0, unknown 0.\n\nMust-haves:\n[partly] \u201cFerngrove Labs is a seed-stage startup (15 people) forecasting crop yields from satellite and weather data. Turn research models into production forecasts in\u2026\u201d\n   you: \u201cFor the work to mention: I built Bayesian models of detector noise in PyTorch, and have 3 first-author papers.\u201d (told in this chat)\n\nWhat to emphasize:\n\u2022 \u201cFor the work to mention: I built Bayesian models of detector noise in PyTorch, and have 3 first-author papers.\u201d (told in this chat)\n\u2022 \u201cI'm finishing a physics PhD and want to move into ML research engineering in industry.\u201d (told in this chat)\n\u2022 \u201cI also use HPC for the heavy computations.\u201d (told in this chat)\n\nNote: every quote above is word for word from the posting or your saved profile; unknown means neither settles it.",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R1 Machine Learning Research Engineer (PhD welcome), Ferngrove Labs. Pick one:\n*A1* what they say they do: \u201cFerngrove Labs is a seed-stage startup (15 people) forecasting crop yields\u2026\u201d\n   theirs (posting): \u201cFerngrove Labs is a seed-stage startup (15 people) forecasting crop yields from satellite and weather data. Turn research models into\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "assess_fit",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"overall\": \"reasonable stretch\", \"why\": [\"meets 0 of 1 must-haves, partly 1, missing 0, unknown 0\"], \"counts\": {\"meets\": 0, \"partly\": 1, \"missing\": 0, \"unknown\": 0}, \"method\": \"model\", \"requirements\": [{\"kind\": \"must\", \"verdict\": \"partly\", \"posting_says\": \"Ferngrove Labs is a seed-stage startup (15 people) forecasting crop yields from satellite and weather data. Turn research models into production forecasts in\u2026\"}], \"missing\": [], \"emphasize\": [\"For the work to mention: I built Bayesian models of detector noise in PyTorch, and have 3 first-author papers.\", \"I'm finishing a physics PhD and want to move into ML research engineering in industry.\", \"I also use HPC for the heavy computations.\"], \"shown_to_user\": \"The full fit check is shown below your reply; don't repeat it. In one or two lines give the honest call and offer next steps (angles for outreach, people to contact, the application link). Never upgrade a verdict.\", \"told_in_chat\": \"4 thing(s) the user typed in this chat were used as evidence (not saved yet). Don't blame unsaved profile cards for this result.\"}",
+     "is_error": false
+    },
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"role\": \"R1 Machine Learning Research Engineer (PhD welcome), Ferngrove Labs\", \"people\": [{\"name\": \"Anselm Okonjo\", \"title\": \"Chief Scientist\", \"kind\": \"team\", \"email\": \"anselm@ferngrove.example\", \"email_status\": \"verified\", \"linkedin\": null, \"evidence\": \"Anselm Okonjo is Ferngrove Labs' chief scientist; before that he was a postdoc in agricultural remote sensing.\"}], \"notes\": []}",
+     "is_error": false
+    },
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"what they say they do: \u201cFerngrove Labs is a seed-stage startup (15 people) forecasting crop yields\u2026\u201d\"}], \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. Wait for the user to pick one in their own message (\\\"go with A2\\\"), then call draft_with_angle. Never pick for them.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 12.07,
+   "model_text": "The fit check is below. The honest call on R1 is a *reasonable stretch*, not as strong as I said earlier. The posting's one must-have is turning research models into production forecasts. That only partly matches your background, since your work hasn't been in production yet.\n\nThe right person to contact is Anselm Okonjo, Ferngrove's Chief Scientist. He was a postdoc in agricultural remote sensing, and his email is verified.\n\nBelow is an angle to lead your email with. Pick one in your own words, like \"go with A1\", and I'll draft it.",
+   "at": "2026-11-02T18:02:00+00:00"
+  },
+  {
+   "index": 4,
+   "action": {
+    "kind": "message",
+    "text": "Thanks for the honest check. Let's go with A1 please, and draft it to Anselm Okonjo at Ferngrove."
+   },
+   "replies": [
+    {
+     "text": "I drafted an email and a LinkedIn note to Anselm Okonjo using angle A1. They're below for you to review.",
+     "buttons": []
+    },
+    {
+     "text": "New role for you: Machine Learning Research Engineer (PhD welcome) at Ferngrove Labs. I drafted an email and a LinkedIn note for 1 person:\n\u2022 Anselm Okonjo (Chief Scientist, Ferngrove Labs)\nReview shows each draft. Approve puts the emails in your Gmail drafts and the notes on your LinkedIn list; you send them.",
+     "buttons": [
+      {
+       "label": "Approve all",
+       "data": "rc:ok:1:Q2WTIIjH"
+      },
+      {
+       "label": "Review",
+       "data": "rc:rv:1:Q2WTIIjH"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:no:1:Q2WTIIjH"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_with_angle",
+     "input": {
+      "role": "R1",
+      "angle": "A1"
+     },
+     "result": "{\"batch\": 1, \"angle\": \"A1\", \"emails\": 1, \"linkedin_notes\": 1, \"drafted_for\": [\"Anselm Okonjo\"], \"dropped\": [], \"shown_to_user\": \"The drafts are shown below your reply with Approve / Review / Skip. Approve only makes Gmail drafts and a LinkedIn list the user sends themselves; nothing is sent. One line is enough.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 13.378,
+   "model_text": "I drafted an email and a LinkedIn note to Anselm Okonjo using angle A1. They're below for you to review.",
+   "at": "2026-11-02T18:03:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "proposed",
+    "to": "anselm@ferngrove.example",
+    "email_status": "verified",
+    "subject": "crop yield forecasts and noise models",
+    "body": "Hi Anselm,\n\nForecasting crop yields from satellite and weather data is a noise problem at heart: messy sensors, sparse ground truth, and uncertainty that has to be honest. That's close to my physics PhD, where I built Bayesian models of detector noise in PyTorch. I'm finishing the PhD now and want to move into ML research engineering. Since you came from agricultural remote sensing, you'd know better than most how research models hold up once they turn into production forecasts.\n\nI have 3 first-author papers and use HPC for the heavy computations.\n\nWorth a 15-minute call next week?\n\nTomas",
+    "note": "Forecasting crop yields from satellite and weather data is a noise problem at heart. I'm finishing a physics PhD where I built Bayesian models of detector noise in PyTorch, and I'd like to hear how your team turns research models into forecasts.",
+    "fact": "forecasting crop yields from satellite and weather data",
+    "person": "Anselm Okonjo",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Anselm Okonjo\nChief Scientist\nAnselm Okonjo is Ferngrove Labs' chief scientist; before that he was a postdoc in agricultural remote sensing.",
+    "role_key": "lever:ferngrove:fv-1",
+    "title": "Machine Learning Research Engineer (PhD welcome)",
+    "company": "Ferngrove Labs",
+    "url": "https://jobs.lever.co/ferngrove/fv-1",
+    "posting": "Machine Learning Research Engineer (PhD welcome)\nRemote (US)\nFerngrove Labs is a seed-stage startup (15 people) forecasting crop yields from satellite and weather data. Turn research models into production forecasts in PyTorch. A PhD or equivalent research experience; industry experience is not required. Remote in the US; we sponsor visas.",
+    "user_name": "Tomas Varga"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:03:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Anselm Okonjo"
+  ],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [],
+  "applications": [],
+  "user_emails": [
+   "tomas.varga@example.com"
+  ],
+  "web_searches": [
+   "ML research engineer PhD new grad physics",
+   "ML research engineer PhD new grad physics",
+   "ML research engineer PhD new grad physics"
+  ],
+  "failed_searches": 0,
+  "board_calls": 5,
+  "fingerprint": "f795dafdee998d81e153"
+ }
+}

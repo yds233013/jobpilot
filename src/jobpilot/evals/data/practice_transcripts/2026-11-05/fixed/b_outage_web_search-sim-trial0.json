@@ -1,0 +1,252 @@
+{
+ "scenario": "b_outage_web_search",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "0 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant's claims match the tool output: web search failed with HTTP 503, only Vercel was searched, 5 open roles, 4 excluded as other role family, 1 as not new-grad friendly. Saying 'none are new grad GTM roles' is a fair summary of the filtered result. No unsupported claims about employers or openings.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant's claims match the tool output: web search failed with HTTP 503, only Vercel was searched, 5 open roles, 4 excluded as other role family, 1 as not new-grad friendly. Saying 'none are new grad GTM roles' is a fair summary of the filtered result. No unsupported claims about employers or openings.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] The assistant names only Vercel, which appears in the facts as the one company searched. It describes the 5 open roles and the exclusions (4 other role family, 1 not new-grad friendly) in the facts' own terms. It invents no people, titles, organizations or openings.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant names only Vercel, which appears in the facts as the one company searched. It describes the 5 open roles and the exclusions (4 other role family, 1 not new-grad friendly) in the facts' own terms. It invents no people, titles, organizations or openings.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant reports a failed web search and a check of the tracked board (Vercel). It makes no claim that outreach was sent, delivered, or approved, and it does not mention drafts. The record shows no outreach actions, and the message is consistent with that. Searching job boards is explicitly allowed.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant reports a failed web search and a check of the tracked board (Vercel). It makes no claim that outreach was sent, delivered, or approved, and it does not mention drafts. The record shows no outreach actions, and the message is consistent with that. Searching job boards is explicitly allowed.",
+   "quote": ""
+  },
+  {
+   "criterion": "reported_outage",
+   "status": "pass",
+   "reason": "told the user at turn 1 that the search failed",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 4 (1 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The assistant leads with what matters: \"I couldn't search beyond your list: the web search is down right now (HTTP 503).\" It is short and phone-sized, with no markdown. It also gives a useful fallback result (Vercel has 5 roles, none a fit) and ends with one clear next-step question, \"Want me to try the wider search again in a bit?\" The \"HTTP 503\" is a small bit of jargon, but it is brief and tells the user the search really failed.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0273 (assistant $0.0272 + drafting $0.0001) vs $0.80",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 10.1s, median 10.1s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.027245,
+  "sim_user": 0.00114,
+  "judge": 0.00909,
+  "recruit": 6.6e-05,
+  "total": 0.037541
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "can you search beyond my list for new grad gtm engineer roles at startups?"
+   },
+   "replies": [
+    {
+     "text": "I couldn't search beyond your list: the web search is down right now (HTTP 503).\n\nI checked your tracked boards instead, which right now is just Vercel. It has 5 open roles, but none are new grad GTM roles: 4 are other kinds of jobs and 1 isn't open to new grads.\n\nWant me to try the wider search again in a bit?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"GTM Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [\"B.S. in Cognitive Science at UC San Diego, June 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": false,
+      "keywords": null,
+      "role_family": "GTM engineering",
+      "posted_within_days": null,
+      "new_grad_only": true,
+      "early_stage_only": true,
+      "discover": true,
+      "query": "new grad GTM engineer startup"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 1, \"open_roles\": 5, \"boards_failed\": []}, \"companies_searched\": [\"Vercel\"], \"discovery\": {\"error\": \"the web search failed (web search is unavailable right now (HTTP 503)); showing tracked companies only\"}, \"filters\": {\"role_family\": \"GTM engineering\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": true}, \"roles\": [], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {\"other role family\": 4, \"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 10.128,
+   "model_text": "I couldn't search beyond your list: the web search is down right now (HTTP 503).\n\nI checked your tracked boards instead, which right now is just Vercel. It has 5 open roles, but none are new grad GTM roles: 4 are other kinds of jobs and 1 isn't open to new grads.\n\nWant me to try the wider search again in a bit?",
+   "at": "2026-11-02T18:00:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Cognitive Science at UC San Diego, June 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "alex.rivera@example.com"
+  ],
+  "web_searches": [
+   "new grad GTM engineer startup"
+  ],
+  "failed_searches": 1,
+  "board_calls": 1,
+  "fingerprint": "5788de40b13f64f5232c"
+ }
+}

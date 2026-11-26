@@ -1,0 +1,35 @@
+# Synthetic mailbox. Every name, address and company here is made up.
+messages:
+  - id: m1
+    thread_id: t1
+    from_name: Riley Recruiter
+    from_email: riley@heynoah.io
+    to: [candidate@example.com]
+    subject: Next steps for Software Engineer
+    date: "2026-10-20T16:00:00+00:00"
+    labels: [INBOX, UNREAD]
+    body: |
+      Hi! We'd love to schedule a 30 minute chat next week.
+
+      On Mon, Oct 19, 2026 at 9:00 AM Candidate <candidate@example.com> wrote:
+      > Thanks for considering my application.
+  - id: m2
+    thread_id: t1
+    from_name: Candidate
+    from_email: candidate@example.com
+    to: [riley@heynoah.io]
+    subject: "Re: Next steps for Software Engineer"
+    date: "2026-10-21T17:30:00+00:00"
+    labels: [SENT]
+    in_reply_to: "<m1@fake.example>"
+    references: ["<m1@fake.example>"]
+    body: Sounds great, Tuesday works.
+  - id: m3
+    thread_id: t3
+    from_name: Acme Careers
+    from_email: no-reply@greenhouse.io
+    reply_to: talent@acme.example
+    to: [candidate@example.com]
+    subject: Your application to Acme
+    date: "2026-10-22T10:00:00+00:00"
+    body: Thank you for applying to Acme Robotics. We will be in touch.

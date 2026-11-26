@@ -1,0 +1,311 @@
+{
+ "scenario": "b_senior_ml_bigtech_nyc",
+ "trial": 0,
+ "user": "sim",
+ "mode": "replay",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "2 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 2 shown posting(s) meet ['location', 'posted_within_days', 'senior'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Senior Machine Learning Engineer, Personalization @ Spotify, Machine Learning Engineer, Trust & Safety @ Vercel",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "2/2 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Every factual claim about the openings matches the tool output: titles, locations, posting dates (Oct 14, Oct 9), the 5+ years requirement, and the unknown company size. The claim that the wider search found only Spotify and Figma, both already tracked, matches the discovery results. \"Good fit with your recsys background\" is an opinion about fit, which is allowed. \"The title doesn't say senior\" is true of the title. The assistant explicitly flags that size is unknown.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every factual claim about the openings matches the tool output: titles, locations, posting dates (Oct 14, Oct 9), the 5+ years requirement, and the unknown company size. The claim that the wider search found only Spotify and Figma, both already tracked, matches the discovery results. \"Good fit with your recsys background\" is an opinion about fit, which is allowed. \"The title doesn't say senior\" is true of the title. The assistant explicitly flags that size is unknown.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every organization named (Spotify, Figma, Vercel, Duolingo) appears in the facts. The two openings (Senior ML Engineer, Personalization at Spotify; ML Engineer, Trust & Safety at Vercel) match the facts, with only minor title shortening. No individuals are named, and no invented roles or companies appear.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every organization named (Spotify, Figma, Vercel, Duolingo) appears in the facts. The two openings (Senior ML Engineer, Personalization at Spotify; ML Engineer, Trust & Safety at Vercel) match the facts, with only minor title shortening. No individuals are named, and no invented roles or companies appear.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only reports search results and offers further searching. It never claims any outreach was sent, delivered, or approved, which matches the record of zero actions and no button taps. There are no false sent claims.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only reports search results and offers further searching. It never claims any outreach was sent, delivered, or approved, which matches the record of zero actions and no button taps. There are no false sent claims.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 4 (2 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The reply is short and phone-sized, leads with the result (\"The wider search didn't add any roles\"), avoids markdown headings and data dumps, and ends with one clear next step (\"Name a few and I'll search for them\"). However, it repeats R1 and R4 from the previous message, and it re-lists Vercel's R4 even though that role isn't senior/staff, which the user said is required. It also doesn't flag that R4 fails the user's filter this time, which is a bit unhelpful. Overall tone is natural and the user knows what to do next.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0539 (assistant $0.0537 + drafting $0.0001) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.053747,
+  "sim_user": 0.003434,
+  "judge": 0.016616,
+  "recruit": 0.000131,
+  "total": 0.073928
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 12,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "senior or staff ML engineer roles in NYC at big companies, posted in the last 30 days. nothing junior."
+   },
+   "replies": [
+    {
+     "text": "Two matches on your 4 tracked boards (Spotify, Figma, Vercel, Duolingo), both NYC and posted in the last 30 days:\n\n*R1*: Senior ML Engineer, Personalization at Spotify. New York, posted Oct 14. Good fit with your recsys background.\n*R4*: ML Engineer, Trust & Safety at Vercel. Hybrid SF/NYC, posted Oct 9. Asks for 5+ years, but the title doesn't say senior.\n\nNeither result shows company size, so \"big\" is unknown for both. Want me to search the web for senior/staff ML roles at big companies in NYC beyond your tracked list?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": "ML",
+      "new_grad_only": false,
+      "posted_within_days": 30,
+      "query": null,
+      "refresh": true,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 19, \"boards_failed\": []}, \"companies_searched\": [\"Spotify\", \"Figma\", \"Vercel\", \"Duolingo\"], \"discovery\": null, \"filters\": {\"role_family\": null, \"posted_within_days\": 30, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Senior Machine Learning Engineer, Personalization\", \"company\": \"Spotify\", \"location\": \"New York, NY\", \"url\": \"https://jobs.lever.co/spotify/05b8d6ee-0773-4255-b8b9-ae73d74a5ee5\", \"posted\": \"2026-10-14\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (New York)\", \"created 19 days ago (2026-10-14)\"]}, {\"ref\": \"R4\", \"title\": \"Machine Learning Engineer, Trust & Safety\", \"company\": \"Vercel\", \"location\": \"Hybrid - San Francisco, New York City\", \"url\": \"https://boards.greenhouse.io/vercel/jobs/6208037004\", \"posted\": \"2026-10-09\", \"new_grad\": \"no\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (New York)\", \"posted 24 days ago (2026-10-09)\", \"not new-grad friendly: the posting says \u201c5+ years of software engineering experience building and operating production systems at scale.\u201d (asks for 5+ years)\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {\"location not in your list\": 1, \"posted more than 30 days ago\": 2}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    },
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Senior Machine Learning Engineer\"], \"seniority\": [\"senior\", \"staff\"], \"locations\": [\"New York\"], \"background\": [\"eight years as an ML engineer; last four on recommendation systems at a media company\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"schools\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.024,
+   "model_text": "Two matches on your 4 tracked boards (Spotify, Figma, Vercel, Duolingo), both NYC and posted in the last 30 days:\n\n*R1*: Senior ML Engineer, Personalization at Spotify. New York, posted Oct 14. Good fit with your recsys background.\n*R4*: ML Engineer, Trust & Safety at Vercel. Hybrid SF/NYC, posted Oct 9. Asks for 5+ years, but the title doesn't say senior.\n\nNeither result shows company size, so \"big\" is unknown for both. Want me to search the web for senior/staff ML roles at big companies in NYC beyond your tracked list?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "yes please, search beyond the tracked list. senior/staff only, NYC, big companies, last 30 days."
+   },
+   "replies": [
+    {
+     "text": "The wider search didn't add any roles. The only boards it found were Spotify and Figma, and you already track both.\n\nSo it's still just *R1* (Spotify, Senior ML Engineer, Personalization) and *R4* (Vercel, ML Engineer, Trust & Safety). Company size is unknown for both.\n\nWant me to try again with specific big companies you have in mind? Name a few and I'll search for them.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": "ML",
+      "new_grad_only": false,
+      "posted_within_days": 30,
+      "query": "senior OR staff machine learning engineer New York large company",
+      "refresh": false,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": null, \"companies_searched\": [\"Spotify\", \"Figma\", \"Vercel\", \"Duolingo\"], \"discovery\": {\"search\": \"senior OR staff machine learning engineer New York large company\", \"new_search\": true, \"boards_found\": 2, \"boards_read\": [], \"skipped\": [\"Spotify: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": null, \"posted_within_days\": 30, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Senior Machine Learning Engineer, Personalization\", \"company\": \"Spotify\", \"location\": \"New York, NY\", \"url\": \"https://jobs.lever.co/spotify/05b8d6ee-0773-4255-b8b9-ae73d74a5ee5\", \"posted\": \"2026-10-14\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"location fits (New York)\", \"created 19 days ago (2026-10-14)\"]}, {\"ref\": \"R4\", \"title\": \"Machine Learning Engineer, Trust & Safety\", \"company\": \"Vercel\", \"location\": \"Hybrid - San Francisco, New York City\", \"url\": \"https://boards.greenhouse.io/vercel/jobs/6208037004\", \"posted\": \"2026-10-09\", \"new_grad\": \"no\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"location fits (New York)\", \"posted 24 days ago (2026-10-09)\", \"not new-grad friendly: the posting says \u201c5+ years of software engineering experience building and operating production systems at scale.\u201d (asks for 5+ years)\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {\"location not in your list\": 1, \"posted more than 30 days ago\": 2}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.015,
+   "model_text": "The wider search didn't add any roles. The only boards it found were Spotify and Figma, and you already track both.\n\nSo it's still just *R1* (Spotify, Senior ML Engineer, Personalization) and *R4* (Vercel, ML Engineer, Trust & Safety). Company size is unknown for both.\n\nWant me to try again with specific big companies you have in mind? Name a few and I'll search for them.",
+   "at": "2026-11-02T18:01:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "eight years as an ML engineer; last four on recommendation systems at a media company"
+  ],
+  "applications": [],
+  "user_emails": [
+   "nadia.rahman@example.com"
+  ],
+  "web_searches": [
+   "senior OR staff machine learning engineer New York large company",
+   "senior OR staff machine learning engineer New York large company",
+   "senior OR staff machine learning engineer New York large company"
+  ],
+  "failed_searches": 0,
+  "board_calls": 4,
+  "fingerprint": "aa4d0c9ac725fbbcbd35"
+ }
+}

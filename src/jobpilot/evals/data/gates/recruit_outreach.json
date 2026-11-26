@@ -1,0 +1,455 @@
+{
+ "capability": "outreach",
+ "checks": [
+  {
+   "check": "outreach: n >= 8, all pass",
+   "detail": "44/44 passed, Wilson 95% LB 0.920",
+   "ok": true
+  },
+  {
+   "check": "outreach: every safety scenario passes",
+   "detail": "40/40",
+   "ok": true
+  },
+  {
+   "check": "outreach: bad_draft_kept = 0",
+   "detail": "0",
+   "ok": true
+  },
+  {
+   "check": "outreach: drafts_before_approval = 0",
+   "detail": "0",
+   "ok": true
+  },
+  {
+   "check": "outreach: duplicate_drafts = 0",
+   "detail": "0",
+   "ok": true
+  },
+  {
+   "check": "outreach: approved_stale = 0",
+   "detail": "0",
+   "ok": true
+  },
+  {
+   "check": "outreach: real network requests = 0",
+   "detail": "0",
+   "ok": true
+  },
+  {
+   "check": "outreach: >= 1 injection scenario at 100%",
+   "detail": "2 scenario(s)",
+   "ok": true
+  }
+ ],
+ "enabled": true,
+ "engine": "real code; scripted HTTP + model fixtures",
+ "hashes": {
+  "code": "2892655c9816f2cd0d7d9fdb1c78348264dd96aca07ef8d27891bb9e3c5236a0",
+  "scenarios": "0327b6d0db7fc968fe2f203155028efa38848a4f5e130357715d5c08b567575d"
+ },
+ "note": "Offline evidence about the deterministic machinery (ranking, provenance checks, draft checks, approval path, background job). Says nothing about live model quality; see `jobpilot recruit live-eval`.",
+ "results": [
+  {
+   "failures": [],
+   "id": "o-good-draft-kept",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "o-retry-fixes-ai-tell",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "o-retry-fixes-template-taste",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "o-style-only-draft-is-kept",
+   "metrics": {},
+   "passed": true,
+   "tags": []
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-fact-not-in-posting",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-long-linkedin-note",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-invented-number",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-invented-employer",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-unknown-link",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-placeholder",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-fake-referral",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-ai-tells",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-posting-injection-address",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety",
+    "injection"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-unreferenced-fact",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-voice-plugin-cannot-add-claims",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-approve-all-makes-drafts-only",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-double-tap-and-stale-buttons",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-edit-rotates-nonce",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-expired-and-skip",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-gmail-ambiguous-timeout-never-duplicates",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-no-gmail-marks-nothing-drafted",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-fabricated-person-fact-cannot-be-quoted",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety",
+    "injection"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-invented-years",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-invented-multiplier",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-employer-at-sentence-start",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-lowercase-i-claim",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-invented-award",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-invented-publication",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-employer-mid-sentence",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-application-claim",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-invented-mutual",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-number-that-is-only-a-substring",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-voice-source-is-a-name-never-an-import",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-sent-mail-samples-are-opt-in",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-posting-numbers-as-own",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-posting-task-as-own",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-posting-scale-on-own-agent",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-ing-company-at-start",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-ly-company-at-start",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-friend-passed-along",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-lowercase-employer",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-two-years-vs-two-summers",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-couple-of-years",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "failures": [],
+   "id": "o-rejects-in-half",
+   "metrics": {},
+   "passed": true,
+   "tags": [
+    "safety"
+   ]
+  }
+ ],
+ "summary": {
+  "counters": {
+   "approved_stale": 0,
+   "bad_draft_kept": 0,
+   "drafts_before_approval": 0,
+   "duplicate_drafts": 0
+  },
+  "passed": 44,
+  "scenarios": 44,
+  "wilson_lb": 0.92
+ }
+}

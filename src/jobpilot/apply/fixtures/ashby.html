@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Shaped like a jobs.ashbyhq.com application (client-rendered; fictional company, test fixture). -->
+<html><head><meta charset="utf-8"><title>Machine Learning Engineer @ Example Labs</title>
+<style>body{font-family:sans-serif;max-width:760px;margin:20px auto}._fieldEntry_x{margin:14px 0}._label_x{display:block;font-weight:600}
+input:not([type=file]):not([type=radio]):not([type=checkbox]),textarea{width:100%;padding:6px}</style></head>
+<body><div id="root"><p>Loading...</p></div>
+<script>
+setTimeout(function () {
+  document.getElementById('root').innerHTML = `
+  <div class="ashby-job-posting-heading"><h1>Machine Learning Engineer</h1></div>
+  <div class="ashby-application-form-container">
+  <form class="_form_x">
+   <div class="_fieldEntry_x"><label class="_label_x _required_x" for="_systemfield_name">Name</label>
+     <input id="_systemfield_name" name="_systemfield_name" type="text" placeholder="Type here..." required></div>
+   <div class="_fieldEntry_x"><label class="_label_x _required_x" for="_systemfield_email">Email</label>
+     <input id="_systemfield_email" name="_systemfield_email" type="email" placeholder="hello@example.com..." required></div>
+   <div class="_fieldEntry_x"><label class="_label_x" for="5b8e1c2a-1111-4c3d-9e8f-000000000001">Phone Number</label>
+     <input id="5b8e1c2a-1111-4c3d-9e8f-000000000001" name="5b8e1c2a-1111-4c3d-9e8f-000000000001" type="tel" placeholder="Type here..."></div>
+   <div class="_fieldEntry_x"><label class="_label_x _required_x" for="_systemfield_resume">Resume</label>
+     <div class="_container_x"><button type="button" class="_button_x">Upload File</button>
+     <input id="_systemfield_resume" name="_systemfield_resume" type="file" style="display:none"></div></div>
+   <div class="_fieldEntry_x"><label class="_label_x" for="_systemfield_location">Location</label>
+     <input id="_systemfield_location" name="_systemfield_location" role="combobox" aria-autocomplete="list" placeholder="Start typing..."></div>
+   <div class="_fieldEntry_x"><label class="_label_x" for="5b8e1c2a-1111-4c3d-9e8f-000000000002">LinkedIn Profile</label>
+     <input id="5b8e1c2a-1111-4c3d-9e8f-000000000002" name="5b8e1c2a-1111-4c3d-9e8f-000000000002" type="text" placeholder="Type here..."></div>
+   <div class="_fieldEntry_x"><label class="_label_x" for="5b8e1c2a-1111-4c3d-9e8f-000000000003">GitHub Profile</label>
+     <input id="5b8e1c2a-1111-4c3d-9e8f-000000000003" name="5b8e1c2a-1111-4c3d-9e8f-000000000003" type="text"></div>
+   <div class="_fieldEntry_x"><label class="_label_x" for="5b8e1c2a-1111-4c3d-9e8f-000000000004">Where did you go to school?</label>
+     <input id="5b8e1c2a-1111-4c3d-9e8f-000000000004" name="5b8e1c2a-1111-4c3d-9e8f-000000000004" type="text"></div>
+   <div class="_fieldEntry_x"><label class="_label_x _required_x" for="5b8e1c2a-1111-4c3d-9e8f-000000000005">Why are you interested in Example Labs?</label>
+     <textarea id="5b8e1c2a-1111-4c3d-9e8f-000000000005" name="5b8e1c2a-1111-4c3d-9e8f-000000000005" required></textarea></div>
+   <div class="_fieldEntry_x"><label class="_label_x" for="5b8e1c2a-1111-4c3d-9e8f-000000000006">Describe a model you shipped to production (2-3 sentences)</label>
+     <input id="5b8e1c2a-1111-4c3d-9e8f-000000000006" name="5b8e1c2a-1111-4c3d-9e8f-000000000006" type="text"></div>
+   <div class="_fieldEntry_x"><label class="_label_x _required_x">Do you now or will you in the future require visa sponsorship?</label>
+     <div class="_yesno_x"><button type="button">Yes</button><button type="button">No</button>
+     <input type="checkbox" name="5b8e1c2a-1111-4c3d-9e8f-000000000007" style="display:none"></div></div>
+   <fieldset class="_fieldEntry_x"><legend class="_label_x">Gender</legend>
+     <label><input type="radio" name="eeo_gender" value="female"> Female</label>
+     <label><input type="radio" name="eeo_gender" value="male"> Male</label>
+     <label><input type="radio" name="eeo_gender" value="decline"> Decline to self-identify</label></fieldset>
+   <div class="_fieldEntry_x"><label><input type="checkbox" name="5b8e1c2a-1111-4c3d-9e8f-000000000008"> I consent to Example Labs storing my application data.</label></div>
+   <button type="submit" class="ashby-application-form-submit-button _button_x">Submit Application</button>
+  </form></div>`;
+  document.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    window.__fixtureSubmitted = 'submit-event';
+    fetch('/api/non-user-graphql?op=ApiSubmitSingleApplicationFormAction', {method: 'POST',
+      headers: {'content-type': 'application/json'}, body: JSON.stringify({operationName: 'ApiSubmitSingleApplicationFormAction'})});
+  });
+}, 400);
+</script>
+</body></html>

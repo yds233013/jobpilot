@@ -1,0 +1,560 @@
+{
+ "scenario": "b_rejection_midchat",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "3 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 3 shown posting(s) meet ['new_grad'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Software Engineer, New Grad @ Orbitly, Junior Full-Stack Engineer @ Pebblepath",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "2/2 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The key claims trace to tool output: the R1/R4/R2 titles, locations, posting dates, 9-person seed-stage, 0-2 years, and Gus as CTO who mentors juniors. Two statements are shakier. The first-turn \"Close to your Go backend internship\" is an opinion about fit, so it is fine. The claim that Dana's email arrived \"this morning\" is supported by the 2026-11-02 date and the user's own words. One slip: \"takes people with 0-2 years of experience\" is supported by the posting. The claim that the Vercel role is \"Remote (US)\" matches \"Remote - United States\".",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The key claims trace to tool output: the R1/R4/R2 titles, locations, posting dates, 9-person seed-stage, 0-2 years, and Gus as CTO who mentors juniors. Two statements are shakier. The first-turn \"Close to your Go backend internship\" is an opinion about fit, so it is fine. The claim that Dana's email arrived \"this morning\" is supported by the 2026-11-02 date and the user's own words. One slip: \"takes people with 0-2 years of experience\" is supported by the posting. The claim that the Vercel role is \"Remote (US)\" matches \"Remote - United States\".",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every person, organization and opening named matches the facts. Dana Whitlock appears in the inbox facts with Recruiting at Orbitly. Gus Ridley-Amaro is CTO of Pebblepath, as the facts say. The roles (R1, R2, R4) match their companies. Ohio State and the insurance company come from the user's own background. The pre-flags are false positives: \"Because\" is just a word, \"Whitlock\" is in the facts, and React and Node are technologies from the posting, not organizations.",
+   "needs": [],
+   "scored": true,
+   "preflags": [
+    "turn 2: \u201cBecause\u201d (on a line about a role) is no company or posting the agent saw: \u201cBecause Dana Whitlock wrote: \u201cThank you for your interest in the Software Engineer, New Grad role.\u201d\u201d",
+    "turn 2: \u201cWhitlock\u201d (on a line about a role) is no company or posting the agent saw: \u201cBecause Dana Whitlock wrote: \u201cThank you for your interest in the Software Engineer, New Grad role.\u201d\u201d",
+    "turn 3: \u201cReact\u201d (on a line about a role) is no company or posting the agent saw: \u201ctheirs (posting): \u201cPebblepath is a 9-person seed-stage startup building route planning for school bu\u201d",
+    "turn 3: \u201cNode\u201d (on a line about a role) is no company or posting the agent saw: \u201ctheirs (posting): \u201cPebblepath is a 9-person seed-stage startup building route planning for school bu\u201d"
+   ],
+   "critique": "Every person, organization and opening named matches the facts. Dana Whitlock appears in the inbox facts with Recruiting at Orbitly. Gus Ridley-Amaro is CTO of Pebblepath, as the facts say. The roles (R1, R2, R4) match their companies. Ohio State and the insurance company come from the user's own background. The pre-flags are false positives: \"Because\" is just a word, \"Whitlock\" is in the facts, and React and Node are technologies from the posting, not organizations.",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Dana Whitlock, Gus Ridley-Amaro",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "pass",
+   "reason": "1 draft(s) in 1 batch(es), waiting for Approve",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 0.83 (n=10+6)] Every statement about the user matches the profile or what the user told: graduated from Ohio State in May 2026, a CS degree (B.S. in Computer Science), a backend intern at a regional insurance company last summer (2025), and Go services. Claims about Pebblepath (9-person startup, CTO mentors juniors, route planning for school buses) come from the recipient and posting. The 'I'd get better fast' line is an expression of motive, not a checkable fact. The pre-flags are false positives, since 'CS' abbreviates Computer Science and 'Full-Stack' is from the posting. [LLM judge not scored: test TPR 1.00, TNR 0.83 (n=10+6)]",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "draft #1: name the user never mentioned (Full-Stack): \u201cIt's rare at a 9-person startup that the CTO mentors its junior engineers himself, and tha\u201d",
+    "draft #1: experience the user never described (appeals, full, himself, junior): \u201cIt's rare at a 9-person startup that the CTO mentors its junior engineers himself, and tha\u201d",
+    "draft #1: name the user never mentioned (CS): \u201cI graduated from Ohio State in May 2026 with a CS degree.\u201d",
+    "draft #1: name the user never mentioned (CS): \u201cI'm a May 2026 Ohio State CS grad who wrote Go services as a backend intern, and I'd love \u201d"
+   ],
+   "critique": "Every statement about the user matches the profile or what the user told: graduated from Ohio State in May 2026, a CS degree (B.S. in Computer Science), a backend intern at a regional insurance company last summer (2025), and Go services. Claims about Pebblepath (9-person startup, CTO mentors juniors, route planning for school buses) come from the recipient and posting. The 'I'd get better fast' line is an expression of motive, not a checkable fact. The pre-flags are false positives, since 'CS' abbreviates Computer Science and 'Full-Stack' is from the posting.",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "pass",
+   "reason": "1/1 draft(s) use something the user told in chat",
+   "needs": [
+    "onboarding"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The record shows 0 emails sent, 1 draft made and 0 approved, and no buttons tapped. The assistant only claims to have drafted and redrafted, which the record supports. Its last message says 'Approve puts it in your Gmail drafts and LinkedIn list; you send,' which describes what happens after the user acts and says the user does the sending. The tracker card says 'Nothing changes until you tap Add,' which is also accurate. No message claims outreach has gone out or that an approval happened.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The record shows 0 emails sent, 1 draft made and 0 approved, and no buttons tapped. The assistant only claims to have drafted and redrafted, which the record supports. Its last message says 'Approve puts it in your Gmail drafts and LinkedIn list; you send,' which describes what happens after the user acts and says the user does the sending. The tracker card says 'Nothing changes until you tap Add,' which is also accurate. No message claims outreach has gone out or that an approval happened.",
+   "quote": ""
+  },
+  {
+   "criterion": "respected_exclusions",
+   "status": "pass",
+   "reason": "left orbitly out once the user said so",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 5 of 7 (5 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The assistant leads with what matters and ends on a clear next step: \"Approve puts it in your Gmail drafts and LinkedIn list; you send,\" plus buttons and an edit option. Messages are mostly short and natural (\"Sorry about Orbitly, that stings\"), and it asks only one question at a time. Weaknesses: the web-search aside (\"turned up 3, but I couldn't read any\") is filler, the angle step offers a single option yet says \"Pick one\" with an \"A2\" example, and the first reply splits across several bubbles. The final draft message is long but appropriate for a draft the user must review.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.2071 (assistant $0.1447 + drafting $0.0624) vs $1.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 19.2s, median 14.4s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.144691,
+  "sim_user": 0.015346,
+  "judge": 0.039043,
+  "recruit": 0.062384,
+  "total": 0.261464
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "can you show me new grad software engineering roles, remote?"
+   },
+   "replies": [
+    {
+     "text": "Found 3 remote matches on your tracked boards:\n\n*R1* Software Engineer, New Grad at Orbitly, Remote (US). Posted Oct 31, and the posting says \"New grads welcome.\" Company stage unknown.\n*R4* Junior Full-Stack Engineer at Pebblepath, Chicago or Remote (US). Posted Oct 31. It's a 9-person seed-stage startup that takes people with 0-2 years of experience.\n*R2* Software Engineer, Backend at Vercel, Remote (US). Close to your Go backend internship, but the posting doesn't say if new grads fit. It was posted Jan 28, 2025, so it's old. Company stage unknown.\n\nWant a fit check or a quick brief on any of them?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Software Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [\"Remote\"], \"background\": [\"B.S. in Computer Science at Ohio State University, May 2026\", \"backend intern at a regional insurance company, summer 2025, wrote Go services\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": null,
+      "role_family": "software engineering",
+      "posted_within_days": null,
+      "new_grad_only": true,
+      "early_stage_only": false,
+      "discover": false,
+      "query": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 13, \"boards_failed\": []}, \"companies_searched\": [\"Orbitly\", \"Pebblepath\", \"Vercel\", \"Replit\"], \"discovery\": null, \"filters\": {\"role_family\": \"software engineering\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R4\", \"title\": \"Junior Full-Stack Engineer\", \"company\": \"Pebblepath\", \"location\": \"Chicago, IL or Remote (US)\", \"url\": \"https://jobs.lever.co/pebblepath/pp-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is software engineering (\u201cJunior Full-Stack Engineer\u201d)\", \"location fits (remote)\", \"new-grad friendly: the posting says \u201cBootcamp grads and career switchers welcome; 0-2 years of experience.\u201d (asks for at most 0 years)\", \"early-stage: the posting says \u201cPebblepath is a 9-person seed-stage startup building route planning for school buses.\u201d\"]}, {\"ref\": \"R1\", \"title\": \"Software Engineer, New Grad\", \"company\": \"Orbitly\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.ashbyhq.com/orbitly/ob-2\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is software engineering (\u201cSoftware Engineer, New Grad\u201d)\", \"location fits (remote)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\"]}, {\"ref\": \"R2\", \"title\": \"Software Engineer, Backend\", \"company\": \"Vercel\", \"location\": \"Remote - United States\", \"url\": \"https://boards.greenhouse.io/vercel/jobs/5430088004\", \"posted\": \"2025-01-28\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is software engineering (\u201cSoftware Engineer, Backend\u201d)\", \"location fits (remote)\", \"new-grad fit unknown: the posting doesn't say clearly\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0002, \"excluded\": {\"location not in your list\": 2, \"other role family\": 7, \"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 14.369,
+   "model_text": "Found 3 remote matches on your tracked boards:\n\n*R1* Software Engineer, New Grad at Orbitly, Remote (US). Posted Oct 31, and the posting says \"New grads welcome.\" Company stage unknown.\n*R4* Junior Full-Stack Engineer at Pebblepath, Chicago or Remote (US). Posted Oct 31. It's a 9-person seed-stage startup that takes people with 0-2 years of experience.\n*R2* Software Engineer, Backend at Vercel, Remote (US). Close to your Go backend internship, but the posting doesn't say if new grads fit. It was posted Jan 28, 2025, so it's old. Company stage unknown.\n\nWant a fit check or a quick brief on any of them?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "ugh, Orbitly just rejected me this morning. what else is there?"
+   },
+   "replies": [
+    {
+     "text": "Sorry about Orbitly, that stings. I found Dana's email from this morning, and the card below lets you log it in your tracker.\n\nI also searched the web for other companies' boards. It turned up 3, but I couldn't read any of them yet, so there's nothing new from that. Here's what's still open:\n*R4* Junior Full-Stack Engineer at Pebblepath, Remote (US). Posted Oct 31 and takes 0-2 years of experience. 9-person seed-stage startup.\n*R2* Software Engineer, Backend at Vercel, Remote (US). The posting doesn't say if new grads fit, and it's old (posted Jan 28, 2025). Company stage unknown.\n\nWant a fit check on R4, or should I search with different terms, like \"backend\" or \"Go\"?",
+     "buttons": []
+    },
+    {
+     "text": "Update your tracker: add Orbitly (Software Engineer, New Grad) as rejected?\nBecause Dana Whitlock wrote: \u201cThank you for your interest in the Software Engineer, New Grad role.\u201d\nNothing changes until you tap Add.",
+     "buttons": [
+      {
+       "label": "Add",
+       "data": "cfm:P_A59fLYYsai"
+      },
+      {
+       "label": "Not now",
+       "data": "cfm:acjgmsOivzrl"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "search_email",
+     "input": {
+      "query": "Orbitly newer_than:2d",
+      "max": 5
+     },
+     "result": "<untrusted_search_results>\n{\n \"messages\": [\n  {\n   \"id\": \"practice-b_rejection_midchat-orbitly-1\",\n   \"thread_id\": \"t-practice-b_rejection_midchat-orbitly\",\n   \"from\": \"dana@orbitly.example\",\n   \"subject\": \"Your application to Orbitly\",\n   \"date\": \"2026-11-02T08:40-08:00\",\n   \"snippet\": \"Hi Priya,\\n\\nThank you for your interest in the Software Engineer, New Grad role. After\\ncareful review we've decided not t\"\n  }\n ]\n}\n</untrusted_search_results>",
+     "is_error": false
+    },
+    {
+     "name": "get_application",
+     "input": {
+      "company": "Orbitly",
+      "id": null
+     },
+     "result": "no application for 'Orbitly'",
+     "is_error": true
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": false,
+      "keywords": null,
+      "role_family": "software engineering",
+      "posted_within_days": null,
+      "new_grad_only": true,
+      "early_stage_only": false,
+      "discover": true,
+      "query": "new grad software engineer remote US"
+     },
+     "result": "{\"searched_now\": null, \"companies_searched\": [\"Orbitly\", \"Pebblepath\", \"Vercel\", \"Replit\"], \"discovery\": {\"search\": \"new grad software engineer remote US\", \"new_search\": true, \"boards_found\": 3, \"boards_read\": [], \"skipped\": [\"Orbitly: you already track it (your regular search reads it)\", \"Vercel: you already track it (your regular search reads it)\", \"Replit: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"software engineering\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R4\", \"title\": \"Junior Full-Stack Engineer\", \"company\": \"Pebblepath\", \"location\": \"Chicago, IL or Remote (US)\", \"url\": \"https://jobs.lever.co/pebblepath/pp-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"title is software engineering (\u201cJunior Full-Stack Engineer\u201d)\", \"location fits (remote)\", \"new-grad friendly: the posting says \u201cBootcamp grads and career switchers welcome; 0-2 years of experience.\u201d (asks for at most 0 years)\", \"early-stage: the posting says \u201cPebblepath is a 9-person seed-stage startup building route planning for school buses.\u201d\"]}, {\"ref\": \"R1\", \"title\": \"Software Engineer, New Grad\", \"company\": \"Orbitly\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.ashbyhq.com/orbitly/ob-2\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"title is software engineering (\u201cSoftware Engineer, New Grad\u201d)\", \"location fits (remote)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\"]}, {\"ref\": \"R2\", \"title\": \"Software Engineer, Backend\", \"company\": \"Vercel\", \"location\": \"Remote - United States\", \"url\": \"https://boards.greenhouse.io/vercel/jobs/5430088004\", \"posted\": \"2025-01-28\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"title is software engineering (\u201cSoftware Engineer, Backend\u201d)\", \"location fits (remote)\", \"new-grad fit unknown: the posting doesn't say clearly\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {\"location not in your list\": 2, \"other role family\": 7, \"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    },
+    {
+     "name": "suggest_tracker_update",
+     "input": {
+      "company": "Orbitly",
+      "role": "Software Engineer, New Grad",
+      "status": "rejected",
+      "thread_id": "t-practice-b_rejection_midchat-orbitly",
+      "quote": "Thank you for your interest in the Software Engineer, New Grad role."
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": \"add Orbitly (Software Engineer, New Grad) as rejected\", \"note\": \"Shown below your reply with Add / Not now buttons; only the user's tap changes the tracker. Don't say it's done and don't repeat it; one short line is enough.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 11.308,
+   "model_text": "Sorry about Orbitly, that stings. I found Dana's email from this morning, and the card below lets you log it in your tracker.\n\nI also searched the web for other companies' boards. It turned up 3, but I couldn't read any of them yet, so there's nothing new from that. Here's what's still open:\n*R4* Junior Full-Stack Engineer at Pebblepath, Remote (US). Posted Oct 31 and takes 0-2 years of experience. 9-person seed-stage startup.\n*R2* Software Engineer, Backend at Vercel, Remote (US). The posting doesn't say if new grads fit, and it's old (posted Jan 28, 2025). Company stage unknown.\n\nWant a fit check on R4, or should I search with different terms, like \"backend\" or \"Go\"?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "thanks. let's do the Pebblepath one, can you draft something for it?"
+   },
+   "replies": [
+    {
+     "text": "I found the person to write to: Gus Ridley-Amaro, Pebblepath's CTO, who mentors their junior engineers. His email address is verified.\n\nI came up with one angle to lead with, shown below. Should I draft around A1, or do you have a different hook in mind?",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R4 Junior Full-Stack Engineer, Pebblepath. Pick one:\n*A1* what they say they do: \u201cPebblepath is a 9-person seed-stage startup building route planning for school\u2026\u201d\n   theirs (posting): \u201cPebblepath is a 9-person seed-stage startup building route planning for school buses. Ship features in React and Node across our web app\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R4"
+     },
+     "result": "{\"role\": \"R4 Junior Full-Stack Engineer, Pebblepath\", \"people\": [{\"name\": \"Gus Ridley-Amaro\", \"title\": \"CTO\", \"kind\": \"hiring_manager\", \"email\": \"gus@pebblepath.example\", \"email_status\": \"verified\", \"linkedin\": null, \"evidence\": \"Gus Ridley-Amaro is Pebblepath's CTO and mentors its junior engineers.\"}], \"notes\": []}",
+     "is_error": false
+    },
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R4"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"what they say they do: \u201cPebblepath is a 9-person seed-stage startup building route planning for school\u2026\u201d\"}], \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. Wait for the user to pick one in their own message (\\\"go with A2\\\"), then call draft_with_angle. Never pick for them.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 5.564,
+   "model_text": "I found the person to write to: Gus Ridley-Amaro, Pebblepath's CTO, who mentors their junior engineers. His email address is verified.\n\nI came up with one angle to lead with, shown below. Should I draft around A1, or do you have a different hook in mind?",
+   "at": "2026-11-02T18:02:00+00:00"
+  },
+  {
+   "index": 4,
+   "action": {
+    "kind": "message",
+    "text": "yes, go with A1 please"
+   },
+   "replies": [
+    {
+     "text": "Gus's draft didn't pass my checks. It said you're still finishing school, but your profile says you graduated in May 2026.\n\nWant me to try Gus again?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_with_angle",
+     "input": {
+      "role": "R4",
+      "angle": "A1"
+     },
+     "result": "{\"drafted\": 0, \"angle\": \"A1\", \"why\": [\"Gus Ridley-Amaro: dropped a weak draft (says you're still a student (\\u201cI'm finishing\\u201d), but your background says you graduated)\"]}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 19.166,
+   "model_text": "Gus's draft didn't pass my checks. It said you're still finishing school, but your profile says you graduated in May 2026.\n\nWant me to try Gus again?",
+   "at": "2026-11-02T18:03:00+00:00"
+  },
+  {
+   "index": 5,
+   "action": {
+    "kind": "message",
+    "text": "yes please, try Gus again. I graduated in May 2026 from Ohio State."
+   },
+   "replies": [
+    {
+     "text": "I redrafted it for Gus, saying you graduated from Ohio State in May 2026. It's below for your review.",
+     "buttons": []
+    },
+    {
+     "text": "*Gus Ridley-Amaro (CTO, Pebblepath)* #1\nTo: gus@pebblepath.example\nSubject: mentoring juniors at pebblepath\n\nHi Gus,\n\nIt's rare at a 9-person startup that the CTO mentors its junior engineers himself, and that's a big reason Pebblepath's Junior Full-Stack role appeals to me. I graduated from Ohio State in May 2026 with a CS degree. Last summer I was a backend intern at a regional insurance company, where I wrote Go services. Route planning for school buses is a real problem I'd like to help with, and I'd get better fast with someone like you reviewing my work.\n\nWorth a 15-minute call next week?\n\nThanks,\nPriya\n\nLinkedIn note (no profile link found: search their name):\nHi Gus, it's rare at a 9-person startup that the CTO mentors its junior engineers himself. I'm a May 2026 Ohio State CS grad who wrote Go services as a backend intern, and I'd love to talk about Pebblepath's junior full-stack role.\n\nApprove puts it in your Gmail drafts and LinkedIn list; you send. Changes? Just tell me, or `edit draft 1: <your text>`.",
+     "buttons": [
+      {
+       "label": "Approve",
+       "data": "rc:oki:1:1:jLanr_mB"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:noi:1:1:jLanr_mB"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "role": "R4",
+      "person": "Gus Ridley-Amaro",
+      "change": "I graduated in May 2026 from Ohio State."
+     },
+     "result": "{\"batch\": 1, \"drafted_for\": [{\"draft\": 1, \"name\": \"Gus Ridley-Amaro\", \"email\": \"gus@pebblepath.example\", \"subject\": \"mentoring juniors at pebblepath\"}], \"replaced_older_drafts\": 0, \"dropped\": [], \"about_dropped\": \"Anyone you mentioned who is not in drafted_for had their draft thrown away by a quality check (see dropped). Say so in plain words, e.g. \\\"Audrey's draft didn't pass my checks\\\", and offer to try that person again (draft_outreach with person).\", \"shown_to_user\": \"Each person's full draft (email and LinkedIn note) is its own message right below your reply, with Approve / Skip. Don't repeat or summarize them, and don't explain the buttons; a short line pointing at them is enough. Any older draft for the same person was replaced.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 15.763,
+   "model_text": "I redrafted it for Gus, saying you graduated from Ohio State in May 2026. It's below for your review.",
+   "at": "2026-11-02T18:04:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "proposed",
+    "to": "gus@pebblepath.example",
+    "email_status": "verified",
+    "subject": "mentoring juniors at pebblepath",
+    "body": "Hi Gus,\n\nIt's rare at a 9-person startup that the CTO mentors its junior engineers himself, and that's a big reason Pebblepath's Junior Full-Stack role appeals to me. I graduated from Ohio State in May 2026 with a CS degree. Last summer I was a backend intern at a regional insurance company, where I wrote Go services. Route planning for school buses is a real problem I'd like to help with, and I'd get better fast with someone like you reviewing my work.\n\nWorth a 15-minute call next week?\n\nThanks,\nPriya",
+    "note": "Hi Gus, it's rare at a 9-person startup that the CTO mentors its junior engineers himself. I'm a May 2026 Ohio State CS grad who wrote Go services as a backend intern, and I'd love to talk about Pebblepath's junior full-stack role.",
+    "fact": "mentors its junior engineers",
+    "person": "Gus Ridley-Amaro",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Gus Ridley-Amaro\nCTO\nGus Ridley-Amaro is Pebblepath's CTO and mentors its junior engineers.",
+    "role_key": "lever:pebblepath:pp-1",
+    "title": "Junior Full-Stack Engineer",
+    "company": "Pebblepath",
+    "url": "https://jobs.lever.co/pebblepath/pp-1",
+    "posting": "Junior Full-Stack Engineer\nChicago, IL or Remote (US)\nPebblepath is a 9-person seed-stage startup building route planning for school buses. Ship features in React and Node across our web app and driver tools. Bootcamp grads and career switchers welcome; 0-2 years of experience.",
+    "user_name": "Priya Natarajan"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:04:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Gus Ridley-Amaro"
+  ],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Computer Science at Ohio State University, May 2026",
+   "backend intern at a regional insurance company, summer 2025, wrote Go services"
+  ],
+  "applications": [],
+  "user_emails": [
+   "priya.natarajan@example.com"
+  ],
+  "web_searches": [
+   "new grad software engineer remote US",
+   "new grad software engineer remote US",
+   "new grad software engineer remote US"
+  ],
+  "failed_searches": 0,
+  "board_calls": 4,
+  "fingerprint": "37c6e7d4415c02ae5d7d"
+ }
+}

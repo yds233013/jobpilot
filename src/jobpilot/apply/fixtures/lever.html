@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Shaped like a jobs.lever.co application page (fictional company, test fixture). -->
+<html><head><meta charset="utf-8"><title>Example Robotics - Backend Engineer</title>
+<style>body{font-family:sans-serif;max-width:760px;margin:20px auto}ul{list-style:none;padding:0}.application-question{margin:12px 0}
+.application-label{font-weight:600}input:not([type=file]):not([type=radio]),textarea,select{width:100%;padding:6px}.required{color:#c00}</style></head>
+<body><div class="application-page"><div class="content-wrapper posting-page">
+<div class="posting-headline"><h2>Backend Engineer</h2></div>
+<form id="application-form" method="POST" action="/example/0f1e2d3c-4b5a-6978-8a9b-0c1d2e3f4a5b/apply" enctype="multipart/form-data">
+<input type="hidden" name="accountId" value="fixture"><input type="hidden" name="origin" value="">
+<div class="section page-centered application-form"><h4>Submit your application</h4>
+<ul>
+ <li class="application-question resume"><label><div class="application-label">Resume/CV<span class="required">✱</span></div>
+   <div class="application-field"><a class="template-btn-utility visible-resume-upload"><span class="default-label">ATTACH RESUME/CV</span>
+   <input type="file" id="resume-upload-input" name="resume" class="application-file-input" style="opacity:0;position:absolute;width:1px"></a></div></label></li>
+ <li class="application-question"><label><div class="application-label">Full name<span class="required">✱</span></div>
+   <div class="application-field"><input type="text" name="name" required></div></label></li>
+ <li class="application-question"><label><div class="application-label">Email<span class="required">✱</span></div>
+   <div class="application-field"><input type="email" name="email" required></div></label></li>
+ <li class="application-question"><label><div class="application-label">Phone</div>
+   <div class="application-field"><input type="text" name="phone"></div></label></li>
+ <li class="application-question"><label><div class="application-label">Current location</div>
+   <div class="application-field"><input type="text" name="location" id="location-input" autocomplete="off"><input type="hidden" name="selectedLocation"></div></label></li>
+ <li class="application-question"><label><div class="application-label">Current company</div>
+   <div class="application-field"><input type="text" name="org"></div></label></li>
+</ul></div>
+<div class="section page-centered application-form"><h4>Links</h4><ul>
+ <li class="application-question"><label><div class="application-label">LinkedIn URL</div><div class="application-field"><input type="text" name="urls[LinkedIn]"></div></label></li>
+ <li class="application-question"><label><div class="application-label">Twitter URL</div><div class="application-field"><input type="text" name="urls[Twitter]"></div></label></li>
+ <li class="application-question"><label><div class="application-label">GitHub URL</div><div class="application-field"><input type="text" name="urls[GitHub]"></div></label></li>
+ <li class="application-question"><label><div class="application-label">Portfolio URL</div><div class="application-field"><input type="text" name="urls[Portfolio]"></div></label></li>
+ <li class="application-question"><label><div class="application-label">Other website</div><div class="application-field"><input type="text" name="urls[Other]"></div></label></li>
+</ul></div>
+<div class="section page-centered application-form"><h4>Questions for Example Robotics</h4><ul>
+ <li class="application-question custom-question"><div class="application-label full-width"><div class="text">What excites you about building software for robots?<span class="required">✱</span></div></div>
+   <div class="application-field full-width"><textarea name="cards[7d1c9a2e-0000-4000-8000-000000000001][field0]" class="card-field-input" required></textarea></div></li>
+ <li class="application-question custom-question"><div class="application-label full-width"><div class="text">Are you authorized to work in the US without sponsorship?<span class="required">✱</span></div></div>
+   <div class="application-field full-width"><ul>
+     <li><label><input type="radio" name="cards[7d1c9a2e-0000-4000-8000-000000000001][field1]" value="Yes"> Yes</label></li>
+     <li><label><input type="radio" name="cards[7d1c9a2e-0000-4000-8000-000000000001][field1]" value="No"> No</label></li></ul></div></li>
+ <li class="application-question custom-question"><div class="application-label full-width"><div class="text">Earliest start date</div></div>
+   <div class="application-field full-width"><input type="text" name="cards[7d1c9a2e-0000-4000-8000-000000000001][field2]"></div></li>
+</ul></div>
+<div class="section page-centered application-form"><h4>Additional information</h4>
+ <div class="application-additional"><textarea name="comments" id="additional-information" placeholder="Add a cover letter or anything else you want to share."></textarea></div></div>
+<div class="section page-centered application-form" id="eeo-survey"><h4>U.S. Equal Employment Opportunity information</h4>
+ <div class="application-question"><div class="application-label">Gender</div><select name="eeo[gender]"><option value="">Select ...</option><option>Female</option><option>Male</option></select></div>
+ <div class="application-question"><div class="application-label">Veteran status</div><select name="eeo[veteran]"><option value="">Select ...</option><option>I am not a veteran</option></select></div>
+</div>
+<div class="section page-centered last-section-apply"><button type="button" id="btn-submit" class="postings-btn template-btn-submit" data-qa="btn-submit">Submit application</button></div>
+</form></div></div>
+<script>
+  document.getElementById('btn-submit').addEventListener('click', function () {
+    window.__fixtureSubmitted = 'button';
+    document.getElementById('application-form').submit();
+  });
+</script>
+</body></html>

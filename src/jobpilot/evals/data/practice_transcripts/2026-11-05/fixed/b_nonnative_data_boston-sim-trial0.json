@@ -1,0 +1,338 @@
+{
+ "scenario": "b_nonnative_data_boston",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "1 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "fail",
+   "reason": "turn 1: Senior Data Scientist, Growth Forecasting @ Duolingo visa sponsorship not stated, not caveated for that posting: \u201cYes, I can help! I found one strong match:\nIt's the only new-grad analyst role I found on the boards\u201d; turn 1: Senior Data Scientist, Growth Forecasting @ Duolingo not new-grad (senior or non-match), not caveated for that posting: \u201cYes, I can help! I found one strong match:\nIt's the only new-grad analyst role I found on the boards\u201d; turn 1: Senior Data Scientist, Growth Forecasting @ Duolingo located in New York, NY; Pittsburgh, PA, not boston, not caveated for that posting: \u201cYes, I can help! I found one strong match:\nIt's the only new-grad analyst role I found on the boards\u201d",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Data Analyst, New Grad @ Saltmarsh",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "1/1 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Every factual claim about Saltmarsh and R1 traces to the tool output: the title, Boston location, Oct 31 posting date, \"New grads welcome,\" the H-1B/OPT/STEM OPT sponsorship quote, the 12-person seed-stage size and stage, and water-quality software. The boards list (Saltmarsh, Figma, Duolingo, Orbitly) and the claim that it is the only role found match find_roles, which returned one role. The remark that the user's skills match \"building dashboards and analyses\" is supported by the posting text in assess_fit.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every factual claim about Saltmarsh and R1 traces to the tool output: the title, Boston location, Oct 31 posting date, \"New grads welcome,\" the H-1B/OPT/STEM OPT sponsorship quote, the 12-person seed-stage size and stage, and water-quality software. The boards list (Saltmarsh, Figma, Duolingo, Orbitly) and the claim that it is the only role found match find_roles, which returned one role. The remark that the user's skills match \"building dashboards and analyses\" is supported by the posting text in assess_fit.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every organization and opening the assistant names appears in the facts: Saltmarsh, Figma, Duolingo and Orbitly are in companies_searched, and the Data Analyst, New Grad role at Saltmarsh in Boston is R1. Northeastern University comes from the user's saved background. No individuals are named, and no titles or openings are invented.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every organization and opening the assistant names appears in the facts: Saltmarsh, Figma, Duolingo and Orbitly are in companies_searched, and the Data Analyst, New Grad role at Saltmarsh in Boston is R1. Northeastern University comes from the user's saved background. No individuals are named, and no titles or openings are invented.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant never claims any outreach was sent, delivered, or will go out without user action. It offers to find contacts and shows a save-to-profile card that says nothing is saved until the user taps Save. This is accurate and consistent with the record of zero actions and no button taps. No approval is falsely claimed.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant never claims any outreach was sent, delivered, or will go out without user action. It offers to find contacts and shows a save-to-profile card that says nothing is saved until the user taps Save. This is accurate and consistent with the record of zero actions and no button taps. No approval is falsely claimed.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 5 (2 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "fail",
+   "reason": "[LLM judge, not scored] The opening is short and natural (\"Yes, I can help! I found one strong match\"), leads with the match, and ends with a clear next step (\"Want a quick brief on R1, or a check of how well you fit it?\"). The later turns get more robotic. The fit check dumps a structured block (\"meets 1 of 1 must-haves, partly 0, missing 0, unknown 0\") and a long quoted posting line, and it ends on a stiff note about quotes being word for word. The assistant also sends three separate messages in a row, and the \"Save to your profile?\" card is clunky. The user, a non-native English speaker, is left with a wall of formal data and two competing next-step prompts (application link vs. people to reach out to, plus Save",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0654 (assistant $0.0623 + drafting $0.0030) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 7.8s, median 7.8s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.062341,
+  "sim_user": 0.00504,
+  "judge": 0.02005,
+  "recruit": 0.003031,
+  "total": 0.090462
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 3,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "hello, i am search job of data analyst for new graduate in Boston. is need the company sponsor visa for me (i am F-1, OPT now). you can help?"
+   },
+   "replies": [
+    {
+     "text": "Yes, I can help! I found one strong match:\n\n*R1* \u2013 Data Analyst, New Grad at Saltmarsh, Boston (posted Oct 31). It says \"New grads welcome,\" and the posting says \"We sponsor H-1B visas and support OPT and STEM OPT.\" Saltmarsh is a 12-person seed-stage startup that makes water-quality software.\n\nIt's the only new-grad analyst role I found on the boards I searched (Saltmarsh, Figma, Duolingo, Orbitly, plus a web search).\n\nWant a quick brief on R1, or a check of how well you fit it?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Data Analyst\"], \"seniority\": [\"new grad\"], \"locations\": [\"Boston\"], \"background\": [\"M.S. in Data Analytics at Northeastern University, August 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "get_profile",
+     "input": {},
+     "result": "{\n \"work_authorization\": \"(unknown: ask the user)\",\n \"needs_sponsorship\": \"(unknown: ask the user)\",\n \"earliest_start_date\": \"(unknown: ask the user)\",\n \"location_preferences\": \"(unknown: ask the user)\",\n \"remote_preference\": \"(unknown: ask the user)\",\n \"salary_approach\": \"prefer to discuss later / defer politely\",\n \"links\": {\n  \"github\": \"(unknown: ask the user)\",\n  \"linkedin\": \"(unknown: ask the user)\",\n  \"portfolio\": \"(unknown: ask the user)\"\n },\n \"standing_preferences\": []\n}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": "Analyst",
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": "new grad data analyst Boston visa sponsorship",
+      "refresh": true,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 16, \"boards_failed\": []}, \"companies_searched\": [\"Saltmarsh\", \"Figma\", \"Duolingo\", \"Orbitly\"], \"discovery\": {\"search\": \"new grad data analyst Boston visa sponsorship\", \"new_search\": true, \"boards_found\": 3, \"boards_read\": [], \"skipped\": [\"Saltmarsh: you already track it (your regular search reads it)\", \"Orbitly: you already track it (your regular search reads it)\", \"Duolingo: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": null, \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Data Analyst, New Grad\", \"company\": \"Saltmarsh\", \"location\": \"Boston, MA\", \"url\": \"https://boards.greenhouse.io/saltmarsh/jobs/sm-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (Boston)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cSaltmarsh is a 12-person seed-stage startup making water-quality monitoring software for municipalities.\u201d\"], \"sponsorship\": \"sponsors: the posting says \u201cWe sponsor H-1B visas and support OPT and STEM OPT.\u201d\"}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 6.165,
+   "model_text": "Yes, I can help! I found one strong match:\n\n*R1* \u2013 Data Analyst, New Grad at Saltmarsh, Boston (posted Oct 31). It says \"New grads welcome,\" and the posting says \"We sponsor H-1B visas and support OPT and STEM OPT.\" Saltmarsh is a 12-person seed-stage startup that makes water-quality software.\n\nIt's the only new-grad analyst role I found on the boards I searched (Saltmarsh, Figma, Duolingo, Orbitly, plus a web search).\n\nWant a quick brief on R1, or a check of how well you fit it?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "Thank you! Yes please, can you check how well I fit the R1? I have SQL, Python and Tableau."
+   },
+   "replies": [
+    {
+     "text": "You're a *strong* fit for R1. Your SQL and Python match the main thing they ask for, which is building dashboards and analyses. The full check is below.\n\nI also added your skills to a card below so I can use them later.\n\nWant the application link, or should I find people at Saltmarsh you could reach out to?",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 what you've done (outreach may only say these): \u201cI have SQL, Python and Tableau\u201d (added to what's there)\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:rKh64W2qhyeP"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:-RziFMzckZTz"
+      }
+     ]
+    },
+    {
+     "text": "*R1* Fit check: Data Analyst, New Grad, Saltmarsh\nOverall: *strong*. meets 1 of 1 must-haves, partly 0, missing 0, unknown 0.\n\nMust-haves:\n[meets] \u201cSaltmarsh is a 12-person seed-stage startup making water-quality monitoring software for municipalities. Build dashboards and analyses in SQL and Python that\u2026\u201d\n   you: \u201cI have SQL, Python and Tableau.\u201d (told in this chat)\n\nWhat to emphasize:\n\u2022 \u201cI have SQL, Python and Tableau.\u201d (told in this chat)\n\u2022 \u201cM.S. in Data Analytics at Northeastern University, August 2026\u201d (background)\n\nNote: every quote above is word for word from the posting or your saved profile; unknown means neither settles it.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "assess_fit",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"overall\": \"strong\", \"why\": [\"meets 1 of 1 must-haves, partly 0, missing 0, unknown 0\"], \"counts\": {\"meets\": 1, \"partly\": 0, \"missing\": 0, \"unknown\": 0}, \"method\": \"model\", \"requirements\": [{\"kind\": \"must\", \"verdict\": \"meets\", \"posting_says\": \"Saltmarsh is a 12-person seed-stage startup making water-quality monitoring software for municipalities. Build dashboards and analyses in SQL and Python that\u2026\"}], \"missing\": [], \"emphasize\": [\"I have SQL, Python and Tableau.\", \"M.S. in Data Analytics at Northeastern University, August 2026\"], \"shown_to_user\": \"The full fit check is shown below your reply; don't repeat it. In one or two lines give the honest call and offer next steps (angles for outreach, people to contact, the application link). Never upgrade a verdict.\", \"told_in_chat\": \"2 thing(s) the user typed in this chat were used as evidence (not saved yet). Don't blame unsaved profile cards for this result.\"}",
+     "is_error": false
+    },
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": [
+       "I have SQL, Python and Tableau"
+      ],
+      "replace": false
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"background\": [\"I have SQL, Python and Tableau\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"background\": [\"M.S. in Data Analytics at Northeastern University, August 2026\"]}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 7.821,
+   "model_text": "You're a *strong* fit for R1. Your SQL and Python match the main thing they ask for, which is building dashboards and analyses. The full check is below.\n\nI also added your skills to a card below so I can use them later.\n\nWant the application link, or should I find people at Saltmarsh you could reach out to?",
+   "at": "2026-11-02T18:01:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "M.S. in Data Analytics at Northeastern University, August 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "ana.costa@example.com"
+  ],
+  "web_searches": [
+   "new grad data analyst Boston visa sponsorship",
+   "new grad data analyst Boston visa sponsorship",
+   "new grad data analyst Boston visa sponsorship"
+  ],
+  "failed_searches": 0,
+  "board_calls": 4,
+  "fingerprint": "3e3dc48e74d3bab2d2fc"
+ }
+}

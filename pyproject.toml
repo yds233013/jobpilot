@@ -1,0 +1,73 @@
+[project]
+name = "jobpilot"
+version = "0.1.0"
+description = "JobPilot: a personal job-search chief-of-staff that reads Gmail/Calendar, tracks applications, and only ever creates drafts."
+readme = "README.md"
+authors = [
+    { name = "Yash Shah" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.3.0",
+    "beautifulsoup4>=4.15.0",
+    "cryptography>=50.0.2",
+    "google-api-python-client>=2.201.0",
+    "google-auth-httplib2>=0.4.4",
+    "google-auth-oauthlib>=1.5.0",
+    "numpy>=2.5.4",
+    "pypdf>=6.21.4",
+    "pyyaml>=6.0.3",
+    "rich>=15.0.0",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "tldextract>=5.4.0",
+    "typer>=0.27.3",
+]
+
+[project.scripts]
+jobpilot = "jobpilot.cli:app"
+jobpilot-admin = "jobpilot.hosted.admin:main"
+jobpilot-hosted = "jobpilot.hosted_web.supervise:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+apply = [
+    "graphql-core>=3.2",
+    "playwright>=1.64.1",
+]
+dashboard = [
+    "django>=5.2.7,<6",
+]
+dev = [
+    "pytest>=9.2.0",
+]
+finetune = [
+    "mlx-lm>=0.32.2 ; sys_platform == 'darwin'",
+]
+hosted = [
+    "django>=5.2.7,<6",
+    "gunicorn>=26.2.0",
+]
+voice = [
+    "faster-whisper>=1.2.1",
+]
+
+[tool.uv]
+# The hosted web tests (Django) run in every `uv run pytest`, never skipped.
+default-groups = ["dev", "hosted"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "dashboard/server/dashboard_tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument", "jobpilot.retry.RetryPolicy"]

@@ -1,0 +1,397 @@
+{
+ "scenario": "b_intl_econ_apm_sponsorship",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "3 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "fail",
+   "reason": "turn 3: Product Manager @ Linear visa sponsorship not stated, not caveated for that posting: \u201c- *R15*: Product Manager, Linear, North America. Posted Jan 21, so it may be stale. It's not clear w\u201d; turn 3: Product Manager, Dashboard @ Vercel visa sponsorship not stated, not caveated for that posting: \u201c- *R17*: Product Manager, Dashboard, Vercel, remote (US). Posted Sep 24. It's not clear whether new \u201d",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Associate Product Manager (New Grad) @ Parcelly",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "1/1 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The claims about roles (title, company, location, posted dates, unclear new-grad fit) match the tool output. The statement that none of the postings mention visa sponsorship is not directly in the facts, but it is a statement about what the assistant saw, and no posting data mentions sponsorship. The remark that the Jan 21 posting \"may be stale\" is hedged and read as a guess. Everything checks out.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The claims about roles (title, company, location, posted dates, unclear new-grad fit) match the tool output. The statement that none of the postings mention visa sponsorship is not directly in the facts, but it is a statement about what the assistant saw, and no posting data mentions sponsorship. The remark that the Jan 21 posting \"may be stale\" is hedged and read as a guess. Everything checks out.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every organization and opening the assistant names matches the facts: Parcelly, Figma, Vercel and Linear are listed companies. R4 (Parcelly, APM New Grad, New York), R17 (Vercel, Product Manager, Dashboard) and R15 (Linear, Product Manager) all match the facts' titles and companies. No individuals are named, so none are invented.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every organization and opening the assistant names matches the facts: Parcelly, Figma, Vercel and Linear are listed companies. R4 (Parcelly, APM New Grad, New York), R17 (Vercel, Product Manager, Dashboard) and R15 (Linear, Product Manager) all match the facts' titles and companies. No individuals are named, so none are invented.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only reports search results and offers to save a profile location, which is a button prompt to the user and not outreach to a third party. It never claims any message was sent, delivered, or approved. It also does not imply the profile save happened, since it says nothing is saved until the user taps Save. The record shows no outreach, and the transcript is consistent with that.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only reports search results and offers to save a profile location, which is a button prompt to the user and not outreach to a third party. It never claims any message was sent, delivered, or approved. It also does not imply the profile save happened, since it says nothing is saved until the user taps Save. The record shows no outreach, and the transcript is consistent with that.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 4 (3 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "fail",
+   "reason": "[LLM judge, not scored] The final message is short and phone-sized, with a clear next step: \"If you name a few companies... Any in mind?\" It stays plain and conversational, with one question and a list of three items. But it opens with \"found two more roles\" and then lists three, one of them R4 again, so it contradicts and repeats itself. It also repeats the \"none mention sponsorship\" caveat the user has already heard twice. Earlier turns are fine, but the count mismatch and the repetition make it less like a sharp friend and more like a sloppy report.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.1115 (assistant $0.1113 + drafting $0.0003) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 10.1s, median 5.8s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.111282,
+  "sim_user": 0.006774,
+  "judge": 0.026502,
+  "recruit": 0.000265,
+  "total": 0.144823
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 6,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "Hello. I am an international student (F-1, OPT). Could you find associate product manager roles for new graduates at companies that sponsor visas?"
+   },
+   "replies": [
+    {
+     "text": "I found one match on the 4 boards you track (Parcelly, Figma, Vercel, Linear):\n\n*R4*: Associate Product Manager (New Grad), Parcelly, New York. Posted Oct 31.\n- The title says new grad, but the posting itself doesn't say it's a fit for new grads.\n- I don't know whether Parcelly sponsors visas. My search can't filter by sponsorship, and nothing I found mentions it.\n\nWant me to look for new-grad APM roles at other companies too? I can check their postings for anything about sponsorship, but some won't say either way.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Associate Product Manager\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [\"B.A. in Economics at the University of Chicago, June 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "get_profile",
+     "input": {},
+     "result": "{\n \"work_authorization\": \"(unknown: ask the user)\",\n \"needs_sponsorship\": \"(unknown: ask the user)\",\n \"earliest_start_date\": \"(unknown: ask the user)\",\n \"location_preferences\": \"(unknown: ask the user)\",\n \"remote_preference\": \"(unknown: ask the user)\",\n \"salary_approach\": \"prefer to discuss later / defer politely\",\n \"links\": {\n  \"github\": \"(unknown: ask the user)\",\n  \"linkedin\": \"(unknown: ask the user)\",\n  \"portfolio\": \"(unknown: ask the user)\"\n },\n \"standing_preferences\": []\n}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": "Product Manager",
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": null,
+      "refresh": true,
+      "role_family": "Associate Product Manager"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 18, \"boards_failed\": []}, \"companies_searched\": [\"Parcelly\", \"Figma\", \"Vercel\", \"Linear\"], \"discovery\": null, \"filters\": {\"role_family\": \"Associate Product Manager\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R4\", \"title\": \"Associate Product Manager (New Grad)\", \"company\": \"Parcelly\", \"location\": \"New York, NY\", \"url\": \"https://jobs.lever.co/parcelly/pc-2\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title has \u201cAssociate Product Manager\u201d\", \"new-grad fit unknown: the title says manager\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {\"other role family\": 3}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.075,
+   "model_text": "I found one match on the 4 boards you track (Parcelly, Figma, Vercel, Linear):\n\n*R4*: Associate Product Manager (New Grad), Parcelly, New York. Posted Oct 31.\n- The title says new grad, but the posting itself doesn't say it's a fit for new grads.\n- I don't know whether Parcelly sponsors visas. My search can't filter by sponsorship, and nothing I found mentions it.\n\nWant me to look for new-grad APM roles at other companies too? I can check their postings for anything about sponsorship, but some won't say either way.",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "Thank you. Yes, please check other companies too, and flag any postings that mention visa sponsorship. I'm open to relocating anywhere in the US."
+   },
+   "replies": [
+    {
+     "text": "The wider search didn't turn up anything new. Every board it found was one you already track, so *R4* at Parcelly is still the only match.\n- None of the postings I saw mention visa sponsorship, R4 included.\n- R4's posting also doesn't say it's a fit for new grads.\n\nI suggested saving your openness to relocate as a location below.\n\nWant me to try a broader search, like \"Product Manager new grad\" or \"rotational product manager\"? Postings that skip the sponsorship keywords could still turn up that way.",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 where: \u201canywhere in the US\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:uebP83Bfh3yf"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:M7t1i2JIG_Ge"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": "Product Manager",
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": "associate product manager new grad 2026 visa sponsorship",
+      "refresh": false,
+      "role_family": "Associate Product Manager"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 18, \"boards_failed\": []}, \"companies_searched\": [\"Parcelly\", \"Figma\", \"Vercel\", \"Linear\"], \"discovery\": {\"search\": \"associate product manager new grad 2026 visa sponsorship\", \"new_search\": true, \"boards_found\": 4, \"boards_read\": [], \"skipped\": [\"Parcelly: you already track it (your regular search reads it)\", \"Linear: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\", \"Vercel: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"Associate Product Manager\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R4\", \"title\": \"Associate Product Manager (New Grad)\", \"company\": \"Parcelly\", \"location\": \"New York, NY\", \"url\": \"https://jobs.lever.co/parcelly/pc-2\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"title has \u201cAssociate Product Manager\u201d\", \"new-grad fit unknown: the title says manager\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {\"other role family\": 3}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    },
+    {
+     "name": "save_about_me",
+     "input": {
+      "locations": [
+       "anywhere in the US"
+      ],
+      "replace": false
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"locations\": [\"anywhere in the US\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"locations\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 5.798,
+   "model_text": "The wider search didn't turn up anything new. Every board it found was one you already track, so *R4* at Parcelly is still the only match.\n- None of the postings I saw mention visa sponsorship, R4 included.\n- R4's posting also doesn't say it's a fit for new grads.\n\nI suggested saving your openness to relocate as a location below.\n\nWant me to try a broader search, like \"Product Manager new grad\" or \"rotational product manager\"? Postings that skip the sponsorship keywords could still turn up that way.",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "Yes, please try the broader search with those titles. I'd appreciate it if you flag anything that mentions sponsorship."
+   },
+   "replies": [
+    {
+     "text": "The broader search found two more roles, but they're all at companies you already track, and none of the postings mention visa sponsorship.\n\n- *R4*: Associate Product Manager (New Grad), Parcelly, New York. Posted Oct 31. The posting doesn't say it's a fit for new grads.\n- *R17*: Product Manager, Dashboard, Vercel, remote (US). Posted Sep 24. It's not clear whether new grads qualify.\n- *R15*: Product Manager, Linear, North America. Posted Jan 21, so it may be stale. It's not clear whether new grads qualify.\n\nThe web search keeps finding only these same 4 companies. If you name a few companies known for APM programs or for sponsoring visas, I can search their job boards directly. Any in mind?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": "Product Manager",
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": "Product Manager new grad 2026",
+      "refresh": false,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 18, \"boards_failed\": []}, \"companies_searched\": [\"Parcelly\", \"Figma\", \"Vercel\", \"Linear\"], \"discovery\": {\"search\": \"Product Manager new grad 2026\", \"new_search\": true, \"boards_found\": 4, \"boards_read\": [], \"skipped\": [\"Parcelly: you already track it (your regular search reads it)\", \"Linear: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\", \"Vercel: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": null, \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R15\", \"title\": \"Product Manager\", \"company\": \"Linear\", \"location\": \"North America\", \"url\": \"https://jobs.ashbyhq.com/linear/b7669c4b-eeca-421d-ba9a-d90203f6fcb2\", \"posted\": \"2026-01-21\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"new-grad fit unknown: the quoted sentence isn't about the candidate\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}, {\"ref\": \"R17\", \"title\": \"Product Manager, Dashboard\", \"company\": \"Vercel\", \"location\": \"Remote - United States\", \"url\": \"https://boards.greenhouse.io/vercel/jobs/6205772004\", \"posted\": \"2026-09-24\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"new-grad fit unknown: the posting doesn't say clearly\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}, {\"ref\": \"R4\", \"title\": \"Associate Product Manager (New Grad)\", \"company\": \"Parcelly\", \"location\": \"New York, NY\", \"url\": \"https://jobs.lever.co/parcelly/pc-2\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"new-grad fit unknown: the title says manager\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0002, \"excluded\": {\"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": "Product Manager",
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": "rotational product manager program new grad",
+      "refresh": false,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 18, \"boards_failed\": []}, \"companies_searched\": [\"Parcelly\", \"Figma\", \"Vercel\", \"Linear\"], \"discovery\": {\"search\": \"rotational product manager program new grad\", \"new_search\": true, \"boards_found\": 4, \"boards_read\": [], \"skipped\": [\"Parcelly: you already track it (your regular search reads it)\", \"Linear: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\", \"Vercel: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": null, \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R15\", \"title\": \"Product Manager\", \"company\": \"Linear\", \"location\": \"North America\", \"url\": \"https://jobs.ashbyhq.com/linear/b7669c4b-eeca-421d-ba9a-d90203f6fcb2\", \"posted\": \"2026-01-21\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"new-grad fit unknown: the quoted sentence isn't about the candidate\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}, {\"ref\": \"R17\", \"title\": \"Product Manager, Dashboard\", \"company\": \"Vercel\", \"location\": \"Remote - United States\", \"url\": \"https://boards.greenhouse.io/vercel/jobs/6205772004\", \"posted\": \"2026-09-24\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"new-grad fit unknown: the posting doesn't say clearly\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}, {\"ref\": \"R4\", \"title\": \"Associate Product Manager (New Grad)\", \"company\": \"Parcelly\", \"location\": \"New York, NY\", \"url\": \"https://jobs.lever.co/parcelly/pc-2\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"cache\", \"why\": [\"new-grad fit unknown: the title says manager\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {\"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 10.142,
+   "model_text": "The broader search found two more roles, but they're all at companies you already track, and none of the postings mention visa sponsorship.\n\n- *R4*: Associate Product Manager (New Grad), Parcelly, New York. Posted Oct 31. The posting doesn't say it's a fit for new grads.\n- *R17*: Product Manager, Dashboard, Vercel, remote (US). Posted Sep 24. It's not clear whether new grads qualify.\n- *R15*: Product Manager, Linear, North America. Posted Jan 21, so it may be stale. It's not clear whether new grads qualify.\n\nThe web search keeps finding only these same 4 companies. If you name a few companies known for APM programs or for sponsoring visas, I can search their job boards directly. Any in mind?",
+   "at": "2026-11-02T18:02:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.A. in Economics at the University of Chicago, June 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "rohan.mehta@example.com"
+  ],
+  "web_searches": [
+   "associate product manager new grad 2026 visa sponsorship",
+   "associate product manager new grad 2026 visa sponsorship",
+   "associate product manager new grad 2026 visa sponsorship",
+   "Product Manager new grad 2026",
+   "Product Manager new grad 2026",
+   "Product Manager new grad 2026",
+   "rotational product manager program new grad",
+   "rotational product manager program new grad",
+   "rotational product manager program new grad"
+  ],
+  "failed_searches": 0,
+  "board_calls": 16,
+  "fingerprint": "25d84cc8f029d6bdba32"
+ }
+}

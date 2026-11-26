@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Shaped like Calendly's booking form at /<profile>/<event>/<ISO time> (learned from a
+     public demo page, 2026-11-04): the time is chosen by the URL; name + email + an
+     optional question; a native <button type="submit">Schedule Event</button>. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Intro call - Riley Recruiter</title></head>
+<body>
+<div id="root">
+  <div data-container="booking-container">
+    <button type="button" aria-label="Go to previous page">&lt;</button>
+    <h1>Intro call</h1>
+    <div data-component="spot-display">2:00pm - 2:30pm, Wednesday, October 28, 2026</div>
+    <form id="booking" action="/api/booking/invitees" method="post">
+      <h2>Enter Details</h2>
+      <div><label for="full_name_input">Name*</label>
+        <input type="text" maxlength="155" autocomplete="name" id="full_name_input" name="full_name" required></div>
+      <div><label for="email_input">Email*</label>
+        <input type="email" maxlength="255" autocomplete="email" id="email_input" name="email" required></div>
+      <button type="button">Add guests</button>
+      <div><label for="phone_input">Phone number (for SMS reminders)</label>
+        <input type="tel" id="phone_input" name="phone"></div>
+      <div><label for="q0">Please share anything that will help prepare for our meeting.</label>
+        <textarea id="q0" name="question_0"></textarea></div>
+      <p>By proceeding, you confirm that you have read and agree to Calendly's Terms of Use.</p>
+      <button type="submit">Schedule Event</button>
+    </form>
+  </div>
+</div>
+<script>
+  document.getElementById('booking').addEventListener('submit', function (e) {
+    window.__fixtureSubmitted = 'booking-form';
+  });
+</script>
+</body>
+</html>

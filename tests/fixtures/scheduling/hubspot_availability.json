@@ -1,0 +1,46 @@
+{
+ "linkAvailability": {
+  "linkAvailabilityByDuration": {
+   "2700000": {
+    "meetingDurationMillis": 2700000,
+    "availabilities": [
+     {
+      "startMillisUtc": 1793224800000,
+      "endMillisUtc": 1793227500000
+     }
+    ]
+   },
+   "1800000": {
+    "meetingDurationMillis": 1800000,
+    "availabilities": [
+     {
+      "startMillisUtc": 1793160000000,
+      "endMillisUtc": 1793161800000
+     },
+     {
+      "startMillisUtc": 1793206800000,
+      "endMillisUtc": 1793208600000
+     },
+     {
+      "startMillisUtc": 1793224800000,
+      "endMillisUtc": 1793226600000
+     },
+     {
+      "startMillisUtc": 1793818800000,
+      "endMillisUtc": 1793820600000
+     }
+    ]
+   }
+  },
+  "hasMore": false
+ },
+ "allUsersBusyTimes": [],
+ "customParams": {
+  "formTitle": "Chat with Avery",
+  "meetingName": "Recruiter screen"
+ },
+ "organizer": {
+  "firstName": "Avery",
+  "lastName": "Example"
+ }
+}

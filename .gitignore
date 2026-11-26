@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+token*.json
+credentials*.json
+data/
+# Committed synthetic eval data (no real mail; tests/test_eval_privacy_and_labeling.py)
+!src/jobpilot/evals/data/
+.env
+.pytest_cache/
+.DS_Store

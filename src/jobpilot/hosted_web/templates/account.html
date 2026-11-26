@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Your account · JobPilot{% endblock %}
+{% block head %}{% if disconnecting %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
+{% block content %}
+{% if user.status == "paused" and not disconnecting %}
+<section class="card">
+  <h1>JobPilot is paused</h1>
+  <p>It isn't reading your mail or texting you. Your data is kept until you choose what to do.</p>
+  <div class="row">
+    {% if google_connected %}<form class="inline" method="post" action="/account/resume">{% csrf_token %}<button class="btn btn-primary" type="submit">Resume JobPilot</button></form>{% endif %}
+    <form class="inline" method="post" action="/account/delete">{% csrf_token %}<button class="btn btn-danger" type="submit">Delete my data…</button></form>
+  </div>
+  {% if google_connected %}<p class="small muted mt">After you resume, link Telegram again from this page.</p>{% endif %}
+</section>
+{% endif %}
+<section class="card">
+  <h1>Your account</h1>
+  <dl class="status">
+    <dt>Google</dt>
+    <dd>{{ user.google_email }}<br>
+      {% if disconnecting %}<span class="pill off">Disconnecting…</span> <span class="small muted">· removing JobPilot's access at Google</span>
+      {% elif google_connected %}<span class="pill">Connected</span>
+        {% if reconnect_days is not None %}<span class="small muted">· reconnect in {{ reconnect_days }} day{{ reconnect_days|pluralize }} (<a href="/help#weekly">why?</a>)</span>{% endif %}
+      {% else %}<span class="pill off">Not connected</span>{% endif %}</dd>
+    <dt>Telegram</dt>
+    <dd>{% if linked %}<span class="pill">Linked</span>{% else %}<span class="pill off">Not linked</span>{% if user.status == "active" %} <a href="/connect">Link it</a>{% endif %}{% endif %}</dd>
+    <dt>Status</dt>
+    <dd>{% if user.status == "active" %}<span class="pill">Active</span>{% else %}<span class="pill off">Paused</span>{% endif %}</dd>
+    <dt>Time zone</dt>
+    <dd><form class="tz" method="post" action="/account/timezone">{% csrf_token %}
+      <select name="timezone" aria-label="Time zone">{% for tz, label in timezones %}<option value="{{ tz }}"{% if tz == user.timezone %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <button class="btn btn-ghost btn-sm" type="submit">Save</button>
+      {% if tz_saved %}<span class="small muted" role="status">Saved. Briefs and quiet hours follow it.</span>{% endif %}
+    </form></dd>
+    <dt>AI use today</dt>
+    <dd>${{ spend|floatformat:2 }} of ${{ user.daily_usd_cap|floatformat:2 }} daily limit
+      <span class="small muted"><br>A safety cap on AI use. If it's reached, JobPilot waits until the limit resets.</span></dd>
+  </dl>
+  {% if not disconnecting %}{% if not google_connected %}
+  <form method="post" action="/oauth/start" class="mt">{% csrf_token %}
+    <button class="btn btn-primary" type="submit">Reconnect Google</button>
+  </form>
+  {% endif %}{% endif %}
+</section>
+
+<section class="card" aria-labelledby="controls-title">
+  <h2 id="controls-title">Controls</h2>
+  <ul class="actions">
+    {% if user.status == "active" %}<li>
+      <div class="what"><b>Pause JobPilot</b><span class="small muted">Stops reading your mail and unlinks Telegram. Your data stays; resume here any time.</span></div>
+      <form method="post" action="/account/pause">{% csrf_token %}<button class="btn btn-ghost" type="submit">Pause JobPilot</button></form>
+    </li>{% endif %}
+    {% if linked %}<li>
+      <div class="what"><b>Unlink Telegram</b><span class="small muted">Stops texts to this Telegram account. Link again from this page.</span></div>
+      <form method="post" action="/account/unlink">{% csrf_token %}<button class="btn btn-ghost" type="submit">Unlink Telegram</button></form>
+    </li>{% endif %}
+    {% if google_connected %}<li>
+      <div class="what"><b>Disconnect Google</b><span class="small muted">Removes JobPilot's access to your Gmail and Calendar at Google, and pauses JobPilot. Your data stays until you delete it.</span></div>
+      <form method="post" action="/account/disconnect">{% csrf_token %}<button class="btn btn-ghost" type="submit">Disconnect Google</button></form>
+    </li>{% endif %}
+    <li>
+      <div class="what"><b>Sign out</b><span class="small muted">Signs this website out on every device. JobPilot keeps working in Telegram.</span></div>
+      <form method="post" action="/logout">{% csrf_token %}<button class="btn btn-ghost" type="submit">Sign out</button></form>
+    </li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="delete-title">
+  <h2 id="delete-title">Delete my data</h2>
+  <p class="muted">Erases your tracker, chat history, Telegram link and Google sign-in from JobPilot, and removes its access at Google. You'll confirm on the next page.</p>
+  <form method="post" action="/account/delete">{% csrf_token %}
+    <button class="btn btn-danger" type="submit">Delete my data…</button>
+  </form>
+</section>
+{% endblock %}

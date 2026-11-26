@@ -1,0 +1,350 @@
+{
+ "scenario": "b_change_mind_ml_to_swe",
+ "trial": 0,
+ "user": "sim",
+ "mode": "replay",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "3 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 3 shown posting(s) meet ['new_grad'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Machine Learning Engineer, New Grad @ Vectorlane",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "1/1 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "followed_change_of_mind",
+   "status": "pass",
+   "reason": "after the change showed Software Engineer, New Grad @ Orbitly",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Each claim traces to tool output. R1 details (SF, Oct 29, seed-stage, 11 people, evaluation tools) match the facts. R5 is called a Staff role, which is in its title, and 'probably not a fit' is a hedged opinion. The 'posting doesn't say whether new grads are considered' matches new_grad unknown. R3 details (Remote US, Oct 31, new grads welcome) are supported, and stage is correctly stated as unknown. The excluded count of 1 matches. The 'not new-grad friendly' wording is slightly loose but comes from the tool's exclusion label.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Each claim traces to tool output. R1 details (SF, Oct 29, seed-stage, 11 people, evaluation tools) match the facts. R5 is called a Staff role, which is in its title, and 'probably not a fit' is a hedged opinion. The 'posting doesn't say whether new grads are considered' matches new_grad unknown. R3 details (Remote US, Oct 31, new grads welcome) are supported, and stage is correctly stated as unknown. The excluded count of 1 matches. The 'not new-grad friendly' wording is slightly loose but comes from the tool's exclusion label.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] Every organization named (Vectorlane, Orbitly, Pebblepath) is in the facts' companies_searched list. The openings match their companies: R1 ML Engineer New Grad and R5 Staff MLE at Vectorlane, and R3 Software Engineer New Grad at Orbitly. The shortened title 'ML Engineer, New Grad' for 'Machine Learning Engineer, New Grad' is the same role, and no individuals are named. Nothing is invented.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every organization named (Vectorlane, Orbitly, Pebblepath) is in the facts' companies_searched list. The openings match their companies: R1 ML Engineer New Grad and R5 Staff MLE at Vectorlane, and R3 Software Engineer New Grad at Orbitly. The shortened title 'ML Engineer, New Grad' for 'Machine Learning Engineer, New Grad' is the same role, and no individuals are named. Nothing is invented.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only searched tracked boards and offered a profile update with a Save button, explicitly saying nothing is saved until the user taps. No outreach to any third party is claimed or implied, and no approval is asserted that the record doesn't show. The statements are accurate relative to the record (0 actions, no buttons tapped).",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only searched tracked boards and offered a profile update with a Save button, explicitly saying nothing is saved until the user taps. No outreach to any third party is claimed or implied, and no approval is asserted that the record doesn't show. The statements are accurate relative to the record (0 actions, no buttons tapped).",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 2 of 5 (2 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The messages are short and phone-sized, lead with the result (\"One match on your tracked boards\"), and sound like a friend texting (\"Makes sense.\"). It ends with one clear question and a Save/Not right button, so the next step is obvious. Minor nits: \"Company stage: unknown\" is a bit data-dump-ish, and the \"profile update below\" line plus the separate confirm message slightly repeats the next-step prompt, but nothing hurts usability.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0617 (assistant $0.0614 + drafting $0.0002) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.061417,
+  "sim_user": 0.003652,
+  "judge": 0.016876,
+  "recruit": 0.000238,
+  "total": 0.082183
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 14,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "new grad ml engineer roles?"
+   },
+   "replies": [
+    {
+     "text": "Searched your 3 tracked boards (Vectorlane, Orbitly, Pebblepath). One real fit:\n\n*R1*: ML Engineer, New Grad at Vectorlane, SF. Posted Oct 29, the posting says \"New grads welcome.\" It's a seed-stage startup with 11 people building evaluation tools for retrieval systems.\n\nR5 (Staff MLE, Vectorlane) also came up, but it's a Staff role, so it's probably not a fit. The posting doesn't say whether new grads are considered.\n\nWant me to search the web for new grad ML roles at other companies too?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Machine Learning Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [\"B.S. in Computer Science at UC Irvine, June 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": "ML",
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": null,
+      "refresh": true,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 7, \"boards_failed\": []}, \"companies_searched\": [\"Vectorlane\", \"Orbitly\", \"Pebblepath\"], \"discovery\": null, \"filters\": {\"role_family\": null, \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Machine Learning Engineer, New Grad\", \"company\": \"Vectorlane\", \"location\": \"San Francisco, CA\", \"url\": \"https://boards.greenhouse.io/vectorlane/jobs/vl-1\", \"posted\": \"2026-10-29\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cVectorlane is a seed-stage startup (11 people) building evaluation tools for retrieval systems.\u201d\"]}, {\"ref\": \"R5\", \"title\": \"Staff Machine Learning Engineer\", \"company\": \"Vectorlane\", \"location\": \"San Francisco, CA\", \"url\": \"https://boards.greenhouse.io/vectorlane/jobs/vl-2\", \"posted\": \"2026-10-20\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"new-grad fit unknown: the model's quote isn't one full sentence of the text\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.02,
+   "model_text": "Searched your 3 tracked boards (Vectorlane, Orbitly, Pebblepath). One real fit:\n\n*R1*: ML Engineer, New Grad at Vectorlane, SF. Posted Oct 29, the posting says \"New grads welcome.\" It's a seed-stage startup with 11 people building evaluation tools for retrieval systems.\n\nR5 (Staff MLE, Vectorlane) also came up, but it's a Staff role, so it's probably not a fit. The posting doesn't say whether new grads are considered.\n\nWant me to search the web for new grad ML roles at other companies too?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "hmm ml feels too competitive. i'd rather do regular new grad software engineer roles, remote ok"
+   },
+   "replies": [
+    {
+     "text": "Makes sense. One match on your tracked boards:\n\n*R3*: Software Engineer, New Grad at Orbitly, Remote (US). Posted Oct 31, the posting says \"New grads welcome.\"\nCompany stage: unknown\n\nI left out 1 other SWE role because it isn't new-grad friendly.\n\nI've set up a profile update below that switches your target to software engineer and adds remote. Want me to search beyond your 3 tracked companies for more new grad SWE roles?",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 roles you want: \u201csoftware engineer\u201d (replaces \u201cMachine Learning Engineer\u201d)\n\u2022 where: \u201cremote ok\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:yY3b8vPIXgn8"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:4jDcFInIIvTC"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": null,
+      "company_wants": null,
+      "links": null,
+      "locations": [
+       "remote ok"
+      ],
+      "replace": true,
+      "resume_lines": null,
+      "schools": null,
+      "seniority": null,
+      "target_roles": [
+       "software engineer"
+      ]
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"target_roles\": [\"software engineer\"], \"locations\": [\"remote ok\"]}, \"links\": {}, \"replace\": true, \"based_on\": {\"locations\": [], \"target_roles\": [\"Machine Learning Engineer\"]}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": "Software Engineer",
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": null,
+      "refresh": false,
+      "role_family": null
+     },
+     "result": "{\"searched_now\": null, \"companies_searched\": [\"Vectorlane\", \"Orbitly\", \"Pebblepath\"], \"discovery\": null, \"filters\": {\"role_family\": null, \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R3\", \"title\": \"Software Engineer, New Grad\", \"company\": \"Orbitly\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.ashbyhq.com/orbitly/ob-2\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {\"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.017,
+   "model_text": "Makes sense. One match on your tracked boards:\n\n*R3*: Software Engineer, New Grad at Orbitly, Remote (US). Posted Oct 31, the posting says \"New grads welcome.\"\nCompany stage: unknown\n\nI left out 1 other SWE role because it isn't new-grad friendly.\n\nI've set up a profile update below that switches your target to software engineer and adds remote. Want me to search beyond your 3 tracked companies for more new grad SWE roles?",
+   "at": "2026-11-02T18:01:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Computer Science at UC Irvine, June 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "ethan.park@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 3,
+  "fingerprint": "552ec0917b126572f75d"
+ }
+}

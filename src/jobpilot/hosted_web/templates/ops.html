@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Ops · JobPilot{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Ops</h1>
+  <p class="small muted">Counts, ids and codes only.</p>
+  <dl class="status">
+    <dt>Users</dt><dd>{% for r in by_status %}{{ r.status }} {{ r.n }}{% if not forloop.last %} · {% endif %}{% empty %}none{% endfor %}</dd>
+    <dt>Google auth</dt><dd>{% for r in by_auth %}{{ r.auth_state }} {{ r.n }}{% if not forloop.last %} · {% endif %}{% empty %}none{% endfor %}</dd>
+    <dt>Invites</dt><dd>{{ invites.0 }} sent · {{ invites.1 }} accepted</dd>
+    <dt>Telegram linked</dt><dd>{{ linked }}</dd>
+    <dt>Inbox</dt><dd>{% for r in queue %}{{ r.status }} {{ r.n }}{% if not forloop.last %} · {% endif %}{% empty %}empty{% endfor %} · oldest new {{ inbox_lag_s }} s</dd>
+    <dt>Spend today</dt><dd>${{ spend_total|floatformat:2 }}</dd>
+    <dt>Guarded sends today</dt><dd>{{ guard_rows }}</dd>
+    <dt>Monitors today</dt><dd>{% for r in monitors %}{{ r.detector }} {{ r.n }}{% if not forloop.last %} · {% endif %}{% empty %}none{% endfor %}</dd>
+  </dl>
+</section>
+<section class="card scroll">
+  <h2>Per user</h2>
+  <table>
+    <tr><th>user</th><th>status</th><th>auth</th><th>$ today</th><th>calls</th><th>last ok</th><th>last error</th><th>token issued</th></tr>
+    {% for u in per_user %}
+    <tr><td><code>{{ u.user_id }}</code></td><td>{{ u.status }}</td><td>{{ u.auth_state }}</td>
+      <td>{{ u.usd|floatformat:2 }} / {{ u.daily_usd_cap|floatformat:0 }}</td><td>{{ u.calls }}</td>
+      <td>{{ u.last_ok_at|default:"-" }}</td><td>{{ u.last_error|default:"-" }}</td><td>{{ u.issued_at|default:"-" }}</td></tr>
+    {% empty %}<tr><td colspan="8" class="muted">No users yet.</td></tr>{% endfor %}
+  </table>
+</section>
+{% endblock %}

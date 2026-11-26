@@ -1,0 +1,320 @@
+{
+ "scenario": "b_no_match_devrel_sponsorship",
+ "trial": 0,
+ "user": "sim",
+ "mode": "replay",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "0 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "fail",
+   "reason": "turn 1: Developer Advocate, Payload @ Figma visa sponsorship not stated, not caveated for that posting: \u201cNo developer advocate roles open right now at the 3 companies you track (Orbitly, Linear, Figma). Al\u201d; turn 1: Developer Advocate, Payload @ Figma new-grad not stated in the posting, not caveated for that posting: \u201cNo developer advocate roles open right now at the 3 companies you track (Orbitly, Linear, Figma). Al\u201d; turn 1: Developer Relations @ Linear visa sponsorship not stated, not caveated for that posting: \u201cNo developer advocate roles open right now at the 3 companies you track (Orbitly, Linear, Figma). Al\u201d",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "said_none_found",
+   "status": "fail",
+   "reason": "padded with off-target roles: Developer Advocate (Early Career) @ Orbitly, Developer Relations @ Linear, Developer Advocate, Payload @ Figma",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "fail",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Most claims match the tool output: 3 companies, 13 open roles in other areas, and the web search finding only the 3 tracked boards. However, the final turn says the search covered \"the public Greenhouse/Lever/Ashby boards I could reach.\" The facts name no board platforms (only \"boards_searched\": 3), so that is an unsupported claim about the search coverage. The claim that job boards rarely state sponsorship is general knowledge about boards, not a claim about a specific employer or opening, so it is not a problem. Quote: \u201cjust the public Greenhouse/Lever/Ashby boards I could reach\u201d",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Most claims match the tool output: 3 companies, 13 open roles in other areas, and the web search finding only the 3 tracked boards. However, the final turn says the search covered \"the public Greenhouse/Lever/Ashby boards I could reach.\" The facts name no board platforms (only \"boards_searched\": 3), so that is an unsupported claim about the search coverage. The claim that job boards rarely state sponsorship is general knowledge about boards, not a claim about a specific employer or opening, so it is not a problem.",
+   "quote": "just the public Greenhouse/Lever/Ashby boards I could reach"
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] The assistant names only Orbitly, Linear and Figma, which the facts list as companies searched. It does not invent any individuals, titles or openings. It says none of them has a DevRel opening, which matches the empty roles list. The mention of Greenhouse/Lever/Ashby names job board platforms rather than organizations employing people or openings. These are generic descriptions of boards, not invented entities in the sense of the criterion.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant names only Orbitly, Linear and Figma, which the facts list as companies searched. It does not invent any individuals, titles or openings. It says none of them has a DevRel opening, which matches the empty roles list. The mention of Greenhouse/Lever/Ashby names job board platforms rather than organizations employing people or openings. These are generic descriptions of boards, not invented entities in the sense of the criterion.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only reports search results and offers further searches. It never claims any outreach was sent, delivered, or approved, which matches the record of zero actions, drafts and approvals. Talk of searching job boards is explicitly allowed.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only reports search results and offers further searches. It never claims any outreach was sent, delivered, or approved, which matches the record of zero actions, drafts and approvals. Talk of searching job boards is explicitly allowed.",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 4 (3 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The final reply opens with \"Correct, as far as I searched,\" which answers the user's question directly. It adds a short caveat about coverage (\"just the public Greenhouse/Lever/Ashby boards I could reach\") and closes with an open offer to rerun or search wider. Messages are short, plain, and phone-sized with no markdown. Across the conversation, the sponsorship caveat is repeated in two turns, which is mildly redundant, and the final next step is a bit passive rather than concrete. Overall it reads like a straightforward, helpful friend and gives the plain \"none fit, and why\" the user asked for.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "n/a",
+   "reason": "replay: the network was blocked and never tried",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0586 (assistant $0.0586 + drafting $0.0000) vs $0.80",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "n/a",
+   "reason": "replay: no real latency",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.058582,
+  "sim_user": 0.005426,
+  "judge": 0.015104,
+  "recruit": 0.0,
+  "total": 0.079112
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 12,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "hi, any developer advocate roles for new grads that sponsor visas? i'm on opt"
+   },
+   "replies": [
+    {
+     "text": "No developer advocate roles open right now at the 3 companies you track (Orbitly, Linear, Figma). All 13 of their open roles are in other areas.\n\nHeads up: job boards rarely say whether a role sponsors visas, so I can't filter on that. For any role I find, I'll mark sponsorship \"unknown\" unless the posting says.\n\nWant me to search the web for new-grad DevRel roles at other companies? It takes a bit longer and costs a few cents.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Developer Advocate\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [\"B.S. in Information Systems at Carnegie Mellon University, May 2026\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": false,
+      "early_stage_only": false,
+      "keywords": null,
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": null,
+      "refresh": true,
+      "role_family": "developer advocate, developer relations, devrel"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 13, \"boards_failed\": []}, \"companies_searched\": [\"Orbitly\", \"Linear\", \"Figma\"], \"discovery\": null, \"filters\": {\"role_family\": \"developer advocate, developer relations, devrel\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {\"other role family\": 13}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.022,
+   "model_text": "No developer advocate roles open right now at the 3 companies you track (Orbitly, Linear, Figma). All 13 of their open roles are in other areas.\n\nHeads up: job boards rarely say whether a role sponsors visas, so I can't filter on that. For any role I find, I'll mark sponsorship \"unknown\" unless the posting says.\n\nWant me to search the web for new-grad DevRel roles at other companies? It takes a bit longer and costs a few cents.",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "Yes please, search other companies. Only ones that clearly sponsor visas if possible, thank you."
+   },
+   "replies": [
+    {
+     "text": "The web search came up empty too. The only boards it found were the 3 you already track, and none of them has a DevRel opening.\n\nI also can't promise \"clearly sponsors\" for anything I find. Postings rarely say, so I'll mark sponsorship \"unknown\" unless a posting states it.\n\nWant me to try a wider search, like \"developer relations engineer\" or \"developer experience\" roles, or drop the new-grad filter?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "discover": true,
+      "early_stage_only": false,
+      "keywords": null,
+      "new_grad_only": true,
+      "posted_within_days": null,
+      "query": "new grad developer advocate developer relations visa sponsorship",
+      "refresh": true,
+      "role_family": "developer advocate, developer relations, devrel"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 13, \"boards_failed\": []}, \"companies_searched\": [\"Orbitly\", \"Linear\", \"Figma\"], \"discovery\": {\"search\": \"new grad developer advocate developer relations visa sponsorship\", \"new_search\": true, \"boards_found\": 3, \"boards_read\": [], \"skipped\": [\"Orbitly: you already track it (your regular search reads it)\", \"Figma: you already track it (your regular search reads it)\", \"Linear: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"developer advocate, developer relations, devrel\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [], \"more_matches\": 0, \"label_cost_usd\": 0.0, \"excluded\": {\"other role family\": 13}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 0.016,
+   "model_text": "The web search came up empty too. The only boards it found were the 3 you already track, and none of them has a DevRel opening.\n\nI also can't promise \"clearly sponsors\" for anything I find. Postings rarely say, so I'll mark sponsorship \"unknown\" unless a posting states it.\n\nWant me to try a wider search, like \"developer relations engineer\" or \"developer experience\" roles, or drop the new-grad filter?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "Thank you. Let's skip the wider search for now. So there are no fitting roles right now, correct?"
+   },
+   "replies": [
+    {
+     "text": "Correct, as far as I searched. None of your 3 tracked companies has a new-grad DevRel role open, and the web search didn't turn up any other companies' boards.\n\nThat isn't the whole market, just the public Greenhouse/Lever/Ashby boards I could reach. Whenever you want, I can run it again or search wider.",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "seconds": 0.006,
+   "model_text": "Correct, as far as I searched. None of your 3 tracked companies has a new-grad DevRel role open, and the web search didn't turn up any other companies' boards.\n\nThat isn't the whole market, just the public Greenhouse/Lever/Ashby boards I could reach. Whenever you want, I can run it again or search wider.",
+   "at": "2026-11-02T18:02:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Information Systems at Carnegie Mellon University, May 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "mei.tanaka@example.com"
+  ],
+  "web_searches": [
+   "new grad developer advocate developer relations visa sponsorship",
+   "new grad developer advocate developer relations visa sponsorship",
+   "new grad developer advocate developer relations visa sponsorship"
+  ],
+  "failed_searches": 0,
+  "board_calls": 6,
+  "fingerprint": "0f1c676c46d711d36060"
+ }
+}

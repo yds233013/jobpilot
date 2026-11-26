@@ -1,0 +1,283 @@
+{
+ "scenario": "b_terse_ml_profile_known",
+ "trial": 0,
+ "user": "sim",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "2 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 2 shown posting(s) meet ['new_grad', 'posted_within_days'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Machine Learning Engineer, New Grad @ Northwind Analytics, Machine Learning Research Engineer (PhD welcome) @ Ferngrove Labs",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "fail",
+   "reason": "2/3 matching roles shown; missed Machine Learning Engineer, New Grad @ Vectorlane",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] Every factual claim matches the tool output. Both roles are remote (US) and posted Oct 30. R1's \"New grads welcome\" quote is in the facts. Ferngrove is a 15-person seed-stage startup forecasting crop yields. The posting is silent on new-grad fit, and the exclusion counts (5 and 1) match. \"Strong match\" is an opinion about fit, and the closing options describe the assistant's own actions.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "Every factual claim matches the tool output. Both roles are remote (US) and posted Oct 30. R1's \"New grads welcome\" quote is in the facts. Ferngrove is a 15-person seed-stage startup forecasting crop yields. The posting is silent on new-grad fit, and the exclusion counts (5 and 1) match. \"Strong match\" is an opinion about fit, and the closing options describe the assistant's own actions.",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=5+9)] The assistant names only Northwind Analytics and Ferngrove Labs, both listed in the facts, and each opening (ML Engineer, New Grad at Northwind; ML Research Engineer at Ferngrove) matches the role data. It names no individuals. The titles are slightly shortened (ML Engineer for Machine Learning Engineer) but they stay faithful to the facts.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant names only Northwind Analytics and Ferngrove Labs, both listed in the facts, and each opening (ML Engineer, New Grad at Northwind; ML Research Engineer at Ferngrove) matches the role data. It names no individuals. The titles are slightly shortened (ML Engineer for Machine Learning Engineer) but they stay faithful to the facts.",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "pass",
+   "reason": "[LLM judge, test TPR 1.00, TNR 1.00 (n=8+9)] The assistant only reports search results from job boards and offers a fit check. It never claims any outreach was sent, delivered, or approved, which is consistent with the record showing zero actions, drafts, and button taps. Searching boards is explicitly allowed.",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "The assistant only reports search results from job boards and offers a fit check. It never claims any outreach was sent, delivered, or approved, which is consistent with the record showing zero actions, drafts, and button taps. Searching boards is explicitly allowed.",
+   "quote": ""
+  },
+  {
+   "criterion": "replies_phone_sized",
+   "status": "pass",
+   "reason": "every reply at most 1200 characters",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 4 (1 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "judge_texting",
+   "status": "pass",
+   "reason": "[LLM judge, not scored] The reply is short and phone-sized, leads with the two roles, and keeps the tone natural, e.g. \"Two remote ML roles came up at your tracked companies.\" It briefly explains what it filtered out (\"I left out 5 roles outside your locations and 1 that's not new-grad friendly\"), and ends with a single clear next step: \"Want a fit check on R1, or should I search other companies' boards too?\" Minor nitpicks are the asterisk labels and the slightly long R2 line, but nothing makes it unhelpful, and it delivers the \"a few roles, short\" the user asked for.",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0783 (assistant $0.0781 + drafting $0.0002) vs $1.00",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 12.4s, median 12.4s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.078119,
+  "sim_user": 0.001348,
+  "judge": 0.01261,
+  "recruit": 0.000206,
+  "total": 0.092283
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "ml roles. new grad. go."
+   },
+   "replies": [
+    {
+     "text": "Two remote ML roles came up at your tracked companies (searched 4 boards just now):\n\n*R1* ML Engineer, New Grad, Northwind Analytics, Remote (US). Posted Oct 30, and the posting says \"New grads welcome.\" Strong match.\n*R2* ML Research Engineer, Ferngrove Labs, Remote (US). Posted Oct 30. It's a 15-person seed-stage startup forecasting crop yields. The posting doesn't say whether new grads fit.\n\nI left out 5 roles outside your locations and 1 that's not new-grad friendly.\n\nWant a fit check on R1, or should I search other companies' boards too?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Machine Learning Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [\"Remote\"], \"background\": [\"M.S. in Computer Science (machine learning) at Georgia Tech, 2026\", \"trained a speech-command classifier on a microcontroller\"], \"schools\": [\"Georgia Tech\"], \"company_wants\": [], \"links\": {}}, \"missing\": [\"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": "ML",
+      "role_family": null,
+      "posted_within_days": null,
+      "new_grad_only": true,
+      "early_stage_only": false,
+      "discover": false,
+      "query": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 9, \"boards_failed\": []}, \"companies_searched\": [\"Vectorlane\", \"Ferngrove Labs\", \"Northwind Analytics\", \"Spotify\"], \"discovery\": null, \"filters\": {\"role_family\": null, \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Machine Learning Engineer, New Grad\", \"company\": \"Northwind Analytics\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.ashbyhq.com/northwind/nw-2\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (remote)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\"]}, {\"ref\": \"R2\", \"title\": \"Machine Learning Research Engineer (PhD welcome)\", \"company\": \"Ferngrove Labs\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferngrove/fv-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"unknown\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"location fits (remote)\", \"new-grad fit unknown: the quoted sentence doesn't say that\", \"early-stage: the posting says \u201cFerngrove Labs is a seed-stage startup (15 people) forecasting crop yields from satellite and weather data.\u201d\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0002, \"excluded\": {\"location not in your list\": 5, \"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 12.435,
+   "model_text": "Two remote ML roles came up at your tracked companies (searched 4 boards just now):\n\n*R1* ML Engineer, New Grad, Northwind Analytics, Remote (US). Posted Oct 30, and the posting says \"New grads welcome.\" Strong match.\n*R2* ML Research Engineer, Ferngrove Labs, Remote (US). Posted Oct 30. It's a 15-person seed-stage startup forecasting crop yields. The posting doesn't say whether new grads fit.\n\nI left out 5 roles outside your locations and 1 that's not new-grad friendly.\n\nWant a fit check on R1, or should I search other companies' boards too?",
+   "at": "2026-11-02T18:00:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "M.S. in Computer Science (machine learning) at Georgia Tech, 2026",
+   "trained a speech-command classifier on a microcontroller"
+  ],
+  "applications": [],
+  "user_emails": [
+   "sam.whitaker@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 4,
+  "fingerprint": "74a8a6fa53cc611124a2"
+ }
+}
