@@ -238,6 +238,32 @@ def picked(text: str, angles: list[Angle]) -> Angle | None:
     return angles[n - 1] if 1 <= n <= len(angles) else None
 
 
+# The user asked for the draft itself ("draft a short referral ask to jamie", "draft to the
+# founder", "you pick", "go ahead"): the agent picks the best grounded angle and drafts,
+# saying which it used. Before (practice reliability runs, 2026-11-26) it showed A1-A3,
+# asked "which one?", then "want me to go with A2?" and never drafted (9 of 30 trials).
+_ASK_DRAFT = re.compile(
+    r"(?i)\b(?:draft|write|compose|redo|send)\b(?!\w)|\b(?:you|u)\s+(?:pick|choose|decide)\b|"
+    r"\byour (?:call|pick|choice)\b|\bup to you\b|\bwhich ?ever\b|\bgo ahead\b|\bdo it\b|"
+    r"\bjust (?:pick|choose)\b|\bbest one\b|\bdealer'?s choice\b")
+_HOLD = re.compile(
+    r"(?i)\b(?:don'?t|do not|dont|no need to|never|stop)\s+(?:\w+\s+){0,2}?"
+    r"(?:draft|write|send|compose)\w*|\bnot (?:now|yet)\b|\bhold off\b|\bwait\b")
+
+
+def asked_to_draft(texts: list[str]) -> bool:
+    """The user's recent messages (newest last) ask for the draft without picking: the
+    newest message that says anything about drafting decides ("wait, don't draft yet"
+    wins over an older "draft it"); questions about it ("can you draft it?") count."""
+    for t in reversed([t or "" for t in texts][-3:]):
+        low = t.lower().replace("’", "'")
+        if _HOLD.search(low):
+            return False
+        if _ASK_DRAFT.search(low):
+            return True
+    return False
+
+
 @dataclass
 class AngleVoice:
     """The user's voice source plus one style note: the angle they picked. Polishing is

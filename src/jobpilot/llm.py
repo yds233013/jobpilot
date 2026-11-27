@@ -360,6 +360,9 @@ class LLMClient:
             call_id = self._trace(role, step, req, digest, attempt, started, response=raw,
                                   cost=resp.cost_usd)  # fmt: skip
             self.total_cost += resp.cost_usd
+            from jobpilot.monitor import turns  # the chat turn this call belongs to, if any
+
+            turns.llm(resp.cost_usd if self.mode != "replay" else 0.0)
             return LLMResponse(**{**resp.__dict__, "call_id": call_id})
 
     def _gate(self) -> LLMGate | None:

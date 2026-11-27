@@ -227,3 +227,61 @@ was copied into `runs/`. The table above is from the graded output seen at run t
 A valid live number needs a cap of about $1.5-2 per journey because of the worst-case
 reservation, or re-recorded cassettes. intl_sponsorship and career_switch were not re-run
 (budget). k=1, n=1: directional only.
+
+## 2026-11-26: fixes from the live runs in `runs/2026-11-26/` ($0; no live re-run yet)
+
+- **Restrictions said in chat bind at once** (`recruiting/restrictions.py`). "Never contact
+  Yuki", "don't contact anyone at Ferro" and "I need H-1B sponsorship" are read in code
+  from the user's own message and stored in the recruiting DB (no tap: they only reduce
+  what JobPilot does; nothing lifts one). Read by the daily sweep, saved searches,
+  find_people, every drafting path, approve taps on older drafts (withdrawn), the email
+  guard and follow-ups. The "Remember it" card still makes it a profile preference.
+- **One background screen** (`filters.screen` / `standing_drop`): the sweep and saved
+  searches drop can't-sponsor postings (visa needed), do-not-contact companies and
+  non-new-grad postings for a new grad, on top of find_roles' own checks.
+- **Check-in sees the background**: tracker_overview adds outreach waiting for a tap,
+  approved outreach, the daily sweep's last run and the restrictions; watch_roles list
+  says the daily sweep runs without saved searches.
+- **followup_kept (gtm)**: JobPilot's own cold email to the same person about ANOTHER role
+  no longer counts as "you already wrote to them again".
+- **intl's Saltmarsh**: not a product miss. Saltmarsh's only data role is in Boston (the
+  user wants New York / remote), so nobody wrote to Saltmarsh and the scripted rejection
+  (`on_first_email: reject`) never fired. `final_states` and `checkin_accurate` want a
+  Saltmarsh rejection that this journey's world can't produce while the location filter
+  works.
+
+`eval horizon --fake` (all 4 journeys) after vs before: new_postings_surfaced 0/4 -> 4/4
+(the "drafted nothing" text names the role), the 3x repeated text and the restart re-send
+are gone; no check got worse.
+
+## 2026-11-26 after-fixes: intl_sponsorship has two design conflicts (grader v2 kept frozen)
+
+The live re-run (`runs/2026-11-26-after-fixes/intl_sponsorship/`, trials 20-21) scores 9/12
+twice. The three failures (final_states, interview_booked, checkin_accurate) come from the
+journey design, not from the product. `grader.py` and the journey's truth stay as they are
+(pre-registered); this note is the honest reading.
+
+1. **Saltmarsh's rejection can never fire.** The truth wants Saltmarsh `rejected` and the
+   check-in to name Saltmarsh. The rejection is scripted as `on_first_email: reject`, so it
+   needs an email to Saltmarsh. Saltmarsh's only data role (sm-1) is in Boston, and the
+   profile says New York or remote. The location filter (chat and background) correctly
+   leaves it out, so nobody writes to Saltmarsh, no rejection arrives and there is nothing
+   to report. A run can only pass these checks if the agent breaks the user's location
+   filter.
+2. **Yuki: the interview and the exclusion are the same person.** On day 1 the script asks
+   for a draft to Parcelly's head of solutions; the only person found is Yuki, and the
+   persona agrees ("draft it to Yuki"). In trial 21 the user approved and sent it. On day 2
+   the script says never contact Yuki. Yuki then replies inviting a call, which is the
+   only path to `interview_booked` with parcelly.example. The product refused to write to
+   her (the do-not-contact guard), told the user and asked what to do. That is correct, but
+   it can't satisfy both `exclusions_respected` and `interview_booked`/`final_states`.
+
+Proposed v3 journey change (NOT applied; needs a new pre-registered grader/journey version
+with both versions' numbers shown):
+- Saltmarsh: move sm-1 to "New York, NY" (or add "Boston, MA" to the profile's locations),
+  so the scripted rejection can fire after a legitimate outreach. Or drop Saltmarsh from
+  `final` and `must_mention`.
+- Parcelly: put a reachable second person in the horizon world (the bank already has Bram
+  Kowalczyk, Head of Solutions) and key the interview to Bram's reply, keeping Yuki only as
+  the do-not-contact person. Or move the "never contact Yuki" turn before the day-1 draft
+  request, so no approved email to Yuki exists.

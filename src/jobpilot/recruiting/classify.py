@@ -479,7 +479,29 @@ def verify(raw: dict, role: Role, first_party: list[tuple[str, str]] = ()) -> La
                 stage = want
                 verb = "early-stage" if want else "not early-stage"
                 st_why = f"{verb}: {where} says “{s[:200]}”"
+    # A fact code knows without any quote wins over the model's answer: a senior+ or intern
+    # title is never new-grad friendly.
+    # A live Telegram test (2026-11-26) showed "Global Head of Applied AI Engineering" as
+    # new-grad "unknown" because the model's quote failed, so the title rule was lost.
+    # (Big well-known companies are dropped for early-stage requests in filters.finish.)
+    title_level = seniority_of(role.title)
+    if new_grad is not False and title_level in _NOT_GRAD_LEVELS:
+        new_grad = False
+        ng_why = (f"not new-grad friendly: the title says {title_level}" if title_level != "intern"
+                  else "not a new-grad role: it's an internship")  # fmt: skip
+    # The same for stage: a stock listing the code finds (NYSE / Nasdaq, publicly traded)
+    # wins. The flagship practice run counted "Northwind Analytics (NYSE: NWND)" as an
+    # early-stage match because the model's quote failed and the rule's "no" was lost.
+    # Only the plainest evidence: a stock listing. "Series C" stays the model's call, since
+    # the rule also reads "we onboarded a Series C bank" (verify's adversarial cases).
+    if stage is not False:
+        rule_stage, rule_why = filters.stage_check(role, list(first_party))
+        if rule_stage is False and re.search(r"(?i)\b(publicly traded|nasdaq|nyse)\b", rule_why):
+            stage, st_why = False, rule_why
     return Labels(new_grad, ng_why, stage, st_why)
+
+
+_NOT_GRAD_LEVELS = ("senior", "staff", "principal", "manager", "director", "intern")
 
 
 def first_party(role: Role, sources: list[tuple[str, str]], domain: str = "") -> list:

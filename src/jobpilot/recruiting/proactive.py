@@ -93,7 +93,21 @@ class ProactiveMixin:
         action = str(a.get("action") or "").lower()
         if action == "list":
             ws = watch.active(conn)
-            return json.dumps({"watches": [
+            from jobpilot.recruiting import overview, store
+
+            sweep = None
+            try:
+                if store.get_state(conn, "last_sweep"):
+                    from jobpilot.recruiting import config as rconfig
+
+                    sweep = overview.daily_sweep(conn, rconfig.load(self.cfg), self.cfg.tz)
+            except Exception:  # noqa: BLE001 - the list itself still answers
+                log.exception("daily sweep summary failed")
+            extra = {"daily_role_sweep": sweep, "about_daily_role_sweep": (
+                "Separate from saved searches: it already looks for new roles every day "
+                "and drafts outreach for the user's tap. Never say you haven't been "
+                "looking for roles.")} if sweep else {}  # fmt: skip
+            return json.dumps({**extra, "watches": [
                 {"number": w.id, "name": w.name, "looks_for": watch.describe(w.args),
                  "since": w.created_at[:10], "roles_texted": watch.shown_count(conn, w.id),
                  "last_checked": w.last_day, "note": w.last_note} for w in ws],

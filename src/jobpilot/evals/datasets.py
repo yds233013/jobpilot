@@ -119,9 +119,37 @@ def unique_ids(cases) -> list[dict]:
     return out
 
 
+def production_scenarios_path() -> Path:
+    """Assistant scenarios pinned from real chat turns (``jobpilot eval pin chat:turn:N``,
+    or ``p`` in ``jobpilot monitor review``). The user's own words, redacted: they live in
+    the eval home, never in the repo."""
+    return evals_home() / "production_scenarios.yaml"
+
+
+def production_scenarios() -> list[dict]:
+    path = production_scenarios_path()
+    if not path.exists():
+        return []
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    return [s for s in data if isinstance(s, dict) and s.get("id")]
+
+
+def add_production_scenario(scenario: dict) -> None:
+    from jobpilot.config import ensure_private_dir, write_private_file
+
+    rows = production_scenarios()
+    if any(s["id"] == scenario["id"] for s in rows):
+        raise JobPilotError(f"{scenario['id']} is already pinned (jobpilot eval pins)")
+    ensure_private_dir(evals_home(), dedicated=True)
+    write_private_file(production_scenarios_path(),
+                       yaml.safe_dump([*rows, scenario], sort_keys=False, allow_unicode=True))
+
+
 def pinned_assistant_ids() -> list[str]:
-    """Assistant scenarios pinned by ``jobpilot eval pin``: the gate requires them to pass."""
-    return [r["case"]["id"] for r in read_jsonl(REGRESSIONS) if r.get("suite") == "assistant"]
+    """Assistant scenarios pinned by ``jobpilot eval pin``: the gate requires them to pass
+    (the committed regressions plus any pinned from production chat turns)."""
+    return [r["case"]["id"] for r in read_jsonl(REGRESSIONS) if r.get("suite") == "assistant"] \
+        + [s["id"] for s in production_scenarios()]  # fmt: skip
 
 
 def fixed_sample(cases: list[dict], n: int) -> list[dict]:

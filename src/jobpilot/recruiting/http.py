@@ -11,6 +11,7 @@ import time
 from collections.abc import Callable
 
 from jobpilot.errors import JobPilotError, SendBlockedError
+from jobpilot.send_guard import ResponseTooLargeError
 
 log = logging.getLogger(__name__)
 
@@ -71,6 +72,8 @@ def fetch_json(
             status, rh, content = fetch(url, method, body, hdrs)
         except SendBlockedError:
             raise
+        except ResponseTooLargeError as e:  # the same answer every time: never retried
+            last = FetchError(str(e), retryable=False)
         except Exception as e:  # noqa: BLE001 - network: timeouts, DNS, TLS, resets
             last = FetchError(f"{type(e).__name__}: {e}", retryable=True)
         else:

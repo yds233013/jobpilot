@@ -40,7 +40,7 @@ import threading
 from contextlib import contextmanager
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from jobpilot.errors import SendBlockedError
+from jobpilot.errors import JobPilotError, SendBlockedError
 
 _SEG = r"[^/]+"
 _GMAIL = "gmail.googleapis.com"
@@ -564,6 +564,23 @@ def check_public_request(uri: str, method: str = "GET") -> None:
         )
 
 
+PUBLIC_MAX_BYTES = 25_000_000  # the largest job-board JSON seen is a few MB
+PUBLIC_DEADLINE_S = 60.0  # wall clock per request: connect, headers and body together
+
+
+class ResponseTooLargeError(JobPilotError):
+    """A public API answered with more than ``max_bytes`` (after decompression)."""
+
+
+def _public_connection(host: str, timeout: float):
+    """An HTTPS connection to an allow-listed host (certificate checked). Tests replace it."""
+    import http.client
+    import ssl
+
+    return http.client.HTTPSConnection(host, 443, timeout=timeout,
+                                       context=ssl.create_default_context())  # fmt: skip
+
+
 def public_request(
     url: str,
     method: str = "GET",
@@ -571,14 +588,66 @@ def public_request(
     body: bytes | None = None,
     headers: dict[str, str] | None = None,
     timeout: float = 20,
+    max_bytes: int = PUBLIC_MAX_BYTES,
+    deadline_s: float = PUBLIC_DEADLINE_S,
 ) -> tuple[int, dict[str, str], bytes]:
     """One request to an allow-listed public data API: (status, headers, body). Redirects
-    are not followed (a 3xx comes back as a status)."""
+    are not followed (a 3xx comes back as a status). The body is read as it streams in
+    and the read stops at ``max_bytes`` (gzip is unpacked as it arrives, so the cap is
+    on the unpacked size): over it, :class:`ResponseTooLargeError`. A declared
+    Content-Length over the cap is refused before reading anything."""
+    import time
+    import zlib
+
     check_public_request(url, method)
-    http = _raw_http(timeout)
-    http.follow_redirects = False
-    resp, content = http.request(url, method.upper(), body=body, headers=headers or {})
-    return int(resp.status), {str(k).lower(): str(v) for k, v in dict(resp).items()}, content
+    parts = urlsplit(str(url))
+    path = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+    hdrs = {"Accept-Encoding": "gzip", **(headers or {})}
+    if isinstance(body, str):
+        body = body.encode()
+    end = time.monotonic() + deadline_s
+    conn = _public_connection((parts.hostname or "").lower(), timeout)
+    try:
+        conn.request(method.upper(), path, body=body, headers=hdrs)
+        resp = conn.getresponse()
+        rh = {str(k).lower(): str(v) for k, v in resp.getheaders()}
+        try:
+            declared = int(rh.get("content-length", "") or -1)
+        except ValueError:
+            declared = -1
+        if declared > max_bytes:
+            raise ResponseTooLargeError(f"{parts.hostname} answered with {declared} bytes "
+                                        f"(the cap is {max_bytes})")  # fmt: skip
+        gz = "gzip" in rh.get("content-encoding", "").lower()
+        unzip = zlib.decompressobj(16 + zlib.MAX_WBITS) if gz else None
+        chunks: list[bytes] = []
+        got = 0
+
+        def add(data: bytes) -> None:
+            nonlocal got
+            got += len(data)
+            if got > max_bytes:
+                raise ResponseTooLargeError(f"{parts.hostname} sent over {max_bytes} bytes")
+            chunks.append(data)
+
+        while True:
+            if time.monotonic() > end:
+                raise TimeoutError(f"the response took over {deadline_s:.0f}s")
+            raw = resp.read1(65536)
+            if not raw:
+                break
+            if unzip is None:
+                add(raw)
+                continue
+            while raw:  # never unpack more than the cap allows at once (a gzip bomb)
+                add(unzip.decompress(raw, max_bytes + 1 - got))
+                raw = unzip.unconsumed_tail
+        if unzip is not None:
+            add(unzip.flush())
+            rh.pop("content-encoding", None)
+        return int(resp.status), rh, b"".join(chunks)
+    finally:
+        conn.close()
 
 
 def resolve_host(host: str) -> list[str]:

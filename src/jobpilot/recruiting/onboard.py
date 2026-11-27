@@ -217,14 +217,69 @@ def told_lines(texts: list[str]) -> list[str]:
         # a message that carries text aimed at an AI is someone else's text, all of it
         if not t or is_pasted(t) or instructiony(t):
             continue
+        # "i graduated december 2025, not may 2026": the corrected part is a fact (the
+        # negated sentence as a whole was dropped, so drafts kept the old value)
+        for new, _old in corrections([t]):
+            if new not in out:
+                out.append(new[:300])
         for s in re.split(r"(?<=[.!?;])\s+|\n+", t):
             s = " ".join(s.split())
+            # how they know the person ("we just connected on linkedin, never talked"): a
+            # negated sentence, but one a draft must respect (never imply more than this)
+            if _RELATION_TOLD.search(s) and "?" not in s:
+                if s not in out:
+                    out.append(s[:300])
+                continue
             if (len(s) < 12 or "?" in s or _NEGATION.search(s) or _REQUEST_START.search(s)
                     or _NOT_ME.search(s) or not (_ME.search(s) or _SELF_FACT.search(s))):
                 continue
             if s not in out:
                 out.append(s[:300])
     return out[-MAX_TOLD:]
+
+
+_RELATION_TOLD = re.compile(
+    r"(?i)\b(?:(?:just |only )?connected (?:on|via) linkedin|never (?:talked|spoken|met|"
+    r"chatted|worked)|haven'?t (?:talked|spoken|met|chatted)|don'?t (?:really )?know "
+    r"(?:him|her|them)|we'?ve never"
+    # how they DO know them ("I already know simon, we met at a berkeley startup event
+    # last month": a live Telegram test, 2026-11-26, lost it to the "we" rule and the bot
+    # said the redone note used it when it didn't)
+    r"|we\s+(?:first\s+)?met\s+(?:at|in|during|through|via|last|on|when|a\s+few)"
+    r"|i\s+met\s+(?:him|her|them|[A-Z]\w+)\s+(?:at|in|during|through|via|last|on|when)"
+    r"|i\s+(?:already\s+|actually\s+|personally\s+)?know\s+(?:him|her|them|[A-Z]\w+)\b(?!\s+(?:how|what|why|if|whether))"
+    r"|we\s+(?:used\s+to\s+)?work(?:ed)?\s+together|we\s+(?:were|are)\s+(?:classmates|teammates|"
+    r"friends|colleagues|roommates))\b")
+# "X, not Y" / "X instead of Y" in the user's own message: a correction of Y to X
+_CORR = re.compile(r"(?i)^(?P<new>.{6,120}?)\s*,?\s+(?:not|rather than|instead of)\s+"
+                   r"(?P<old>[^,;!?]{2,60}?)\s*[.!]?$")
+_CORR_LEAD = re.compile(r"(?i)^(?:(?:oh\s+)?wait|sorry|oops|actually|also|and|so|correction|"
+                        r"a correction|quick correction|one correction|to correct that)"
+                        r"[\s,:!-]+")
+
+
+def corrections(texts: list[str]) -> list[tuple[str, str]]:
+    """(the corrected statement, the old value) for every "X, not Y" the user typed:
+    "wait, correction: i graduated december 2025, not may 2026" ->
+    ("i graduated december 2025", "may 2026")."""
+    out: list[tuple[str, str]] = []
+    for t in texts:
+        if not t or is_pasted(t):
+            continue
+        for s in re.split(r"(?<=[.!?;])\s+|\n+|(?<=,)\s+and\s+|\.\s*and\s+", t):
+            s = " ".join(s.split()).strip()
+            s = s.rsplit(":", 1)[-1].strip() if ":" in s else s
+            while (m := _CORR_LEAD.match(s)):
+                s = s[m.end():]
+            m = _CORR.match(s)
+            if not m or "?" in s:
+                continue
+            new, old = m.group("new").strip(" ,"), m.group("old").strip(" ,.")
+            if not old or _REQUEST_START.match(new) and not _ME.search(new):
+                continue
+            if (new, old) not in out:
+                out.append((new, old))
+    return out
 
 
 _X_END = r"(?=\s*(?:[.,;!?]|$|\s(?:and|just|please|pls|completely|entirely|this time|"
@@ -411,6 +466,11 @@ def check_grounded(
     for f, vals in lists.items():
         for v in vals:
             if v in existing.get(f, []):
+                continue
+            # a verbatim, un-negated part of a line the user already saved by tapping (a
+            # correction keeps "B.S. in Statistics from NYU" from "B.S. in Statistics from
+            # NYU, graduated May 2026": horizon 2026-11-26 refused it); still needs the tap
+            if f != "seniority" and claimed(v, list(existing.get(f, []))):
                 continue
             ok = level_claimed(v, recent, asked) if f == "seniority" else claimed(v, recent)
             if not ok:

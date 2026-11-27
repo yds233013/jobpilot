@@ -37,6 +37,9 @@ triage_model = "claude-sonnet-5-5"
 agent_model = "claude-opus-5-5"
 judge_model = "claude-opus-5-5"  # reserved for Phase 3
 triage_effort = "low"
+# "api" (default) or "local": the RL-trained 0.5B model on this Mac (RL_TRIAGE_RESULTS.md;
+# never auto-applies tracker changes; refused in hosted mode).
+triage_backend = "api"
 agent_effort = "medium"
 # Tracker changes are applied automatically only from a verified sender, with every
 # evidence quote found in the email, and at least this confidence; else a suggestion.
@@ -54,6 +57,9 @@ follow_up_max_age_days = 21
 # Phase 7 assistant (the chief of staff you text): model and effort for its chat loop.
 assistant_model = "claude-opus-5-5"
 assistant_effort = "medium"
+# Local mode only: the most the chat's model may spend in one UTC day (dollars). Past it the
+# chat says so and stops calling the model until midnight UTC; buttons still work.
+chat_daily_usd_cap = 10.0
 
 # Assistant over Telegram (Phase 7). The bot token lives in telegram.toml, never here.
 # telegram_owner_chat_id is set by `jobpilot telegram setup` (pairing); leave it alone.
@@ -100,6 +106,7 @@ _KNOWN_KEYS = {
     # Phase 7, assistant core (Engineer A)
     "assistant_model",
     "assistant_effort",
+    "chat_daily_usd_cap",
     # Phase 7, channel + service (Engineer B)
     "telegram_owner_chat_id",
     "quiet_hours",
@@ -112,6 +119,7 @@ _KNOWN_KEYS = {
     "daily_usd_cap",
     "job_kinds_enabled",
     "triage_concurrency",
+    "triage_backend",
     "watched_poll_seconds",
 }
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
@@ -210,6 +218,7 @@ class Config:
     # Phase 7, assistant core (Engineer A)
     assistant_model: str = "claude-opus-5-5"
     assistant_effort: str = "medium"
+    chat_daily_usd_cap: float = 10.0  # local chat model spend per UTC day (hosted: budget.py)
     # Phase 7, channel + service (Engineer B)
     telegram_owner_chat_id: str = ""
     quiet_hours: tuple[time, time] | None = (time(22, 0), time(8, 0))
@@ -225,6 +234,8 @@ class Config:
     watched_poll_seconds: int = 60
     # triage model calls in flight per run (review change 7); writes stay in date order
     triage_concurrency: int = 1
+    # "api" (default) | "local" (RL_TRIAGE_RESULTS.md; suggestions only, never hosted)
+    triage_backend: str = "api"
 
     @property
     def digests_path(self) -> Path:
@@ -375,9 +386,18 @@ def load_config(home: Path | None = None) -> Config:
         return v
 
     hosted = _bool("hosted_mode", False) or os.environ.get("JOBPILOT_HOSTED") == "1"
+    triage_backend = raw.get("triage_backend", "api")
+    if triage_backend not in ("api", "local"):
+        raise ConfigError('triage_backend must be "api" or "local"')
+    if triage_backend == "local" and hosted:
+        raise ConfigError('triage_backend = "local" runs on your own Mac only, not hosted')
     cap = raw.get("daily_usd_cap", 5.0)
     if isinstance(cap, bool) or not isinstance(cap, int | float) or not 0 < cap <= 1000:
         raise ConfigError("daily_usd_cap must be a number of dollars from 0 to 1000")
+    chat_cap = raw.get("chat_daily_usd_cap", 10.0)
+    if isinstance(chat_cap, bool) or not isinstance(chat_cap, int | float) \
+            or not 0 < chat_cap <= 1000:  # fmt: skip
+        raise ConfigError("chat_daily_usd_cap must be a number of dollars from 0 to 1000")
 
     kinds = raw.get("job_kinds_enabled", [])
     if not isinstance(kinds, list):
@@ -427,8 +447,10 @@ def load_config(home: Path | None = None) -> Config:
         # hosted friends run without the Phase 2 drafting agent unless their config says so
         agent_drafting_enabled=_bool("agent_drafting_enabled", not hosted),
         daily_usd_cap=float(cap),
+        chat_daily_usd_cap=float(chat_cap),
         job_kinds_enabled=tuple(dict.fromkeys(kinds)),
         watched_poll_seconds=_int("watched_poll_seconds", 60, 15, 3600),
         # hosted: 4 (the first brief's 40 messages in time); local: one at a time
         triage_concurrency=_int("triage_concurrency", 4 if hosted else 1, 1, 8),
+        triage_backend=triage_backend,
     )

@@ -26,4 +26,22 @@
     {% empty %}<tr><td colspan="8" class="muted">No users yet.</td></tr>{% endfor %}
   </table>
 </section>
+<section class="card scroll">
+  <h2>Chat health, last {{ chat_health.days }} days</h2>
+  <p class="small muted">From each user's own chat traces. Success is a proxy: asks with no failure flag. Details: <code>jobpilot-admin health --user u_x</code>.</p>
+  <dl class="status">
+    <dt>Asks</dt><dd>{{ chat_health.asks }} ({{ chat_health.flagged }} flagged)</dd>
+    <dt>Task success</dt><dd>{% if chat_health.success is not None %}{% widthratio chat_health.success 1 100 %}%{% else %}-{% endif %}</dd>
+    <dt>Approve rate</dt><dd>{% if chat_health.approve_rate is not None %}{% widthratio chat_health.approve_rate 1 100 %}%{% else %}-{% endif %} ({{ chat_health.approved }} approved, {{ chat_health.declined }} declined)</dd>
+    <dt>Cost per turn</dt><dd>${{ chat_health.cost_per_turn|floatformat:3 }}</dd>
+  </dl>
+  <table>
+    <tr><th>user</th><th>asks</th><th>flagged</th><th>approved</th><th>declined</th><th>$/turn</th><th>p50 s</th><th>p90 s</th><th>flags</th></tr>
+    {% for u in chat_health.rows %}
+    <tr><td><code>{{ u.user_id }}</code></td><td>{{ u.asks }}</td><td>{{ u.flagged }}</td><td>{{ u.approved }}</td><td>{{ u.declined }}</td>
+      <td>{{ u.cost_per_turn|floatformat:3 }}</td><td>{% widthratio u.p50_ms 1000 1 %}</td><td>{% widthratio u.p90_ms 1000 1 %}</td>
+      <td>{% for k, v in u.flags.items %}{{ k }} {{ v }}{% if not forloop.last %} · {% endif %}{% empty %}none{% endfor %}</td></tr>
+    {% empty %}<tr><td colspan="9" class="muted">No chat traces yet.</td></tr>{% endfor %}
+  </table>
+</section>
 {% endblock %}

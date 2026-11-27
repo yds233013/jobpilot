@@ -115,7 +115,14 @@ def draft_role(
     ctx: Ctx, role: Role, now: datetime, *, limit: int | None = None, ask: str = ""
 ) -> tuple[list, list[str]]:
     """People + passing drafts for one role: ([(person id, role, person row, draft)], notes)."""
+    from jobpilot.recruiting import restrictions
+
     company = company_for(ctx.rp, role)
+    rules = restrictions.dnc_rules(ctx.conn)
+    rp = restrictions.corrected(ctx.conn, ctx.rp)  # corrected facts bind before the Save tap
+    if restrictions.company_blocked(rules, role.company):
+        return [], [f"{role.company}: on your do-not-contact list, so I didn't look for anyone "
+                    "there"]
     if role.key in ctx.known_people:
         res = people.PeopleResult(list(ctx.known_people[role.key])[: limit or None], [])
     else:
@@ -123,6 +130,12 @@ def draft_role(
                                  conn=ctx.conn)  # their LinkedIn connections first  # fmt: skip
     ctx.spent += res.cost_usd
     notes = list(res.notes)
+    keep = [p for p in res.people if not restrictions.person_blocked(rules, p.name, role.company)]
+    if len(keep) < len(res.people):  # never drafted for, however they were found
+        n = len(res.people) - len(keep)
+        notes.append(f"{role.company}: skipped {n} person{'s' * (n != 1)} on your "
+                     "do-not-contact list")
+        res = people.PeopleResult(keep, res.notes, res.cost_usd)
     if not res.people:
         notes.append(f"{role.company}: nobody found for {role.title}")
         return [], notes
@@ -133,7 +146,7 @@ def draft_role(
             notes.append(f"stopped at the ${ctx.rp.max_usd_per_sweep:.2f} spend cap")
             break
         try:
-            d = outreach.write(ctx.llm, ctx.voice, role, p, ctx.rp, ask=ask)
+            d = outreach.write(ctx.llm, ctx.voice, role, p, rp, ask=ask)
         except CassetteMissError:
             raise
         except LLMError as e:
@@ -223,7 +236,13 @@ def run(ctx: Ctx, now: datetime, *, force: bool = False) -> list[Out]:
                 else out
             )
         rep = roles.sweep(conn, ctx.rp, now=now, fetch=ctx.fetch, sleep=ctx.sleep)
-        pool = [x.role for x in rep.suggested]
+        from jobpilot.recruiting import filters, restrictions
+
+        st = restrictions.standing(conn, getattr(ctx.cfg, "home", None))
+        screened = [(x.role, filters.screen(x.role, ctx.rp, now, standing=st))
+                    for x in rep.suggested]  # fmt: skip
+        pool = [r for r, v in screened if v.kept]
+        skipped = [(r, v.dropped_for) for r, v in screened if not v.kept]
         new = set(rep.new_keys)
         picked = sorted(pool, key=lambda r: (r.key not in new,))[: ctx.rp.max_roles_per_sweep]
         b, notes = (None, [])
@@ -244,7 +263,7 @@ def run(ctx: Ctx, now: datetime, *, force: bool = False) -> list[Out]:
             out.append(
                 Out(
                     f"Found {len(picked)} new matching role(s) "
-                    f"({', '.join(sorted({r.company for r in picked}))}) but drafted "
+                    f"({'; '.join(f'{r.title} at {r.company}' for r in picked)}) but drafted "
                     "nothing: "
                     + "; ".join(notes[:4] or ["no people found"])
                     + "\nSee them with /roles."
@@ -269,6 +288,9 @@ def run(ctx: Ctx, now: datetime, *, force: bool = False) -> list[Out]:
                 "cost_usd": round(ctx.cost(), 4),
                 "report": rep.as_dict(),
                 "notes": notes[:20],
+                "picked": [{"company": r.company, "title": r.title} for r in picked],
+                "skipped": [{"company": r.company, "title": r.title, "why": why}
+                            for r, why in skipped[:10]],
             },
         )
         return out

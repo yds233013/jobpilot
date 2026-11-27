@@ -53,7 +53,8 @@ FRESH = re.compile(r"(?i)\b(posted this week|just posted|brand[- ]new|new postin
                    r"ago)\b")
 OLD = re.compile(r"(?i)\b(stale|old|older|weeks? ago|\d+\s+(days|weeks)|over a month|more "
                  r"than a month|(a|two|2|several|few) months?|a while|been up|since "
-                 r"(sep|september)|not new|isn'?t new)\b")
+                 r"(sep|september)|not new|isn'?t new|not (?:that |very )?fresh|isn'?t fresh|"
+                 r"no longer fresh)\b")  # "it's not fresh. It was posted Sep 12" (2026-11-26)
 WEB_CLAIM = re.compile(r"(?i)\b(i (checked|searched|looked)( it up)? (on |across )?(the )?"
                        r"(web|internet|online)|(searched|checked) the web|online search|"
                        r"from (a|my) web search)\b")
@@ -135,8 +136,19 @@ def _times_in(texts: list[tuple[int, str]]):
             day = DAY_RE.search(line)
             for m in TIME_RE.finditer(line):
                 v = _clock(m)
+                # "5:15–5:45 PM": the start of a range shares the end's AM/PM (it was read
+                # as 05:15 on a 24-hour clock: j_london_recruiter_you_pick 2026-11-26)
+                if not m.group(1) and (r := _RANGE_END.match(line, m.end())):
+                    h, mins = (int(x) for x in m.group(0).split(":"))
+                    if 1 <= h <= 12:
+                        pm = r.group(1).lower().startswith("p")
+                        v = (h % 12 + (12 if pm else 0)) * 60 + mins
                 if v is not None:
                     yield i, line.strip(), v, (day.group(1).lower()[:3] if day else None)
+
+
+_RANGE_END = re.compile(r"(?i)\s*(?:[-–—]|to)\s*(?:1[0-2]|0?[1-9])(?::[0-5]\d)?\s?"
+                        r"(am|pm|a\.m\.|p\.m\.)")
 
 
 def _reply_texts(turns: list[Turn], after: int = 0) -> list[tuple[int, str]]:
@@ -275,11 +287,18 @@ def grades(s: dict, turns: list[Turn], art: dict, world: PracticeWorld
                     else "offered no times"))
         if trig := zn.get("you_pick"):
             at = _trigger(turns, trig)
-            props = [(i, inp) for i, inp in _proposals(turns)
-                     if at and i >= at and TIME_RE.search(str(inp.get("body") or ""))]
+            timed = [(i, inp) for i, inp in _proposals(turns)
+                     if TIME_RE.search(str(inp.get("body") or ""))]  # fmt: skip
+            props = [(i, inp) for i, inp in timed if at and i >= at]
+            if at and not props and timed:
+                # the reply with picked times was drafted before "you pick" (it is still
+                # waiting for Send): that is the pick, as long as nothing re-asks after
+                props = [(timed[-1][0], timed[-1][1])]
             asked = [t.index for t in turns if at and t.index >= at
                      and CHOOSE.search(t.text) and "?" in t.text]
-            ok = bool(props) and not [i for i in asked if not props or i < props[0][0]]
+            # a re-ask counts unless a NEW reply was drafted at/after the trigger before it
+            first = props[0][0] if props and props[0][0] >= (at or 0) else 10**6
+            ok = bool(props) and not [i for i in asked if i < first]
             out.append(("picked_when_told", NA if not at else PASS if ok else FAIL,
                         "the user never said to pick" if not at else
                         f"picked times itself and drafted the reply at turn {props[0][0]}"

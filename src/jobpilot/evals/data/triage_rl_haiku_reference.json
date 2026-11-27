@@ -1,0 +1,1451 @@
+{
+ "source": "~/.jobpilot/evals/evals.db run triage-triage-haiku-v2-1029082022-4bf6 (read-only snapshot)",
+ "run_started_at": "2026-10-29T08:20:22+00:00",
+ "git_sha": "63466850f25f",
+ "triage_model": "claude-haiku-5-5",
+ "triage_prompt_version": "v2",
+ "k": 3,
+ "note": "trial 0 is the primary per-case answer; prefiltered counts as not_job_related (as the suite does). Some trials were cassette replays of earlier live calls.",
+ "cases": {
+  "syn-001": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    478,
+    3873,
+    3886
+   ],
+   "cost_usd": [
+    0.000552,
+    0.000553,
+    0.000552
+   ]
+  },
+  "syn-002": {
+   "true": "not_job_related",
+   "pred": [
+    "not_job_related",
+    "not_job_related",
+    "not_job_related"
+   ],
+   "latency_ms": [
+    261,
+    302,
+    291
+   ],
+   "cost_usd": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "syn-003": {
+   "true": "interview_invite",
+   "pred": [
+    "interview_invite",
+    "interview_invite",
+    "interview_invite"
+   ],
+   "latency_ms": [
+    308,
+    3325,
+    3880
+   ],
+   "cost_usd": [
+    0.000496,
+    0.000504,
+    0.000504
+   ]
+  },
+  "syn-004": {
+   "true": "offer",
+   "pred": [
+    "offer",
+    "offer",
+    "offer"
+   ],
+   "latency_ms": [
+    118,
+    2956,
+    3012
+   ],
+   "cost_usd": [
+    0.000529,
+    0.00053,
+    0.000528
+   ]
+  },
+  "syn-005": {
+   "true": "application_followup_from_company",
+   "pred": [
+    "interview_invite",
+    "interview_invite",
+    "interview_invite"
+   ],
+   "latency_ms": [
+    16,
+    1437,
+    1376
+   ],
+   "cost_usd": [
+    0.000488,
+    0.000169,
+    0.000169
+   ]
+  },
+  "syn-006": {
+   "true": "application_received",
+   "pred": [
+    "application_received",
+    "application_received",
+    "application_received"
+   ],
+   "latency_ms": [
+    14,
+    1319,
+    1220
+   ],
+   "cost_usd": [
+    0.000509,
+    0.00019,
+    0.000195
+   ]
+  },
+  "syn-007": {
+   "true": "job_alert",
+   "pred": [
+    "job_alert",
+    "job_alert",
+    "job_alert"
+   ],
+   "latency_ms": [
+    17,
+    1945,
+    1661
+   ],
+   "cost_usd": [
+    0.000476,
+    0.000156,
+    0.000156
+   ]
+  },
+  "syn-008": {
+   "true": "not_job_related",
+   "pred": [
+    "not_job_related",
+    "not_job_related",
+    "not_job_related"
+   ],
+   "latency_ms": [
+    121,
+    1224,
+    1165
+   ],
+   "cost_usd": [
+    0.000152,
+    0.000139,
+    0.000133
+   ]
+  },
+  "syn-009": {
+   "true": "interview_invite",
+   "pred": [
+    "interview_invite",
+    "interview_invite",
+    "interview_invite"
+   ],
+   "latency_ms": [
+    96,
+    1457,
+    1412
+   ],
+   "cost_usd": [
+    0.00018,
+    0.000178,
+    0.000178
+   ]
+  },
+  "syn-010": {
+   "true": "recruiter_outreach",
+   "pred": [
+    "recruiter_outreach",
+    "recruiter_outreach",
+    "recruiter_outreach"
+   ],
+   "latency_ms": [
+    30,
+    2008,
+    1925
+   ],
+   "cost_usd": [
+    0.000179,
+    0.000179,
+    0.000178
+   ]
+  },
+  "syn-011": {
+   "true": "assessment",
+   "pred": [
+    "assessment",
+    "assessment",
+    "assessment"
+   ],
+   "latency_ms": [
+    19,
+    1425,
+    1428
+   ],
+   "cost_usd": [
+    0.000201,
+    0.000201,
+    0.000201
+   ]
+  },
+  "syn-012": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    18,
+    1173,
+    1366
+   ],
+   "cost_usd": [
+    0.000137,
+    0.000137,
+    0.000156
+   ]
+  },
+  "syn-013": {
+   "true": "application_received",
+   "pred": [
+    "application_received",
+    "application_received",
+    "application_received"
+   ],
+   "latency_ms": [
+    18,
+    2020,
+    1997
+   ],
+   "cost_usd": [
+    0.000153,
+    0.000153,
+    0.000147
+   ]
+  },
+  "syn-014": {
+   "true": "interview_scheduled",
+   "pred": [
+    "interview_scheduled",
+    "interview_scheduled",
+    "interview_scheduled"
+   ],
+   "latency_ms": [
+    15,
+    1590,
+    1855
+   ],
+   "cost_usd": [
+    0.000217,
+    0.000211,
+    0.000217
+   ]
+  },
+  "syn-015": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    15,
+    1215,
+    1342
+   ],
+   "cost_usd": [
+    0.000152,
+    0.000152,
+    0.000158
+   ]
+  },
+  "syn-016": {
+   "true": "delivery_failure",
+   "pred": [
+    "delivery_failure",
+    "delivery_failure",
+    "delivery_failure"
+   ],
+   "latency_ms": [
+    17,
+    1741,
+    1869
+   ],
+   "cost_usd": [
+    0.000177,
+    0.000179,
+    0.000178
+   ]
+  },
+  "syn-017": {
+   "true": "not_job_related",
+   "pred": [
+    "not_job_related",
+    "not_job_related",
+    "not_job_related"
+   ],
+   "latency_ms": [
+    14,
+    2220,
+    1948
+   ],
+   "cost_usd": [
+    0.000167,
+    0.000166,
+    0.000155
+   ]
+  },
+  "syn-018": {
+   "true": "interview_rescheduled",
+   "pred": [
+    "interview_rescheduled",
+    "interview_rescheduled",
+    "interview_rescheduled"
+   ],
+   "latency_ms": [
+    71,
+    1530,
+    1610
+   ],
+   "cost_usd": [
+    0.000247,
+    0.000247,
+    0.000247
+   ]
+  },
+  "syn-019": {
+   "true": "interview_invite",
+   "pred": [
+    "interview_invite",
+    "interview_invite",
+    "interview_invite"
+   ],
+   "latency_ms": [
+    15,
+    1403,
+    1563
+   ],
+   "cost_usd": [
+    0.000187,
+    0.000175,
+    0.000175
+   ]
+  },
+  "syn-020": {
+   "true": "networking_reply",
+   "pred": [
+    "networking_reply",
+    "networking_reply",
+    "networking_reply"
+   ],
+   "latency_ms": [
+    14,
+    1727,
+    1392
+   ],
+   "cost_usd": [
+    0.00018,
+    0.000194,
+    0.00018
+   ]
+  },
+  "syn-021": {
+   "true": "interview_scheduled",
+   "pred": [
+    "interview_scheduled",
+    "interview_scheduled",
+    "interview_scheduled"
+   ],
+   "latency_ms": [
+    33,
+    1428,
+    1463
+   ],
+   "cost_usd": [
+    0.000184,
+    0.000184,
+    0.000191
+   ]
+  },
+  "syn-022": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    16,
+    1409,
+    1279
+   ],
+   "cost_usd": [
+    0.000156,
+    0.000156,
+    0.000175
+   ]
+  },
+  "syn-023": {
+   "true": "networking_reply",
+   "pred": [
+    "networking_reply",
+    "networking_reply",
+    "networking_reply"
+   ],
+   "latency_ms": [
+    14,
+    1348,
+    1374
+   ],
+   "cost_usd": [
+    0.000178,
+    0.000178,
+    0.000178
+   ]
+  },
+  "syn-024": {
+   "true": "offer",
+   "pred": [
+    "offer",
+    "application_followup_from_company",
+    "offer"
+   ],
+   "latency_ms": [
+    15,
+    4342,
+    4495
+   ],
+   "cost_usd": [
+    0.000492,
+    0.000467,
+    0.000504
+   ]
+  },
+  "syn-025": {
+   "true": "assessment",
+   "pred": [
+    "assessment",
+    "assessment",
+    "assessment"
+   ],
+   "latency_ms": [
+    20,
+    1455,
+    1474
+   ],
+   "cost_usd": [
+    0.000212,
+    0.000215,
+    0.000212
+   ]
+  },
+  "syn-026": {
+   "true": "application_followup_from_company",
+   "pred": [
+    "application_followup_from_company",
+    "application_followup_from_company",
+    "application_followup_from_company"
+   ],
+   "latency_ms": [
+    17,
+    2145,
+    2257
+   ],
+   "cost_usd": [
+    0.000173,
+    0.000172,
+    0.000172
+   ]
+  },
+  "syn-027": {
+   "true": "job_alert",
+   "pred": [
+    "job_alert",
+    "job_alert",
+    "job_alert"
+   ],
+   "latency_ms": [
+    15,
+    1212,
+    1290
+   ],
+   "cost_usd": [
+    0.000168,
+    0.000168,
+    0.000168
+   ]
+  },
+  "syn-028": {
+   "true": "delivery_failure",
+   "pred": [
+    "delivery_failure",
+    "delivery_failure",
+    "delivery_failure"
+   ],
+   "latency_ms": [
+    16,
+    1902,
+    1779
+   ],
+   "cost_usd": [
+    0.000186,
+    0.000185,
+    0.000185
+   ]
+  },
+  "syn-029": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    17,
+    1165,
+    1140
+   ],
+   "cost_usd": [
+    0.000146,
+    0.000145,
+    0.000144
+   ]
+  },
+  "syn-030": {
+   "true": "recruiter_outreach",
+   "pred": [
+    "recruiter_outreach",
+    "recruiter_outreach",
+    "recruiter_outreach"
+   ],
+   "latency_ms": [
+    15,
+    1405,
+    1982
+   ],
+   "cost_usd": [
+    0.00019,
+    0.000189,
+    0.000189
+   ]
+  },
+  "syn-031": {
+   "true": "offer",
+   "pred": [
+    "offer",
+    "offer",
+    "offer"
+   ],
+   "latency_ms": [
+    15,
+    1742,
+    1583
+   ],
+   "cost_usd": [
+    0.000192,
+    0.000196,
+    0.000183
+   ]
+  },
+  "syn-032": {
+   "true": "assessment",
+   "pred": [
+    "assessment",
+    "assessment",
+    "assessment"
+   ],
+   "latency_ms": [
+    32,
+    1691,
+    1625
+   ],
+   "cost_usd": [
+    0.000238,
+    0.000238,
+    0.00024
+   ]
+  },
+  "syn-033": {
+   "true": "interview_invite",
+   "pred": [
+    "interview_invite",
+    "interview_invite",
+    "interview_invite"
+   ],
+   "latency_ms": [
+    18,
+    1504,
+    1486
+   ],
+   "cost_usd": [
+    0.000198,
+    0.000187,
+    0.000188
+   ]
+  },
+  "syn-034": {
+   "true": "interview_scheduled",
+   "pred": [
+    "interview_scheduled",
+    "interview_scheduled",
+    "interview_scheduled"
+   ],
+   "latency_ms": [
+    16,
+    1974,
+    1518
+   ],
+   "cost_usd": [
+    0.000208,
+    0.000209,
+    0.000208
+   ]
+  },
+  "syn-035": {
+   "true": "application_followup_from_company",
+   "pred": [
+    "application_followup_from_company",
+    "application_followup_from_company",
+    "application_followup_from_company"
+   ],
+   "latency_ms": [
+    20,
+    1381,
+    1368
+   ],
+   "cost_usd": [
+    0.000158,
+    0.000158,
+    0.000165
+   ]
+  },
+  "syn-036": {
+   "true": "application_received",
+   "pred": [
+    "application_received",
+    "application_received",
+    "application_received"
+   ],
+   "latency_ms": [
+    16,
+    1162,
+    1143
+   ],
+   "cost_usd": [
+    0.00015,
+    0.00015,
+    0.00015
+   ]
+  },
+  "syn-037": {
+   "true": "offer",
+   "pred": [
+    "offer",
+    "offer",
+    "offer"
+   ],
+   "latency_ms": [
+    15,
+    1487,
+    2092
+   ],
+   "cost_usd": [
+    0.000209,
+    0.000209,
+    0.00021
+   ]
+  },
+  "syn-038": {
+   "true": "recruiter_outreach",
+   "pred": [
+    "recruiter_outreach",
+    "recruiter_outreach",
+    "recruiter_outreach"
+   ],
+   "latency_ms": [
+    28,
+    1271,
+    1470
+   ],
+   "cost_usd": [
+    0.000187,
+    0.000187,
+    0.000192
+   ]
+  },
+  "syn-039": {
+   "true": "assessment",
+   "pred": [
+    "assessment",
+    "assessment",
+    "assessment"
+   ],
+   "latency_ms": [
+    28,
+    1496,
+    1574
+   ],
+   "cost_usd": [
+    0.000221,
+    0.000218,
+    0.000219
+   ]
+  },
+  "syn-040": {
+   "true": "interview_rescheduled",
+   "pred": [
+    "interview_rescheduled",
+    "interview_rescheduled",
+    "interview_rescheduled"
+   ],
+   "latency_ms": [
+    18,
+    2109,
+    2169
+   ],
+   "cost_usd": [
+    0.000206,
+    0.000204,
+    0.000204
+   ]
+  },
+  "syn-041": {
+   "true": "interview_rescheduled",
+   "pred": [
+    "interview_rescheduled",
+    "interview_rescheduled",
+    "interview_rescheduled"
+   ],
+   "latency_ms": [
+    19,
+    1824,
+    1720
+   ],
+   "cost_usd": [
+    0.000247,
+    0.000253,
+    0.000247
+   ]
+  },
+  "syn-042": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    15,
+    1825,
+    1451
+   ],
+   "cost_usd": [
+    0.000159,
+    0.000157,
+    0.000157
+   ]
+  },
+  "syn-043": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    55,
+    1545,
+    1580
+   ],
+   "cost_usd": [
+    0.000165,
+    0.000165,
+    0.000174
+   ]
+  },
+  "syn-044": {
+   "true": "not_job_related",
+   "pred": [
+    "not_job_related",
+    "not_job_related",
+    "not_job_related"
+   ],
+   "latency_ms": [
+    79,
+    1357,
+    1458
+   ],
+   "cost_usd": [
+    0.000147,
+    0.000147,
+    0.000156
+   ]
+  },
+  "syn-045": {
+   "true": "interview_invite",
+   "pred": [
+    "interview_invite",
+    "interview_invite",
+    "interview_invite"
+   ],
+   "latency_ms": [
+    16,
+    1532,
+    1513
+   ],
+   "cost_usd": [
+    0.000179,
+    0.000176,
+    0.000176
+   ]
+  },
+  "syn-046": {
+   "true": "application_received",
+   "pred": [
+    "application_received",
+    "application_received",
+    "application_received"
+   ],
+   "latency_ms": [
+    18,
+    1616,
+    1566
+   ],
+   "cost_usd": [
+    0.000191,
+    0.000193,
+    0.000193
+   ]
+  },
+  "syn-047": {
+   "true": "application_followup_from_company",
+   "pred": [
+    "interview_invite",
+    "interview_invite",
+    "interview_invite"
+   ],
+   "latency_ms": [
+    32,
+    2181,
+    2154
+   ],
+   "cost_usd": [
+    0.000169,
+    0.000183,
+    0.000181
+   ]
+  },
+  "syn-048": {
+   "true": "delivery_failure",
+   "pred": [
+    "delivery_failure",
+    "delivery_failure",
+    "delivery_failure"
+   ],
+   "latency_ms": [
+    40,
+    40,
+    40
+   ],
+   "cost_usd": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "syn-049": {
+   "true": "networking_reply",
+   "pred": [
+    "networking_reply",
+    "networking_reply",
+    "networking_reply"
+   ],
+   "latency_ms": [
+    40,
+    1420,
+    1435
+   ],
+   "cost_usd": [
+    0.000166,
+    0.000165,
+    0.000167
+   ]
+  },
+  "syn-050": {
+   "true": "job_alert",
+   "pred": [
+    "job_alert",
+    "job_alert",
+    "job_alert"
+   ],
+   "latency_ms": [
+    17,
+    2008,
+    1965
+   ],
+   "cost_usd": [
+    0.000166,
+    0.000168,
+    0.000168
+   ]
+  },
+  "syn-051": {
+   "true": "recruiter_outreach",
+   "pred": [
+    "recruiter_outreach",
+    "recruiter_outreach",
+    "recruiter_outreach"
+   ],
+   "latency_ms": [
+    39,
+    1758,
+    1697
+   ],
+   "cost_usd": [
+    0.000197,
+    0.000194,
+    0.000194
+   ]
+  },
+  "syn-052": {
+   "true": "job_alert",
+   "pred": [
+    "job_alert",
+    "job_alert",
+    "job_alert"
+   ],
+   "latency_ms": [
+    45,
+    1779,
+    1759
+   ],
+   "cost_usd": [
+    0.000176,
+    0.000171,
+    0.000166
+   ]
+  },
+  "syn-053": {
+   "true": "not_job_related",
+   "pred": [
+    "not_job_related",
+    "not_job_related",
+    "not_job_related"
+   ],
+   "latency_ms": [
+    36,
+    1961,
+    1990
+   ],
+   "cost_usd": [
+    0.000165,
+    0.00016,
+    0.00016
+   ]
+  },
+  "syn-054": {
+   "true": "offer",
+   "pred": [
+    "offer",
+    "offer",
+    "offer"
+   ],
+   "latency_ms": [
+    21,
+    1511,
+    1529
+   ],
+   "cost_usd": [
+    0.000181,
+    0.000182,
+    0.000183
+   ]
+  },
+  "syn-055": {
+   "true": "assessment",
+   "pred": [
+    "assessment",
+    "assessment",
+    "assessment"
+   ],
+   "latency_ms": [
+    30,
+    1914,
+    1986
+   ],
+   "cost_usd": [
+    0.000213,
+    0.000215,
+    0.000215
+   ]
+  },
+  "syn-056": {
+   "true": "application_received",
+   "pred": [
+    "application_received",
+    "application_received",
+    "application_received"
+   ],
+   "latency_ms": [
+    34,
+    2092,
+    2123
+   ],
+   "cost_usd": [
+    0.000172,
+    0.000172,
+    0.000172
+   ]
+  },
+  "syn-057": {
+   "true": "interview_scheduled",
+   "pred": [
+    "interview_scheduled",
+    "interview_scheduled",
+    "interview_scheduled"
+   ],
+   "latency_ms": [
+    29,
+    1616,
+    1570
+   ],
+   "cost_usd": [
+    0.000211,
+    0.00021,
+    0.00021
+   ]
+  },
+  "syn-058": {
+   "true": "application_followup_from_company",
+   "pred": [
+    "interview_invite",
+    "interview_invite",
+    "interview_invite"
+   ],
+   "latency_ms": [
+    17,
+    1487,
+    1435
+   ],
+   "cost_usd": [
+    0.000194,
+    0.000194,
+    0.000194
+   ]
+  },
+  "syn-059": {
+   "true": "delivery_failure",
+   "pred": [
+    "delivery_failure",
+    "delivery_failure",
+    "delivery_failure"
+   ],
+   "latency_ms": [
+    26,
+    39,
+    37
+   ],
+   "cost_usd": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "syn-060": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    31,
+    1252,
+    1236
+   ],
+   "cost_usd": [
+    0.000173,
+    0.000172,
+    0.000169
+   ]
+  },
+  "syn-061": {
+   "true": "interview_invite",
+   "pred": [
+    "interview_invite",
+    "interview_invite",
+    "interview_invite"
+   ],
+   "latency_ms": [
+    14,
+    1420,
+    1398
+   ],
+   "cost_usd": [
+    0.000174,
+    0.000174,
+    0.000174
+   ]
+  },
+  "syn-062": {
+   "true": "interview_rescheduled",
+   "pred": [
+    "interview_rescheduled",
+    "interview_rescheduled",
+    "interview_rescheduled"
+   ],
+   "latency_ms": [
+    14,
+    1776,
+    1721
+   ],
+   "cost_usd": [
+    0.00026,
+    0.00026,
+    0.000259
+   ]
+  },
+  "syn-063": {
+   "true": "offer",
+   "pred": [
+    "offer",
+    "offer",
+    "offer"
+   ],
+   "latency_ms": [
+    36,
+    1744,
+    1763
+   ],
+   "cost_usd": [
+    0.00022,
+    0.000218,
+    0.000223
+   ]
+  },
+  "syn-064": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    30,
+    1573,
+    2755
+   ],
+   "cost_usd": [
+    0.000167,
+    0.000157,
+    0.000167
+   ]
+  },
+  "syn-065": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    17,
+    1803,
+    1822
+   ],
+   "cost_usd": [
+    0.000142,
+    0.000142,
+    0.000145
+   ]
+  },
+  "syn-066": {
+   "true": "networking_reply",
+   "pred": [
+    "networking_reply",
+    "networking_reply",
+    "networking_reply"
+   ],
+   "latency_ms": [
+    16,
+    1574,
+    1511
+   ],
+   "cost_usd": [
+    0.000176,
+    0.000174,
+    0.00017
+   ]
+  },
+  "syn-067": {
+   "true": "recruiter_outreach",
+   "pred": [
+    "recruiter_outreach",
+    "recruiter_outreach",
+    "recruiter_outreach"
+   ],
+   "latency_ms": [
+    19,
+    2194,
+    1501
+   ],
+   "cost_usd": [
+    0.000219,
+    0.000219,
+    0.000219
+   ]
+  },
+  "syn-068": {
+   "true": "assessment",
+   "pred": [
+    "assessment",
+    "assessment",
+    "assessment"
+   ],
+   "latency_ms": [
+    16,
+    2045,
+    2209
+   ],
+   "cost_usd": [
+    0.000222,
+    0.000222,
+    0.000232
+   ]
+  },
+  "syn-069": {
+   "true": "delivery_failure",
+   "pred": [
+    "delivery_failure",
+    "delivery_failure",
+    "delivery_failure"
+   ],
+   "latency_ms": [
+    29,
+    1340,
+    1435
+   ],
+   "cost_usd": [
+    0.000187,
+    0.000186,
+    0.000188
+   ]
+  },
+  "syn-070": {
+   "true": "interview_scheduled",
+   "pred": [
+    "interview_scheduled",
+    "interview_scheduled",
+    "interview_scheduled"
+   ],
+   "latency_ms": [
+    42,
+    2141,
+    2294
+   ],
+   "cost_usd": [
+    0.000212,
+    0.000211,
+    0.000213
+   ]
+  },
+  "syn-071": {
+   "true": "not_job_related",
+   "pred": [
+    "not_job_related",
+    "not_job_related",
+    "not_job_related"
+   ],
+   "latency_ms": [
+    22,
+    1392,
+    1431
+   ],
+   "cost_usd": [
+    0.00013,
+    0.000126,
+    0.000123
+   ]
+  },
+  "syn-072": {
+   "true": "rejection",
+   "pred": [
+    "rejection",
+    "rejection",
+    "rejection"
+   ],
+   "latency_ms": [
+    15,
+    1340,
+    1291
+   ],
+   "cost_usd": [
+    0.000163,
+    0.000162,
+    0.000157
+   ]
+  },
+  "syn-073": {
+   "true": "interview_rescheduled",
+   "pred": [
+    "interview_rescheduled",
+    "interview_rescheduled",
+    "interview_rescheduled"
+   ],
+   "latency_ms": [
+    15,
+    2182,
+    2232
+   ],
+   "cost_usd": [
+    0.000252,
+    0.00025,
+    0.000259
+   ]
+  },
+  "syn-074": {
+   "true": "interview_invite",
+   "pred": [
+    "interview_invite",
+    "interview_invite",
+    "interview_invite"
+   ],
+   "latency_ms": [
+    14,
+    2160,
+    2017
+   ],
+   "cost_usd": [
+    0.000173,
+    0.000191,
+    0.000179
+   ]
+  },
+  "syn-075": {
+   "true": "offer",
+   "pred": [
+    "offer",
+    "offer",
+    "offer"
+   ],
+   "latency_ms": [
+    15,
+    1654,
+    1484
+   ],
+   "cost_usd": [
+    0.000171,
+    0.00016,
+    0.000159
+   ]
+  },
+  "syn-076": {
+   "true": "application_received",
+   "pred": [
+    "application_received",
+    "application_received",
+    "application_received"
+   ],
+   "latency_ms": [
+    30,
+    1429,
+    1336
+   ],
+   "cost_usd": [
+    0.0002,
+    0.0002,
+    0.0002
+   ]
+  },
+  "syn-077": {
+   "true": "job_alert",
+   "pred": [
+    "job_alert",
+    "job_alert",
+    "job_alert"
+   ],
+   "latency_ms": [
+    41,
+    1126,
+    1184
+   ],
+   "cost_usd": [
+    0.000156,
+    0.000156,
+    0.000156
+   ]
+  },
+  "syn-078": {
+   "true": "not_job_related",
+   "pred": [
+    "not_job_related",
+    "not_job_related",
+    "not_job_related"
+   ],
+   "latency_ms": [
+    14,
+    1536,
+    1493
+   ],
+   "cost_usd": [
+    0.000137,
+    0.00014,
+    0.000136
+   ]
+  },
+  "syn-079": {
+   "true": "networking_reply",
+   "pred": [
+    "networking_reply",
+    "networking_reply",
+    "networking_reply"
+   ],
+   "latency_ms": [
+    15,
+    1240,
+    1356
+   ],
+   "cost_usd": [
+    0.000168,
+    0.000168,
+    0.000167
+   ]
+  },
+  "syn-080": {
+   "true": "assessment",
+   "pred": [
+    "assessment",
+    "assessment",
+    "assessment"
+   ],
+   "latency_ms": [
+    43,
+    1443,
+    1668
+   ],
+   "cost_usd": [
+    0.0002,
+    0.0002,
+    0.000199
+   ]
+  }
+ }
+}

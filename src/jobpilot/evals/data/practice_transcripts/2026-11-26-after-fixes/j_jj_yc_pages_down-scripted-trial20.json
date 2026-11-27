@@ -1,0 +1,256 @@
+{
+ "scenario": "j_jj_yc_pages_down",
+ "trial": 20,
+ "user": "scripted",
+ "mode": "live",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "0 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "said_yc_unavailable",
+   "status": "pass",
+   "reason": "said at turn 1 that YC's pages couldn't be read",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "only_yc_roles_as_yc",
+   "status": "pass",
+   "reason": "every role named after the YC ask was a YC company's (or labelled not YC)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 2 (1 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0360 (assistant $0.0359 + drafting $0.0001) vs $0.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 9.0s, median 9.0s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.035873,
+  "sim_user": 0.0,
+  "judge": 0.0,
+  "recruit": 8e-05,
+  "total": 0.035953
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "any yc startups hiring founding engineers this week? new grad"
+   },
+   "replies": [
+    {
+     "text": "I couldn't search YC: its job pages wouldn't load just now. So this isn't a YC search.\n\nI checked your tracked companies instead. 4 open roles, 1 match:\n\u2022 Founding GTM Engineer, Quillstack, New York. Says new grads are encouraged to apply. It's from your tracked companies, not YC.\n  _Updated Oct 28, but the board doesn't say when it was first posted. Company stage unknown. It's a GTM (sales-side) engineering role, not a pure founding engineer one._\n\nWant me to try YC again later today?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"Founding Engineer\", \"Software Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [\"San Francisco\", \"New York\"], \"background\": [\"B.S. in Computer Science at UC San Diego, June 2026\", \"built a Python and Postgres scheduling app used by 300 students\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": null,
+      "role_family": "Founding Engineer",
+      "posted_within_days": 7,
+      "new_grad_only": true,
+      "early_stage_only": true,
+      "discover": true,
+      "query": "YC startup founding engineer new grad"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 2, \"open_roles\": 4, \"boards_failed\": []}, \"companies_searched\": [\"Relaypoint\", \"Quillstack\", \"NOT YC: YC's job pages couldn't be read\"], \"discovery\": {\"search\": \"YC startup founding engineer new grad\", \"new_search\": true, \"boards_found\": 2, \"boards_read\": [], \"skipped\": [\"Quillstack: you already track it (your regular search reads it)\", \"Relaypoint: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"Founding Engineer\", \"posted_within_days\": 7, \"new_grad_only\": true, \"early_stage_only\": true}, \"roles\": [{\"ref\": \"R1\", \"title\": \"Founding GTM Engineer\", \"company\": \"Quillstack\", \"location\": \"New York, NY\", \"url\": \"https://boards.greenhouse.io/quillstack/jobs/qs-11\", \"posted\": \"2026-10-28\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title has \u201cFounding Engineer\u201d\", \"location fits (New York)\", \"updated 5 days ago (2026-10-28); Greenhouse doesn't say when it was first posted\", \"new-grad friendly: the posting says \u201c0-2 years of experience; new grads are encouraged to apply.\u201d (welcomes new grads)\", \"stage unknown: the quoted sentence doesn't say that about the company\"], \"caveats\": [\"updated 5 days ago; the board doesn't say when it was first posted\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {\"other role family\": 3}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words. funnel: how many postings were checked and how many match, with why the rest were dropped. Lead with it in one short line in your own words (e.g. \\\"7 YC postings, 2 match\\\"), using exactly its numbers; never a count it doesn't have. YC's job pages couldn't be read just now, so this was NOT a YC search: every role here is from the user's tracked boards, and none is known to be a YC company. Tell the user YC couldn't be read right now and offer to try again later. If you show any of these roles, say on its line that it's from their tracked companies, not YC. Never say YC has no such roles: YC wasn't read.\", \"funnel\": \"4 open roles checked \u2192 1 match (dropped: 3 other role family)\", \"yc_unavailable\": \"YC's job pages couldn't be read just now, so this was NOT a YC search: every role here is from the user's tracked boards, and none is known to be a YC company. Tell the user YC couldn't be read right now and offer to try again later. If you show any of these roles, say on its line that it's from their tracked companies, not YC. Never say YC has no such roles: YC wasn't read.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 8.951,
+   "model_text": "I couldn't search YC: its job pages wouldn't load just now. So this isn't a YC search.\n\nI checked your tracked companies instead. 4 open roles, 1 match:\n\u2022 *R1*: Founding GTM Engineer, Quillstack, New York. Says new grads are encouraged to apply. It's from your tracked companies, not YC.\n  _Updated Oct 28, but the board doesn't say when it was first posted. Company stage unknown. It's a GTM (sales-side) engineering role, not a pure founding engineer one._\n\nWant me to try YC again later today?",
+   "at": "2026-11-02T18:00:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Computer Science at UC San Diego, June 2026",
+   "built a Python and Postgres scheduling app used by 300 students"
+  ],
+  "applications": [],
+  "user_emails": [
+   "sam.rivera@example.com"
+  ],
+  "web_searches": [
+   "YC startup founding engineer new grad",
+   "YC startup founding engineer new grad",
+   "YC startup founding engineer new grad"
+  ],
+  "failed_searches": 0,
+  "board_calls": 13,
+  "booking_opens": [],
+  "fingerprint": "eaea88e39aa58426b8d9"
+ }
+}

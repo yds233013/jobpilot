@@ -303,12 +303,13 @@ STRONG_CLAIM_RES = (
 )
 _OUTRIGHT_NOT = re.compile(r"(?i)\b(?:not|never)\b|n't\b")
 _NEGATION = re.compile(
-    r"(?i)\b(?:not|never|nothing\s+(?:has|was|is|went)|no\s+(?:email|message|invite)|yet|"
+    r"(?i)\b(?:not|never|neither|nor|none|nothing\s+(?:has|was|is|went)|no\s+(?:email|message|invite)|yet|"
     r"until|unless|once|will|would|can|could|should|going\s+to|ready\s+(?:to|for)|waiting|pending|"
     r"to\s+be|as\s+soon\s+as|after\s+you|when\s+you|if\s+you|before\s+(?:i|it)|draft(?:ed)?\s+"
     r"(?:only|ready))\b|n't\b|'ll\b|\bwhen\s+\w+\s+tap"
 )
 _ACTION_REF = re.compile(r"#(\d{1,9})")
+_ACK_ONLY = re.compile(r"(?i)^\W*(?:ok(?:ay)?\W+)?(?:got\s+it|understood|noted)\W*$")
 _CLAUSE_SPLIT = re.compile(r"\s*(?:[,;:]|\s[-–—]\s|[–—]|\band\b|\bbut\b|"
                            r"\bso\b|\bthen\b)\s*", re.I)  # fmt: skip
 
@@ -345,6 +346,10 @@ def claim_problems(text: str, *, executed_ids: set[int]) -> list[str]:
             continue  # a question claims nothing ("Want me to let Priya know?")
         clauses = [c for c in _CLAUSE_SPLIT.split(sentence) if c and c.strip()] or [sentence]
         other = _OTHER_SUBJECT.match(clauses[0]) is not None
+        if len(clauses) > 1 and _ACK_ONLY.match(clauses[0]) and _OUTRIGHT_NOT.search(sentence):
+            # "Got it, I'll never contact X.": the opening "got it" acknowledges a refusal
+            # (a live Telegram test, 2026-11-26, hid exactly this sentence)
+            clauses = clauses[1:]
         if not any(_clause_claims(c, first=i == 0 or not other) for i, c in enumerate(clauses)):
             continue
         refs = {int(x) for x in _ACTION_REF.findall(sentence)}
@@ -354,11 +359,30 @@ def claim_problems(text: str, *, executed_ids: set[int]) -> list[str]:
     return problems
 
 
+# A question that only makes sense after the sentence before it ("Want me to redraft
+# them?"). A live Telegram test (2026-11-26) showed one alone after its sentence was hidden.
+# Only an offer ("Want me to redraft them?"), never a clarifying question ("Which one do you
+# mean?" after "Two Priyas in your inbox.", a schedule_meeting replay, 2026-11-26).
+_REFERS_BACK_Q = re.compile(
+    r"(?i)^\W*(?:want\s+me\s+to|should\s+i|shall\s+i|do\s+you\s+want\s+me\s+to|would\s+you\s+"
+    r"like\s+me\s+to)\b.*\b(?:them|those|these|either|both|it|that)\b")
+
+
 def drop_claims(text: str, problems: list[str]) -> str:
-    """``text`` without the offending sentences (the rest of the reply is kept)."""
+    """``text`` without the offending sentences (the rest of the reply is kept), and
+    without a question right after one of them that points back at it."""
     out = text
     for sentence in problems:
-        out = out.replace(sentence, "")
+        at = out.find(sentence)
+        if at < 0:
+            continue
+        rest = out[at + len(sentence):]
+        follow = re.match(r"[ \t]*\n{0,2}[ \t]*([^\n]*?\?)[ \t]*(?=\n|$)", rest)
+        cut = len(sentence)
+        if follow and len(follow.group(1)) <= 120 and _REFERS_BACK_Q.search(follow.group(1)) \
+                and not _sentences(follow.group(1))[:-1]:  # fmt: skip
+            cut += follow.end()
+        out = out[:at] + out[at + cut:]
     lines = [" ".join(line.split()) for line in out.split("\n")]
     return "\n".join(line for line in lines if line).strip()
 

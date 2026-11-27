@@ -230,6 +230,34 @@ def test_ops_is_admin_only_and_shows_codes_and_counts_only(ctrl, web):
     assert "CANARY" not in text
 
 
+def test_ops_shows_each_tenants_chat_health_as_counts_only(ctrl, web):
+    """Read-only from each tenant's own chat traces (monitor/turns.py); never their text."""
+    from jobpilot.hosted import data_root
+    from jobpilot.monitor import turns
+
+    for uid, n, flagged in ((ALICE, 3, 1), (BOB, 1, 0)):
+        home = data_root() / "users" / uid
+        home.mkdir(parents=True)
+        conn = sqlite3.connect(home / "jobpilot.db")
+        turns.ensure_schema(conn)
+        for i in range(n):
+            conn.execute(
+                "INSERT INTO chat_traces (at, chat, kind, input, reply, flags, cost_usd, "
+                "latency_ms) VALUES (?, 'c', 'message', ?, 'CANARY reply', ?, 0.02, 1500)",
+                ((NOW - timedelta(hours=i)).isoformat(timespec="seconds"), f"CANARY-{uid} ask",
+                 json.dumps({"tool_error": "x"} if i < flagged else {})))  # fmt: skip
+        conn.commit()
+        conn.close()
+    text = web(BOB).get("/ops").content.decode()
+    assert "Chat health, last 7 days" in text and "4 (1 flagged)" in text
+    assert "75%" in text  # 3 of 4 asks with no failure flag
+    assert ALICE in text and "tool_error 1" in text
+    assert "CANARY" not in text
+    res = CliRunner().invoke(admin.admin_app, ["health", "--user", ALICE, "--days", "3650"])
+    assert res.exit_code == 0, res.output
+    assert "turns 3" in res.output and "CANARY" not in res.output
+
+
 # -- the webhook inbox ----------------------------------------------------------------------------
 
 

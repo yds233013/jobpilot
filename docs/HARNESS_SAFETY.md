@@ -71,6 +71,10 @@ fails, the user is told the truth.
   - HTTPS on port 443 only, with no userinfo.
   - Exact host and path patterns: job boards, Apollo reads, scheduling pages, and YC's GET pages.
   - No redirects followed.
+  - New (2026-11-26): the body is read as it streams in and cut off at 25 MB, after gzip
+    is unpacked (a gzip bomb stops at the cap too); a declared Content-Length over the cap
+    is refused before reading; a 60 s wall-clock deadline. Before, httplib2 read the whole
+    body first. An oversize answer is not retried (`recruiting/http.fetch_json`).
 - `send_guard.page_get` (the page reader):
   - Resolves DNS itself and connects to the checked IP, so DNS rebinding can't redirect it.
   - Refuses private or local addresses and LinkedIn.
@@ -91,6 +95,12 @@ fails, the user is told the truth.
   - New: the same call (same tool, same input) runs at most twice per turn.
   - New: at most 6 previews (Gmail drafts) per turn.
   - A call over a cap gets an error result that says why; the model is never left without a tool result.
+- New (`assistant/budget.py`, 2026-11-26): local mode has a daily cap on chat model spend,
+  `chat_daily_usd_cap` in `config.toml` (default $10 per UTC day). Before each call of the
+  chat's roles (`assistant`, `assistant_memo`) it adds up today's spend from `llm_calls`
+  (replayed calls count $0). At the cap the chat says so, with the reset time in your zone
+  and the setting's name, and stops calling the model; buttons and `send N` keep working.
+  The check is "spent so far", so the call that crosses the cap finishes; the next is refused.
 - Discovery is capped at $2/day and web research at $1/day. Both reserve the money before spending (`discover.reserve`, `store.reserve_budget`).
 - The background recruit sweep is capped at $1 per sweep and 3 attempts a day.
 - New (`recruiting/people.find_people`): at most 40 paid people searches per UTC day, chat and background together. Before, each `find_people` call ran a paid search with no cap.
@@ -101,10 +111,20 @@ fails, the user is told the truth.
 - New (`assistant/api.py`, `_pasted_secret`): a message that looks like an API key or token is never stored, never sent to the model, and never repeated. This now covers typed, spoken and forwarded messages in every assistant, not just the recruiting one.
 - Telegram tokens never appear in URLs that get logged (`telegram.redact`, `TelegramAPI.__repr__`). The Apollo key travels in a header.
 - New (`recruiting/discover.private_free`): email addresses and phone numbers are removed from every web-search query (research and discovery) before the query reaches the search provider.
+- New (`monitor/turns.py`, 2026-11-26): production chat traces (one row per real turn, for
+  `jobpilot monitor review` / `health`) store redacted text only: emails become `[email]`,
+  phone numbers `[phone]`, a message that looks like a key is `[withheld]`, button data
+  (nonces) is stored as a verb, the chat id as a hash, tool results not at all. Each
+  tenant's traces are in that tenant's own DB; `/ops` shows counts only.
 - In hosted mode each tenant has its own database. An action must match the chat, and the worker's channel owner is that tenant's linked chat (`tests/hosted/test_isolation.py`).
 
 ### 6. Failure handling
 - New (`assistant/channels/telegram.py`): if Telegram can't take a reply (the 11-08 DNS outage), the reply is kept, along with up to the 5 newest, for 12 hours. It is posted first the next time that chat gets anything, under a line saying it is late. An older backlog isn't replayed, but you're told how many replies were lost. A preview in the backlog only becomes approvable once it really posts.
+- New (2026-11-26): in local mode that backlog is also kept on disk
+  (`~/.jobpilot/telegram_backlog.json`, mode 600), written the moment a reply fails. A crash
+  or restart during an outage no longer loses it: the next run posts it under "JobPilot
+  restarted since". A backlog file that can't be read is not dropped silently: the user
+  is told some replies may not have reached them. Hosted mode stages replies in its outbox.
 - Every handler failure gets an honest "something went wrong" with the true status of pending actions (`api._always_reply`).
 - A crash between "executing" and "sent" is settled from Gmail and Calendar state, never by sending again (`approval.settle`, `executor.reconcile`).
 - SQLite uses WAL with a 10 s busy timeout. A lock error becomes the honest error message.
@@ -125,6 +145,10 @@ Each new test failed against the code before its fix:
 | People-search cap | `::test_paid_people_searches_have_a_daily_cap` |
 | Pasted keys | `::test_a_pasted_key_never_reaches_the_model_without_recruiting`, `::test_a_forwarded_key_never_reaches_the_model` |
 | Search privacy | `::test_web_research_never_searches_an_email_or_phone`, `::test_a_discovery_query_never_carries_an_email` |
+| Local chat spend cap (risk #3) | `test_harness_remaining_risks.py::test_local_chat_stops_calling_the_model_at_the_daily_cap`, `::test_the_cap_resets_the_next_utc_day`, `::test_replayed_calls_never_count_toward_the_cap`, `::test_local_chat_has_a_sensible_default_daily_cap` |
+| Streaming body cap (risk #4) | `::test_public_request_stops_reading_a_body_over_the_cap`, `::test_public_request_refuses_a_declared_oversize_body_before_reading`, `::test_public_request_caps_a_gzip_bomb_after_decompressing`, `::test_an_oversize_body_is_not_retried`, plus `::test_public_request_still_returns_a_normal_body`, `::test_public_request_never_follows_a_redirect` |
+| Backlog across a restart (risk #6) | `::test_a_backlog_survives_a_restart_and_the_user_is_told`, `::test_a_persisted_preview_is_marked_delivered_only_when_it_posts`, `::test_a_backlog_that_cant_be_read_is_still_admitted`, `::test_an_old_persisted_backlog_is_not_replayed_but_counted`, `::test_the_backlog_file_is_private` |
+| Partial YC crawl in find_roles (risk #2) | `test_recruit_yc.py` `::test_a_partly_read_crawl_is_said_in_the_search_result` (landed in `12d838b`) |
 | Typed approval the model asked for | `::test_model_asked_for_send_one_turn_before_the_preview`, `::test_model_spelled_the_command_out`, plus `::test_a_plain_typed_send_still_works` so the guard stays narrow |
 
 We also tried these against the existing code and found no hole:
@@ -147,9 +171,18 @@ We also tried these against the existing code and found no hole:
    - the egress allow-list
 
    A planted instruction can still change *what the model says* (for example, praising a role) in ways the scrub doesn't catch, if the words aren't copied.
-2. **find_roles doesn't say yet when a YC crawl was partial.** `yc.last_crawl(conn)["partial"]` exists. Surfacing it is in `recruiting/assistant.py`'s find_roles path, which belongs to another engineer; the proposal is in the report.
-3. **Local mode has no daily cap on chat model spend.** Hosted does. Locally, a turn is bounded (10 steps, 30 tool calls), but the number of turns a day is not.
-4. **`public_request` has no streaming body cap.** httplib2 reads the whole body before we see it. Only fixed first-party HTTPS APIs are allowed, so the risk is low. A streaming read like `page_get` would close it.
+2. ~~find_roles doesn't say yet when a YC crawl was partial.~~ **Closed** (`12d838b`): a
+   partial crawl adds "YC's pages were only partly read (N of M)" to the result's note and
+   `discovery.partial`; pinned by `test_recruit_yc.py`.
+3. ~~Local mode has no daily cap on chat model spend.~~ **Closed** (2026-11-26):
+   `chat_daily_usd_cap`, see section 4. What's left: it caps the chat's own model
+   (`assistant`, `assistant_memo`); the recruiting model calls a chat turn makes (labels,
+   drafts) keep their own caps (sweep, discovery, research), not this one.
+4. ~~`public_request` has no streaming body cap.~~ **Closed** (2026-11-26): see section 3.
+   What's left: Google API calls still go through httplib2 (first-party, allow-listed).
 5. **Typed approval still exists.** "send N" from the owner chat, for the preview shown last, is a convenience. The guards around it are narrow pattern checks. Tapping the button remains the strongest path.
-6. **Undelivered replies live in memory.** A crash during an outage loses the backlog. The user is not told in that case. The previews themselves stay unapprovable, so this is safe, but they are silent.
+6. ~~Undelivered replies live in memory.~~ **Closed** (2026-11-26) for local mode: the
+   backlog is on disk and replayed after a restart, with a line saying so (section 6).
+   What's left: a crash in the middle of a turn, before its reply exists, is not replayed
+   (nothing was sent; the user's next message gets the honest status).
 7. **The people-search cap counts calls, not dollars.** The provider's own `cost` counts only web-search fees, not tokens.

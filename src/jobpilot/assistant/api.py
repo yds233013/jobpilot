@@ -31,6 +31,7 @@ from jobpilot.assistant.checks import claim_problems, drop_claims
 from jobpilot.assistant.prompts import ASSISTANT_SYSTEM, MEMO_SCHEMA, MEMO_SYSTEM
 from jobpilot.assistant.store import Action, AssistantStore, Conversation, StoredMessage
 from jobpilot.errors import CassetteMissError, JobPilotError, LLMError, LLMUnavailableError
+from jobpilot.monitor import turns
 
 log = logging.getLogger(__name__)
 
@@ -144,6 +145,16 @@ class Assistant:
             from jobpilot.llm import LLMClient, default_roles
 
             llm = LLMClient(default_roles(cfg), tracer=Store(self.tracker.conn), run_id="assistant")
+            from jobpilot.llm import _gate, _hosted
+
+            if not (getattr(cfg, "hosted_mode", False) or _hosted() or _gate["gate"]):
+                # local mode only (hosted: hosted/budget.py's gate, installed process-wide)
+                from jobpilot.assistant.budget import LocalChatBudget
+
+                self._chat_budget = LocalChatBudget(
+                    self.tracker.conn, cap_usd=getattr(cfg, "chat_daily_usd_cap", 10.0),
+                    tz=getattr(cfg, "tz", None))  # fmt: skip
+                llm.gate = self._chat_budget
         self.llm = llm
         self._mail, self._calendar = mail, calendar
         self.clock = clock or (lambda: datetime.now(UTC))
@@ -284,6 +295,7 @@ class Assistant:
             raise  # replay mode stays loud
         except Exception as e:  # noqa: BLE001 - never leave the user without an answer
             log.exception("assistant handler failed")
+            turns.check("crashed")
             text = (f"Something went wrong on my side ({type(e).__name__}). I won't retry "
                     "anything on my own.")  # fmt: skip
             if self._is_owner(chat_id):
@@ -382,6 +394,20 @@ class Assistant:
                 if self.astore.mark_delivered(aid, now, nonce=nonce):
                     done.append(aid)
             return done
+
+    def save_turn_trace(self, chat_id: str, trace: turns.Turn, replies) -> int | None:
+        """The channel's record of one real chat turn (:mod:`jobpilot.monitor.turns`), in
+        this Assistant's own DB (hosted: the tenant's). Never raises."""
+        try:
+            with self._lock:
+                conv = self.astore.conversation(str(chat_id), self.clock()) \
+                    if self._is_owner(str(chat_id)) else None  # fmt: skip
+                return turns.save(self.tracker.conn, trace, chat_id=chat_id, replies=replies,
+                                  conversation_id=conv.id if conv else None,
+                                  turn_no=self.astore.human_turns(conv.id) if conv else None)
+        except Exception:  # noqa: BLE001 - a trace never breaks a reply
+            log.exception("saving the chat trace failed")
+            return None
 
     def pending_actions(self) -> list[dict]:
         """id, kind, preview, created_at, expires_at (plus a summary and delivery flag)."""
@@ -772,7 +798,7 @@ class Assistant:
             human_texts=self.astore.human_texts(conv.id, upto_turn=upto_turn),
             typed_texts=self.astore.human_texts(conv.id, upto_turn=upto_turn, last=TYPED_WINDOW),
             offered_slots=slots, extra_handlers=self.extra_handlers(),
-            email_guard=self.email_guard(),
+            email_guard=self.email_guard(), overview_extra=self.overview_extra(),
         )  # fmt: skip
 
     # -- extension points (the recruiting assistant adds its tools here) ------------------
@@ -789,6 +815,10 @@ class Assistant:
 
     def email_guard(self):
         """None, or (payload, thread) -> problems run on every proposed email."""
+        return None
+
+    def overview_extra(self):
+        """None, or now -> dict added to tracker_overview's result."""
         return None
 
     def slow_tool_note(self, name, args) -> str | None:
@@ -899,14 +929,17 @@ class Assistant:
                 raise  # replay mode: a missing recording is loud, never a quiet wrong answer
             except LLMUnavailableError as e:
                 log.warning("assistant LLM unavailable: %s", e)
+                turns.check("budget_refused" if over_cap_text(e) else "model_unavailable")
                 final = synthetic(over_cap_text(e) or "I can't think right now (the model is "
                                   "unavailable). Try again in a bit.")  # fmt: skip
                 break
             except LLMError as e:
                 log.warning("assistant LLM error: %s", e)
+                turns.check("llm_error")
                 final = synthetic("Something went wrong on my side. Try rephrasing?")
                 break
             if resp.stop_reason == "refusal":
+                turns.check("model_refused")
                 final = synthetic("I can't help with that one.")
                 break
             if resp.stop_reason == "max_tokens":
@@ -926,12 +959,15 @@ class Assistant:
             for i, use in enumerate(uses):
                 if refused := self._over_tool_cap(calls, i, use):
                     log.warning("tool call %s not run: %s", use.get("name"), refused)
+                    turns.tool(use.get("name"), refused, error=True, capped=True)
+                    turns.check("tool_cap")
                     results.append({"type": "tool_result", "tool_use_id": use["id"],
                                     "content": refused, "is_error": True})  # fmt: skip
                     continue
                 if slow := self.slow_tool_note(use.get("name"), use.get("input")):
                     progress.note(slow)  # at most one per turn, only with a channel
                 out, is_error = tools.run_tool(ctx, use.get("name"), use.get("input"))
+                turns.tool(use.get("name"), out, error=is_error)
                 block = {"type": "tool_result", "tool_use_id": use["id"], "content": out}
                 if is_error:
                     block["is_error"] = True
@@ -939,6 +975,7 @@ class Assistant:
             self.astore.append(conv.id, "user", "tool_results", results, turn=turn, now=now)
             messages.append({"role": "user", "content": results})
         else:
+            turns.check("step_cap")
             final = synthetic("I ran out of steps on that. Can you break it into smaller asks?")
 
         self._save_slots(conv, ctx, now)
@@ -961,7 +998,12 @@ class Assistant:
         for a in proposed:
             out += self.preview_messages(a, now)
         out += self._offer_confirmations(conv, ctx.confirmations, now)
-        out += ctx.extra_out
+        seen_extra: set = set()
+        for m in ctx.extra_out:  # two tools adding the same "Open on LinkedIn" list: once
+            key = (m.text, m.buttons, m.image)
+            if key not in seen_extra:
+                seen_extra.add(key)
+                out.append(m)
         self.astore.set_last_shown(conv.id, proposed[-1].id if proposed else None)
         try:
             self._maybe_write_memo(conv.id, now)
@@ -1144,6 +1186,7 @@ class Assistant:
         if not problems:
             return final
         log.warning("dropped unbacked claims from the assistant's reply: %r", problems)
+        turns.check("claim_gate")
         self._note(conv, "These sentences of your last reply were NOT shown to the user because "
                          "they said something was sent, scheduled or invited that was not "
                          f"executed: {problems!r}. Only an approved action can go out; cite its "
@@ -1186,6 +1229,10 @@ class Assistant:
 def over_cap_text(e: Exception) -> str | None:
     """The hosted budget gate's own words when ``e`` is its over-cap error (buttons and
     typed ``send N`` never call the model, so they keep working over budget)."""
+    from jobpilot.assistant.budget import ChatBudgetExceededError
+
+    if isinstance(e, ChatBudgetExceededError):  # local mode's daily chat cap
+        return e.friendly
     try:
         from jobpilot.hosted.budget import OVER_CAP_TEXT, BudgetExceededError
     except ImportError:  # local mode without the hosted budget gate

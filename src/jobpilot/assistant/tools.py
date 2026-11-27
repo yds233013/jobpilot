@@ -236,6 +236,9 @@ class ToolContext:
     # (payload, thread) -> problems: a subclass's extra rule for propose_email (recruiting
     # routes cold outreach to people it found through its own checks)
     email_guard: object = None
+    # now -> dict | None: what a subclass adds to tracker_overview (recruiting: outreach
+    # drafts waiting for a tap, approved outreach, the daily role sweep, restrictions)
+    overview_extra: object = None
 
     @property
     def recent_texts(self) -> list[str]:
@@ -337,6 +340,8 @@ def _tracker_overview(ctx: ToolContext, a: dict) -> str:
                                          "status": x.status.value} for x in closed[:30]]
             out["note"] = ("closed_not_listed are finished applications (rejected, withdrawn, "
                            "ghosted); mention them briefly when the user asks about everything")
+    if ctx.overview_extra is not None and (extra := ctx.overview_extra(ctx.now)):
+        out |= extra
     return _json(out)
 
 

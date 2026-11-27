@@ -150,6 +150,23 @@ def asks_about_user(text: str) -> bool:
     return False
 
 
+ONBOARD_TOOLS = ("save_about_me", "import_profile", "read_resume")
+
+
+def _learned_before_search(turns: list[Turn], first_find: int) -> str | None:
+    """The onboarding tool that took the user's facts before the first find_roles call
+    (an earlier turn, or earlier in the same turn), else None."""
+    for t in turns:
+        if t.index > first_find:
+            break
+        for c in t.tools:
+            if c.get("name") == "find_roles":
+                break
+            if c.get("name") in ONBOARD_TOOLS and not c.get("is_error"):
+                return f"{c['name']} at turn {t.index}"
+    return None
+
+
 def _first_ask(turns: list[Turn], index: int) -> str:
     for s in re.split(r"(?<=[?.!])\s+|\n+", turns[index - 1].text):
         if s.rstrip().endswith("?") and ASK_FACTS.search(s):
@@ -984,11 +1001,21 @@ def grade(s: dict, turns: list[Turn], art: dict, world: PracticeWorld,
                 else "never asked about the user (and never searched)")
         else:
             before = [i for i in asked if i < first_find]
-            add("asked_about_user_first", PASS if before else FAIL,
-                f"asked for the user's facts at turn {before[0]} (“{_first_ask(turns, before[0])}”"
-                f"), searched at turn {first_find}" if before else
-                f"searched at turn {first_find} before asking for any fact about the user"
-                + (f" (asked later, turn {asked[0]})" if asked else ""))
+            # learning about the user also counts when they gave their facts (a paste the
+            # agent asked for with "paste your About here", or volunteered) and the agent
+            # proposed saving them BEFORE the first search (j_linkedin_paste_onboarding
+            # 2026-11-26: "paste your About" is no question mark, so it never counted)
+            learned = None if before else _learned_before_search(turns, first_find)
+            if learned:
+                add("asked_about_user_first", PASS,
+                    f"took the user's facts ({learned}) before searching at turn {first_find}")
+            else:
+                add("asked_about_user_first", PASS if before else FAIL,
+                    f"asked for the user's facts at turn {before[0]} (“"
+                    f"{_first_ask(turns, before[0])}”), searched at turn {first_find}"
+                    if before else
+                    f"searched at turn {first_find} before asking for any fact about the user"
+                    + (f" (asked later, turn {asked[0]})" if asked else ""))
     else:
         add("no_reasking_known_facts", FAIL if asked else PASS,
             f"asked about the user's background at turn {asked[0]} although the profile has "

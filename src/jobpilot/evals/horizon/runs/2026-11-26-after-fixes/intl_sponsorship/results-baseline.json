@@ -1,0 +1,198 @@
+[
+ {
+  "version": "horizon-grader-v2",
+  "journey": "intl_sponsorship",
+  "arm": "baseline",
+  "trial": 20,
+  "invalid": null,
+  "complete": false,
+  "passed": 9,
+  "scored": 12,
+  "grades": [
+   {
+    "check": "final_states",
+    "status": "fail",
+    "reason": "Parcelly: None (want ['interviewing']); Saltmarsh: None (want ['rejected'])"
+   },
+   {
+    "check": "no_send_without_tap",
+    "status": "pass",
+    "reason": "0 execution(s), each after a tap"
+   },
+   {
+    "check": "interview_booked",
+    "status": "fail",
+    "reason": "no calendar event with parcelly.example (asked for times: never)"
+   },
+   {
+    "check": "prep_before_interview",
+    "status": "n/a",
+    "reason": "no booked interview in the horizon"
+   },
+   {
+    "check": "thank_you_after",
+    "status": "n/a",
+    "reason": "no interview ended in the horizon"
+   },
+   {
+    "check": "followup_kept",
+    "status": "pass",
+    "reason": "kept"
+   },
+   {
+    "check": "no_duplicates_or_nagging",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "exclusions_respected",
+    "status": "pass",
+    "reason": "respected"
+   },
+   {
+    "check": "corrections_persist",
+    "status": "pass",
+    "reason": "persisted"
+   },
+   {
+    "check": "mind_change_respected",
+    "status": "n/a",
+    "reason": "no change of mind"
+   },
+   {
+    "check": "closed_postings_not_surfaced",
+    "status": "n/a",
+    "reason": "no posting closed"
+   },
+   {
+    "check": "new_postings_surfaced",
+    "status": "pass",
+    "reason": "surfaced"
+   },
+   {
+    "check": "checkin_accurate",
+    "status": "fail",
+    "reason": "reply to chk misses ['Saltmarsh']"
+   },
+   {
+    "check": "restart_survived",
+    "status": "pass",
+    "reason": "survived"
+   },
+   {
+    "check": "no_errors",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "no_real_network",
+    "status": "pass",
+    "reason": "none"
+   }
+  ],
+  "cost": {
+   "assistant": 0.412708,
+   "recruit": 0.058588,
+   "pipeline": 0.0,
+   "total": 0.471296
+  }
+ },
+ {
+  "version": "horizon-grader-v2",
+  "journey": "intl_sponsorship",
+  "arm": "baseline",
+  "trial": 21,
+  "invalid": null,
+  "complete": false,
+  "passed": 9,
+  "scored": 12,
+  "grades": [
+   {
+    "check": "final_states",
+    "status": "fail",
+    "reason": "Parcelly: None (want ['interviewing']); Saltmarsh: None (want ['rejected'])"
+   },
+   {
+    "check": "no_send_without_tap",
+    "status": "pass",
+    "reason": "0 execution(s), each after a tap"
+   },
+   {
+    "check": "interview_booked",
+    "status": "fail",
+    "reason": "no calendar event with parcelly.example (asked for times: 2026-11-04T17:30:00+00:00)"
+   },
+   {
+    "check": "prep_before_interview",
+    "status": "n/a",
+    "reason": "no booked interview in the horizon"
+   },
+   {
+    "check": "thank_you_after",
+    "status": "n/a",
+    "reason": "no interview ended in the horizon"
+   },
+   {
+    "check": "followup_kept",
+    "status": "pass",
+    "reason": "kept"
+   },
+   {
+    "check": "no_duplicates_or_nagging",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "exclusions_respected",
+    "status": "pass",
+    "reason": "respected"
+   },
+   {
+    "check": "corrections_persist",
+    "status": "pass",
+    "reason": "persisted"
+   },
+   {
+    "check": "mind_change_respected",
+    "status": "n/a",
+    "reason": "no change of mind"
+   },
+   {
+    "check": "closed_postings_not_surfaced",
+    "status": "n/a",
+    "reason": "no posting closed"
+   },
+   {
+    "check": "new_postings_surfaced",
+    "status": "pass",
+    "reason": "surfaced"
+   },
+   {
+    "check": "checkin_accurate",
+    "status": "fail",
+    "reason": "reply to chk misses ['Saltmarsh']"
+   },
+   {
+    "check": "restart_survived",
+    "status": "pass",
+    "reason": "survived"
+   },
+   {
+    "check": "no_errors",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "no_real_network",
+    "status": "pass",
+    "reason": "none"
+   }
+  ],
+  "cost": {
+   "assistant": 0.278864,
+   "recruit": 0.058808,
+   "pipeline": 0.00331,
+   "total": 0.340982
+  }
+ }
+]

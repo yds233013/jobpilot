@@ -350,6 +350,9 @@ def matches(ctx, args: dict, now: datetime, *, new_search: bool = True) -> Match
                 ctx.spent += d.cost_usd
     pool = [r for r in roles.dedupe(pool) if not words or _hit(r.title, words)]
     verdicts = [filters.prefilter(r, f, now, rp=ctx.rp) for r in pool]
+    from jobpilot.recruiting import restrictions
+
+    st = restrictions.standing(ctx.conn, getattr(ctx.cfg, "home", None))
     labeler = classify.Labeler(ctx.llm, ctx.conn, now) if ctx.llm is not None else None
     domains = {c.board.lower(): c.domain for c in ctx.rp.companies}
     for v in sorted((v for v in verdicts if v.kept),
@@ -359,6 +362,7 @@ def matches(ctx, args: dict, now: datetime, *, new_search: bool = True) -> Match
                if labeler and v.role.ats != "yc"
                else filters.rule_labels(v.role, src))  # fmt: skip
         filters.finish(v, f, lab)
+        filters.standing_drop(v, ctx.rp, f, st)  # the sweep's screen (filters.screen)
     if labeler is not None:
         ctx.spent += labeler.cost
         out.notes += labeler.notes[:2]

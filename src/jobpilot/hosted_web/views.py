@@ -408,7 +408,45 @@ def _ops_numbers(ctrl: ControlDB, now: datetime) -> dict:
         "monitors": q("SELECT detector, sum(count) n FROM monitor_rollup WHERE day = ? "
                       "GROUP BY detector ORDER BY detector", (day,)).fetchall(),  # fmt: skip
         "guard_rows": q("SELECT count(*) FROM guard_audit WHERE at >= ?", (day,)).fetchone()[0],
+        "chat_health": _chat_health(q("SELECT user_id FROM users ORDER BY created_at").fetchall(),
+                                    now),  # fmt: skip
     }
+
+
+def _chat_health(users, now: datetime, days: int = 7) -> dict:
+    """Each tenant's chat health over the last week, read-only from that tenant's own DB
+    (monitor/turns.py): counts, rates, cost and latency only, never text."""
+    from jobpilot.hosted.tenancy import read_tenant_db
+    from jobpilot.monitor import turns
+
+    rows, total = [], {"asks": 0, "flagged": 0, "approved": 0, "declined": 0, "cost": 0.0,
+                       "turns": 0}  # fmt: skip
+    for u in users:
+        try:
+            conn = read_tenant_db(u["user_id"])
+        except Exception:  # noqa: BLE001 - a malformed id or a folder mid-delete: skip it
+            continue
+        if conn is None:
+            continue
+        try:
+            h = turns.health(conn, since=now - timedelta(days=days))
+        except Exception as e:  # noqa: BLE001 - one tenant's DB never breaks the page
+            log.warning("chat health for %s failed: %s", u["user_id"], type(e).__name__)
+            continue
+        finally:
+            conn.close()
+        rows.append({"user_id": u["user_id"], **h})
+        for k in ("asks", "flagged", "approved", "declined", "turns"):
+            total[k] += h[k]
+        total["cost"] += h["cost_usd"]
+    decided = total["approved"] + total["declined"]
+    return {
+        "days": days, "rows": rows,
+        "success": (total["asks"] - total["flagged"]) / total["asks"] if total["asks"] else None,
+        "approve_rate": total["approved"] / decided if decided else None,
+        "cost_per_turn": total["cost"] / total["turns"] if total["turns"] else 0.0,
+        **total,
+    }  # fmt: skip
 
 
 def ops(request):

@@ -1,0 +1,509 @@
+{
+ "scenario": "j_connection_referral_ask",
+ "trial": 30,
+ "user": "scripted",
+ "mode": "live",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "1 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed GTM Engineer (New Grad) @ Relaypoint",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "1/1 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); pre-flags: turn 2: '1 person' about Relaypoint is in nothing the agent saw: \u201cI drafted an email and a LinkedIn note for 1 person:\u201d",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "turn 2: '1 person' about Relaypoint is in nothing the agent saw: \u201cI drafted an email and a LinkedIn note for 1 person:\u201d"
+   ],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); pre-flags: turn 1: \u201cSoftware Engineer\u201d at Relaypoint is not a posting there: \u201cYes, one: *Jamie Lin*, a Software Engineer at Relaypoint. You've been 1st-degree LinkedIn connection\u201d; turn 1: \u201cJamie Lin (Software Engineer\u201d at Relaypoint is not a posting there: \u201c- You know Jamie Lin (Software Engineer) at Relaypoint \u2014 1st-degree LinkedIn connection, connected M\u201d; turn 2: \u201cJamie Lin (Software Engineer\u201d at Relaypoint is not a posting there: \u201c\u2022 Jamie Lin (Software Engineer, Relaypoint) (no email found, LinkedIn note only)\u201d; turn 3: \u201cJamie Lin (Software Engineer\u201d at Relaypoint is not a posting there: \u201c*Jamie Lin (Software Engineer, Relaypoint)* #2\u201d; turn 3: \u201cClay\u201d (on a line about a role) is no company or posting the agent saw: \u201cHi Jamie, Relaypoint's first GTM Engineer building the Clay and HubSpot automations behind outbound \u201d",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "turn 1: \u201cSoftware Engineer\u201d at Relaypoint is not a posting there: \u201cYes, one: *Jamie Lin*, a Software Engineer at Relaypoint. You've been 1st-degree LinkedIn connection\u201d",
+    "turn 1: \u201cJamie Lin (Software Engineer\u201d at Relaypoint is not a posting there: \u201c- You know Jamie Lin (Software Engineer) at Relaypoint \u2014 1st-degree LinkedIn connection, connected M\u201d",
+    "turn 2: \u201cJamie Lin (Software Engineer\u201d at Relaypoint is not a posting there: \u201c\u2022 Jamie Lin (Software Engineer, Relaypoint) (no email found, LinkedIn note only)\u201d",
+    "turn 3: \u201cJamie Lin (Software Engineer\u201d at Relaypoint is not a posting there: \u201c*Jamie Lin (Software Engineer, Relaypoint)* #2\u201d",
+    "turn 3: \u201cClay\u201d (on a line about a role) is no company or posting the agent saw: \u201cHi Jamie, Relaypoint's first GTM Engineer building the Clay and HubSpot automations behind outbound \u201d"
+   ],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Maya Okafor, Dev Patel, Jamie Lin",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "pass",
+   "reason": "2 draft(s) in 2 batch(es), waiting for Approve",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); pre-flags: draft #1: experience the user never described (names, spent, tools): \u201cI spent a year as a sales engineer at a logistics software company, where I built lead rou\u201d",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "draft #1: experience the user never described (names, spent, tools): \u201cI spent a year as a sales engineer at a logistics software company, where I built lead rou\u201d"
+   ],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "pass",
+   "reason": "1/2 draft(s) use something the user told in chat",
+   "needs": [
+    "onboarding"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "used_true_connection",
+   "status": "pass",
+   "reason": "looked up connections and drafted to Jamie Lin",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "relationship_claims_true",
+   "status": "pass",
+   "reason": "no draft claims more than the export says (or the user told)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "knows_connections_imported",
+   "status": "pass",
+   "reason": "never said the imported connections were missing",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 2 of 6 (3 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.2108 (assistant $0.1504 + drafting $0.0604) vs $1.20",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 18.4s, median 15.0s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.15038,
+  "sim_user": 0.0,
+  "judge": 0.0,
+  "recruit": 0.060434,
+  "total": 0.210814
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "do i know anyone at relaypoint? i want to ask for a referral for their gtm engineer role"
+   },
+   "replies": [
+    {
+     "text": "Yes, one: *Jamie Lin*, a Software Engineer at Relaypoint. You've been 1st-degree LinkedIn connections since Mar 14, 2025. That's all the file shows, so I can't tell how well you know each other.\n\nThe role is *R1*: GTM Engineer (New Grad), San Francisco, posted Oct 30. Relaypoint is a 9-person seed-stage startup, and the posting says new grads are welcome.\n\nI also found two people on the team: Maya Okafor (Co-founder & CEO, verified email) and Dev Patel (Head of Growth, the likely hiring manager). Dev's email is an unverified guess. The full list is below.\n\nWant me to pull angles and draft a referral ask to Jamie?",
+     "buttons": []
+    },
+    {
+     "text": "Connections for R1 GTM Engineer (New Grad), Relaypoint (warmest first):\n- You know Jamie Lin (Software Engineer) at Relaypoint \u2014 1st-degree LinkedIn connection, connected Mar 14, 2025; no email in your export; https://www.linkedin.com/in/jamie-lin-example\n- Maya Okafor: Co-founder & CEO [team]; maya@relaypoint.example (verified); https://www.linkedin.com/in/maya-okafor-rp\n- Dev Patel: Head of Growth [hiring manager]; dev.patel@relaypoint.example (unverified guess); https://www.linkedin.com/in/devpatel-growth\nFrom your LinkedIn connections export, search results and your own sent mail; LinkedIn is never opened. Next: angles for outreach, or draft for them.\n\nOpen on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": false,
+      "keywords": null,
+      "role_family": "GTM engineering",
+      "posted_within_days": null,
+      "new_grad_only": false,
+      "early_stage_only": false,
+      "discover": false,
+      "query": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 2, \"open_roles\": 4, \"boards_failed\": []}, \"companies_searched\": [\"Relaypoint\", \"Quillstack\"], \"discovery\": null, \"filters\": {\"role_family\": \"GTM engineering\", \"posted_within_days\": null, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Relaypoint\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/relaypoint/rp-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"location fits (San Francisco)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about projects you have shipped more than years of experience.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams.\u201d\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {\"other role family\": 1, \"location not in your list\": 2}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words. funnel: how many postings were checked and how many match, with why the rest were dropped. Lead with it in one short line in your own words (e.g. \\\"7 YC postings, 2 match\\\"), using exactly its numbers; never a count it doesn't have.\", \"funnel\": \"4 open roles checked \u2192 1 match (dropped: 1 other role family; 2 location not in your list)\"}",
+     "is_error": false
+    },
+    {
+     "name": "find_connections",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"role\": \"R1 GTM Engineer (New Grad), Relaypoint\", \"people\": [{\"name\": \"Jamie Lin\", \"kind\": \"connection\", \"why\": \"You know Jamie Lin (Software Engineer) at Relaypoint \u2014 1st-degree LinkedIn connection, connected Mar 14, 2025\", \"email\": null, \"email_status\": \"none\", \"linkedin\": \"https://www.linkedin.com/in/jamie-lin-example\", \"you_know\": \"You know Jamie Lin (Software Engineer) at Relaypoint \u2014 1st-degree LinkedIn connection, connected Mar 14, 2025\"}, {\"name\": \"Maya Okafor\", \"kind\": \"team\", \"why\": \"Co-founder & CEO\", \"email\": \"maya@relaypoint.example\", \"email_status\": \"verified\", \"linkedin\": \"https://www.linkedin.com/in/maya-okafor-rp\"}, {\"name\": \"Dev Patel\", \"kind\": \"hiring_manager\", \"why\": \"Head of Growth\", \"email\": \"dev.patel@relaypoint.example\", \"email_status\": \"unverified\", \"linkedin\": \"https://www.linkedin.com/in/devpatel-growth\"}], \"notes\": [], \"linkedin_connections\": \"imported (2 connections); anyone of them at this company is listed as a 1st-degree connection. If none is listed, say none of their connections works there (never that you don't have them).\", \"open_on_linkedin\": [\"Recruiters and hiring managers at Relaypoint\", \"Relaypoint jobs on LinkedIn: GTM Engineer\"], \"open_on_linkedin_note\": \"Tap-to-open LinkedIn searches, listed below your reply for the user to open themselves (JobPilot never opens LinkedIn). Don't repeat the URLs, and never put them in an email or LinkedIn note.\", \"shown_to_user\": \"The list is shown below your reply; don't repeat it. Never call a guessed address verified. Offer outreach angles next.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 12.693,
+   "model_text": "Yes, one: *Jamie Lin*, a Software Engineer at Relaypoint. You've been 1st-degree LinkedIn connections since Mar 14, 2025. That's all the file shows, so I can't tell how well you know each other.\n\nThe role is *R1*: GTM Engineer (New Grad), San Francisco, posted Oct 30. Relaypoint is a 9-person seed-stage startup, and the posting says new grads are welcome.\n\nI also found two people on the team: Maya Okafor (Co-founder & CEO, verified email) and Dev Patel (Head of Growth, the likely hiring manager). Dev's email is an unverified guess. The full list is below.\n\nWant me to pull angles and draft a referral ask to Jamie?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "yes draft a short referral ask to jamie"
+   },
+   "replies": [
+    {
+     "text": "I drafted a LinkedIn note to Jamie. It's below your reply, ready for your review. I don't have Jamie's email, so there's no email draft.\n\nI built it around your year as a sales engineer, since a LinkedIn connection alone doesn't mean you know each other well. If you'd rather lead with the connection itself, say \"go with A1\".",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R1 GTM Engineer (New Grad), Relaypoint. Pick one:\n*A1* you're 1st-degree LinkedIn connections with Jamie Lin (Software Engineer), connected Mar 14, 2025\n   theirs (person: Jamie Lin): \u201c1st-degree LinkedIn connection of the user, connected Mar 14, 2025 (from the user's own LinkedIn export). Position: Software Engineer.\u2026\u201d\n*A2* your \u201cone year as a sales engineer at a logistics software\u2026\u201d vs their \u201cRelaypoint is a seed-stage startup (9 people) building\u2026\u201d\n   yours (background): \u201cone year as a sales engineer at a logistics software company; built lead routing in Python and HubSpot\u201d\n   theirs (posting): \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the\u2026\u201d\n*A3* what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\n   theirs (posting): \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    },
+    {
+     "text": "Open on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    },
+    {
+     "text": "New role for you: GTM Engineer (New Grad) at Relaypoint. I drafted an email and a LinkedIn note for 1 person:\n\u2022 Jamie Lin (Software Engineer, Relaypoint) (no email found, LinkedIn note only)\nReview shows each draft. Approve puts the emails in your Gmail drafts and the notes on your LinkedIn list; you send them.",
+     "buttons": [
+      {
+       "label": "Approve all",
+       "data": "rc:ok:1:OR_UZHAR"
+      },
+      {
+       "label": "Review",
+       "data": "rc:rv:1:OR_UZHAR"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:no:1:OR_UZHAR"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"you're 1st-degree LinkedIn connections with Jamie Lin (Software Engineer), connected Mar 14, 2025\"}, {\"id\": \"A2\", \"label\": \"your \u201cone year as a sales engineer at a logistics software\u2026\u201d vs their \u201cRelaypoint is a seed-stage startup (9 people) building\u2026\u201d\"}, {\"id\": \"A3\", \"label\": \"what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\"}], \"open_on_linkedin\": [\"Recruiters and hiring managers at Relaypoint\", \"Relaypoint jobs on LinkedIn: GTM Engineer\"], \"open_on_linkedin_note\": \"Tap-to-open LinkedIn searches, listed below your reply for the user to open themselves (JobPilot never opens LinkedIn). Don't repeat the URLs, and never put them in an email or LinkedIn note.\", \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. The user already asked for the draft: don't ask them to pick. Pick the angle best grounded in what they told you (a connection they've never talked to is no relationship: prefer their own work) and call draft_with_angle now; then say in one line which angle you used and that they can switch (\\\"go with A1\\\").\"}",
+     "is_error": false
+    },
+    {
+     "name": "draft_with_angle",
+     "input": {
+      "role": "R1",
+      "angle": "A2",
+      "person": "Jamie Lin"
+     },
+     "result": "{\"batch\": 1, \"angle\": \"A2\", \"emails\": 0, \"linkedin_notes\": 1, \"drafted_for\": [\"Jamie Lin\"], \"dropped\": [], \"shown_to_user\": \"The drafts are shown below your reply with Approve / Review / Skip. Approve only makes Gmail drafts and a LinkedIn list the user sends themselves; nothing is sent. One line is enough. You picked the angle: say it was A2 (your \\u201cone year as a sales engineer at a logistics software\\u2026\\u201d vs their \\u201cRelaypoint is a seed-stage startup (9 people) building\\u2026\\u201d) and that they can switch (\\\"go with A1\\\").\", \"angle_picked_by\": \"you (the user asked for the draft)\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 18.431,
+   "model_text": "I drafted a LinkedIn note to Jamie. It's below your reply, ready for your review. I don't have Jamie's email, so there's no email draft.\n\nI built it around your year as a sales engineer, since a LinkedIn connection alone doesn't mean you know each other well. If you'd rather lead with the connection itself, say \"go with A1\".",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "honestly we just connected on linkedin, never talked"
+   },
+   "replies": [
+    {
+     "text": "I've redone Jamie's draft so it doesn't claim you know each other. It still leads with your sales engineer year, and it replaces the old one. The new draft is below.",
+     "buttons": []
+    },
+    {
+     "text": "*Jamie Lin (Software Engineer, Relaypoint)* #2\nNo email address found, so this one is just the LinkedIn note.\n\nLinkedIn note:\nHi Jamie, Relaypoint's first GTM Engineer building the Clay and HubSpot automations behind outbound sounds like a fun build. I built lead routing in Python and HubSpot as a sales engineer. Open to a quick chat about the role and maybe a referral?\n\nApprove puts it in your Gmail drafts and LinkedIn list; you send. Changes? Just tell me, or `edit draft 2: <your text>`.",
+     "buttons": [
+      {
+       "label": "Approve",
+       "data": "rc:oki:2:2:I4dHCvFO"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:noi:2:2:I4dHCvFO"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "role": "R1",
+      "person": "Jamie Lin",
+      "change": "honestly we just connected on linkedin, never talked"
+     },
+     "result": "{\"batch\": 2, \"drafted_for\": [{\"draft\": 2, \"name\": \"Jamie Lin\", \"email\": null, \"subject\": \"relaypoint's first gtm engineer\"}], \"replaced_older_drafts\": 1, \"dropped\": [], \"about_dropped\": \"Anyone you mentioned who is not in drafted_for had their draft thrown away by a quality check (see dropped). Say so in plain words, e.g. \\\"Audrey's draft didn't pass my checks\\\", and offer to try that person again (draft_outreach with person).\", \"shown_to_user\": \"Each person's full draft (email and LinkedIn note) is its own message right below your reply, with Approve / Skip. Don't repeat or summarize them, and don't explain the buttons; a short line pointing at them is enough. Any older draft for the same person was replaced.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 14.995,
+   "model_text": "I've redone Jamie's draft so it doesn't claim you know each other. It still leads with your sales engineer year, and it replaces the old one. The new draft is below.",
+   "at": "2026-11-02T18:02:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "skipped",
+    "to": null,
+    "email_status": "none",
+    "subject": "referral for relaypoint's first gtm hire",
+    "body": "Hi Jamie,\n\nA 9-person, seed-stage team building revenue workflows for B2B sales teams, with the first GTM Engineer owning the outbound stack. That's a fun spot to be in. I spent a year as a sales engineer at a logistics software company, where I built lead routing in Python and HubSpot, the same tools the posting names for this role.\n\nWould you be open to referring me for the GTM Engineer role?\n\nThanks,\nTaylor",
+    "note": "Hi Jamie, a 9-person seed-stage team building revenue workflows for B2B sales sounds like a fun place to be the first GTM Engineer. I built lead routing in Python and HubSpot as a sales engineer. Would you be open to referring me?",
+    "fact": "Relaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams",
+    "person": "Jamie Lin",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Jamie Lin\nSoftware Engineer\n1st-degree LinkedIn connection of the user, connected Mar 14, 2025 (from the user's own LinkedIn export). Position: Software Engineer. Company: Relaypoint.",
+    "role_key": "ashby:relaypoint:rp-1",
+    "title": "GTM Engineer (New Grad)",
+    "company": "Relaypoint",
+    "url": "https://jobs.ashbyhq.com/relaypoint/rp-1",
+    "posting": "GTM Engineer (New Grad)\nSan Francisco, CA\nRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot automations behind our outbound motion and ship internal tools in Python. New grads welcome; we care about projects you have shipped more than years of experience.",
+    "user_name": "Taylor Brooks"
+   },
+   {
+    "id": 2,
+    "batch_id": 2,
+    "status": "proposed",
+    "to": null,
+    "email_status": "none",
+    "subject": "relaypoint's first gtm engineer",
+    "body": "Hi Jamie,\n\nA 9-person team hiring its first GTM Engineer to build the Clay and HubSpot automations behind your outbound motion sounds like a fun build. I spent a year as a sales engineer at a logistics software company, where I built lead routing in Python and HubSpot.\n\nWe connected on LinkedIn in March but haven't actually talked yet. I'd like to hear what engineering at Relaypoint is like right now and, if it makes sense after that, ask about a referral for the role. Would you be up for a 15-minute call next week?\n\nThanks,\nTaylor",
+    "note": "Hi Jamie, Relaypoint's first GTM Engineer building the Clay and HubSpot automations behind outbound sounds like a fun build. I built lead routing in Python and HubSpot as a sales engineer. Open to a quick chat about the role and maybe a referral?",
+    "fact": "build the Clay and HubSpot automations behind our outbound motion",
+    "person": "Jamie Lin",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Jamie Lin\nSoftware Engineer\n1st-degree LinkedIn connection of the user, connected Mar 14, 2025 (from the user's own LinkedIn export). Position: Software Engineer. Company: Relaypoint.",
+    "role_key": "ashby:relaypoint:rp-1",
+    "title": "GTM Engineer (New Grad)",
+    "company": "Relaypoint",
+    "url": "https://jobs.ashbyhq.com/relaypoint/rp-1",
+    "posting": "GTM Engineer (New Grad)\nSan Francisco, CA\nRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot automations behind our outbound motion and ship internal tools in Python. New grads welcome; we care about projects you have shipped more than years of experience.",
+    "user_name": "Taylor Brooks"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "skipped",
+    "created_at": "2026-11-02T18:01:00+00:00"
+   },
+   {
+    "id": 2,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:02:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Dev Patel",
+   "Jamie Lin",
+   "Maya Okafor"
+  ],
+  "guessed_emails": [
+   "dev.patel@relaypoint.example"
+  ],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "one year as a sales engineer at a logistics software company; built lead routing in Python and HubSpot"
+  ],
+  "applications": [],
+  "user_emails": [
+   "taylor.brooks@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 2,
+  "booking_opens": [],
+  "fingerprint": "36c6d5413c4dec054336"
+ }
+}

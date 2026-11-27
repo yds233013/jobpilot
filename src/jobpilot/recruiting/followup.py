@@ -193,11 +193,14 @@ def _bare(subject: str) -> str:
     return _norm_subject(re.sub(r"(?i)^\s*(re|fwd?)\s*:\s*", "", subject or ""))
 
 
-def _tracked_sent(conn) -> set[tuple[str, str]]:
-    """(address, subject) of every outreach email and follow-up JobPilot drafted: the
-    user sending one of those is not "writing again on their own"."""
-    return {(_key(r[0]), _bare(r[1])) for r in conn.execute(
-        "SELECT email_to, subject FROM recruit_drafts WHERE email_to IS NOT NULL")}  # fmt: skip
+def _tracked_sent(conn) -> dict[tuple[str, str], set[str]]:
+    """(address, subject) -> role keys, of every outreach email and follow-up JobPilot
+    drafted: the user sending one of those is not "writing again on their own"."""
+    out: dict[tuple[str, str], set[str]] = {}
+    for r in conn.execute(
+            "SELECT email_to, subject, role_key FROM recruit_drafts WHERE email_to IS NOT NULL"):
+        out.setdefault((_key(r[0]), _bare(r[1])), set()).add(r[2] or "")
+    return out
 
 
 def outreach_in_thread(conn, thread, *, sender: str, self_addresses=(),
@@ -252,6 +255,11 @@ def stop_reason(conn, mail, cfg, f: dict, d: dict) -> tuple[str, str] | None:
     c = contact_by_email(conn, d["email_to"])
     if c is not None and c.do_not_contact:
         return "dnc", "they asked not to be contacted"
+    from jobpilot.recruiting import restrictions
+
+    if restrictions.person_blocked(restrictions.dnc_rules(conn), d.get("name") or "",
+                                   d.get("company") or ""):  # fmt: skip
+        return "dnc", "you asked me never to contact them"
     sent_at = datetime.fromisoformat(f["sent_at"])
     mine = {_key(x) for x in (getattr(cfg, "user_email", "") or "",) if x}
     if f.get("sent_from"):
@@ -307,6 +315,12 @@ def stop_reason(conn, mail, cfg, f: dict, d: dict) -> tuple[str, str] | None:
             continue
         if not in_thread and addr not in to and any((a, _bare(m.subject)) in ours for a in to):
             continue  # JobPilot's outreach to a colleague of theirs, not a nudge to them
+        if not in_thread and (addr, _bare(m.subject)) in ours and d.get("role_key") not in ours[
+                (addr, _bare(m.subject))]:  # fmt: skip
+            # JobPilot's own cold email to them about ANOTHER role (a new posting the sweep
+            # found): not a nudge about this one (horizon gtm 2026-11-26: Priya's second
+            # Quillstack email cancelled the first one's follow-up)
+            continue
         return "manual", "you already wrote to them again"
     try:
         if why := jobs.chase_block(conn, [d["email_to"]], f.get("thread_id")):

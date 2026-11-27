@@ -293,6 +293,11 @@ def make_transcriber():
     return voice.VoiceNotes() if voice.model_on_disk() else None
 
 
+def backlog_path(cfg: Config):
+    """Where the Telegram channel keeps replies an outage held back (a private file)."""
+    return cfg.home / "telegram_backlog.json"
+
+
 def make_assistant(cfg: Config):
     """The real Assistant. It builds its Gmail/Calendar/LLM clients lazily, so a missing
     Google token shows up as a reply in chat instead of the bot going silent."""
@@ -338,6 +343,10 @@ class OwnerBoundAssistant:
     def mark_delivered(self, action_ids) -> list:
         mark = getattr(self._current(), "mark_delivered", None)
         return mark(action_ids) if callable(mark) else []
+
+    def save_turn_trace(self, chat_id: str, trace, replies):
+        save = getattr(self._current(), "save_turn_trace", None)
+        return save(chat_id, trace, replies) if callable(save) else None
 
     def close(self) -> None:
         delegate, self._delegate = self._delegate, None
@@ -412,7 +421,8 @@ class Service:
                 log.exception("voice transcription unavailable")
                 transcriber = None
             self.channel = TelegramChannel(self.api, assistant, self.pairing, clock=self.clock,
-                                           transcriber=transcriber)  # fmt: skip
+                                           transcriber=transcriber,
+                                           backlog_path=backlog_path(self.cfg))  # fmt: skip
             self.channel.heartbeat = lambda: self.health.beat("telegram", self.clock())
             self.health.channel = self.channel
             self.channel.run(stop)
@@ -439,7 +449,8 @@ class Service:
         else:
             from jobpilot.assistant.channels.telegram import TelegramChannel
 
-            channel = self.channel or TelegramChannel(self.api, _NoAssistant(), self.pairing)
+            channel = self.channel or TelegramChannel(self.api, _NoAssistant(), self.pairing,
+                                                      backlog_path=backlog_path(self.cfg))
 
         def pending() -> list:  # once a day, for the brief
             assistant = self.assistant_factory(self.cfg)

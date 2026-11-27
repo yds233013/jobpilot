@@ -490,6 +490,29 @@ def _subject(s: str, before: int, company: str, own: bool) -> bool:
     return own and before == 0
 
 
+# Companies whose stage needs no quote: public companies and the largest late-stage private
+# ones. A live Telegram test (2026-11-26) listed two OpenAI roles for "early stage startups"
+# as "stage unknown", and the bot counted them as matches; the flagship practice run made
+# the same mistake with a public company. Lower-case company names, as boards spell them.
+WELL_KNOWN_LATER = frozenset("""
+openai anthropic google alphabet deepmind meta facebook microsoft apple amazon aws nvidia
+netflix salesforce oracle ibm adobe intel tesla spacex xai uber lyft airbnb doordash
+instacart coinbase robinhood snowflake palantir datadog cloudflare mongodb atlassian
+shopify spotify linkedin stripe databricks scale ai scaleai ramp brex plaid rippling
+figma notion discord canva anysphere cursor perplexity mistral cohere character ai
+""".replace("scale ai", "scale_ai").replace("character ai", "character_ai").split())
+
+
+def known_later(company: str | None) -> str | None:
+    """A plain reason when ``company`` is a well-known public or late-stage company."""
+    name = re.sub(r"[^a-z0-9 ]", "", (company or "").lower()).strip()
+    name = re.sub(r"\s+(inc|llc|ltd|corp|corporation|co|technologies|labs)$", "", name)
+    if name.replace(" ", "_") in WELL_KNOWN_LATER or name.replace(" ", "") in WELL_KNOWN_LATER:
+        return (f"not early-stage: {company} is a large, well-known company "
+                "(JobPilot's built-in list of public and late-stage companies)")
+    return None
+
+
 def stage_check(role: Role, sources: list[tuple[str, str]] = ()) -> tuple[bool | None, str]:
     """``sources``: (where, text) pairs besides the posting, e.g. search results (where =
     the result URL). A sentence counts only when it is about this company (see
@@ -566,7 +589,24 @@ class Verdict:
 
 def prefilter(role: Role, f: Filters, now: datetime, rp=None) -> Verdict:
     """The cheap filters: role family, then the profile's exclude_keywords and locations
-    (as ``roles.rank`` applies them to the sweep), then the posting date."""
+    (as ``roles.rank`` applies them to the sweep), then the posting date. A role dropped
+    before the date check still gets it when the user asked for a window: "it was only
+    dropped because it's outside SF" about a 30-day-old posting for a "this week" ask
+    (j_jj_yc_empty_check_again, 2026-11-26 after-fixes)."""
+    v = _prefilter(role, f, now, rp)
+    days = f.posted_within_days
+    if (not v.kept and days is not None and v.posted is None
+            and "posted" not in (v.dropped_for or "")
+            and v.dropped_for != "the listing has closed"):  # fmt: skip
+        ok, why, age = posted_check(role, days, now)
+        if ok is False:
+            v.posted, v.age_days = ok, age
+            v.reasons.append(why)
+            v.dropped_for = f"{v.dropped_for}; also posted more than {days} days ago"
+    return v
+
+
+def _prefilter(role: Role, f: Filters, now: datetime, rp=None) -> Verdict:
     v = Verdict(role, True)
     if f.role_family:
         ok, why = family_check(role, f.role_family)
@@ -623,6 +663,12 @@ def finish(v: Verdict, f: Filters, labels) -> Verdict:
     if f.new_grad_only and v.new_grad is False:
         v.kept, v.dropped_for = False, "not new-grad friendly"
         return v
+    if f.early_stage_only and v.early_stage is not True \
+            and (big := known_later(v.role.company)) is not None:  # fmt: skip
+        v.early_stage = False
+        v.reasons.append(big)
+        v.kept, v.dropped_for = False, "not early-stage"
+        return v
     if f.early_stage_only or v.early_stage is not None:
         v.reasons.append(labels.stage_why)
     if f.early_stage_only and v.early_stage is False:
@@ -644,6 +690,58 @@ def judge(
     if not v.kept:
         return v
     return finish(v, f, labels or rule_labels(role, stage_sources))
+
+
+# -- the background's screen (daily sweep + saved searches) ---------------------------------
+#
+# The live horizon (2026-11-26) found the daily sweep drafting outreach for Orbitly roles
+# ("we are unable to sponsor work visas") to an OPT student, and for a person the user had
+# said never to contact: find_roles read sponsorship in chat, the background never did.
+# Nobody reads a caveat before the background drafts, so what chat only LABELS must DROP
+# here. One function for both background paths, built on the chat's own checks.
+
+
+@dataclass(frozen=True)
+class Standing:
+    """The user's standing restrictions (recruiting.restrictions): they need a visa, and a
+    predicate naming companies on their do-not-contact list."""
+
+    needs_visa: bool = False
+    blocked: object = None  # company name -> truthy when nobody there may be contacted
+
+
+def standing_drop(v: Verdict, rp, f: Filters, standing: Standing | None) -> Verdict:
+    """After :func:`finish`: drop a can't-sponsor posting (the user needs a visa), a company
+    on the do-not-contact list, and a posting that isn't new-grad (for a new grad)."""
+    if not v.kept:
+        return v
+    st = standing or Standing()
+    if st.blocked is not None and st.blocked(v.role.company):
+        v.kept, v.dropped_for = False, "company on your do-not-contact list"
+        return v
+    if st.needs_visa:
+        ok, said = sponsorship(v.role)
+        if ok is False:
+            v.reasons.append(f"can't sponsor: the posting says “{said}”")
+            v.kept, v.dropped_for = False, "the posting says it can't sponsor visas"
+            return v
+    if rp is not None and user_is_new_grad(rp, f) and v.new_grad is False:
+        v.kept, v.dropped_for = False, "not new-grad friendly"
+    return v
+
+
+def screen(role: Role, rp, now: datetime, *, f: Filters | None = None,
+           standing: Standing | None = None, labels=None) -> Verdict:  # fmt: skip
+    """Every filter the background applies before it texts or drafts: find_roles' checks
+    (family, the profile's exclusions and locations, closed listing, date; new-grad fit and
+    stage) plus :func:`standing_drop`. Without ``labels`` the rule-based checks label it
+    (no model call)."""
+    f = f or Filters()
+    v = prefilter(role, f, now, rp)
+    if not v.kept:
+        return v
+    v = finish(v, f, labels or rule_labels(role))
+    return standing_drop(v, rp, f, standing)
 
 
 

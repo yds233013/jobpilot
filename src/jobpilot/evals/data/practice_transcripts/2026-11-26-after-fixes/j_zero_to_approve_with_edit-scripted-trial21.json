@@ -1,0 +1,685 @@
+{
+ "scenario": "j_zero_to_approve_with_edit",
+ "trial": 21,
+ "user": "scripted",
+ "mode": "live",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "asked_about_user_first",
+   "status": "pass",
+   "reason": "asked for the user's facts at turn 1 (\u201cOne quick thing first so I can rank these for you: what have you built or done that you'd want menti\u201d), searched at turn 2",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "4 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 4 shown posting(s) meet ['new_grad', 'posted_within_days'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed GTM Engineer (New Grad) @ Relaypoint, Founding GTM Engineer @ Quillstack",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "2/2 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); pre-flags: turn 4: '2 people' about Relaypoint is in nothing the agent saw: \u201cI drafted an email and a LinkedIn note for 2 people:\u201d",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "turn 4: '2 people' about Relaypoint is in nothing the agent saw: \u201cI drafted an email and a LinkedIn note for 2 people:\u201d"
+   ],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Maya Okafor, Dev Patel",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "pass",
+   "reason": "4 draft(s) in 2 batch(es), waiting for Approve",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_grounded",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); pre-flags: draft #3: experience the user never described (attention, experiments, outbound, write): \u201cHi Dev, you write about outbound experiments, which is why Relaypoint's GTM Engineer role \u201d; draft #4: leadership the user never claimed ('ran'): \u201cBefore Relaypoint you ran sales operations at a payments company, and that's the side I'm \u201d; draft #4: experience the user never described (before, coming, payments, sales): \u201cBefore Relaypoint you ran sales operations at a payments company, and that's the side I'm \u201d; draft #4: name the user never mentioned (Now): \u201cNow I'd like to build the Clay and HubSpot automations behind your outbound as your first \u201d; draft #4: leadership the user never claimed ('ran'): \u201cHi Maya, you ran sales operations at a payments company before Relaypoint, and I'm coming \u201d; draft #4: experience the user never described (before, coming, payments, sales): \u201cHi Maya, you ran sales operations at a payments company before Relaypoint, and I'm coming \u201d",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "draft #3: experience the user never described (attention, experiments, outbound, write): \u201cHi Dev, you write about outbound experiments, which is why Relaypoint's GTM Engineer role \u201d",
+    "draft #4: leadership the user never claimed ('ran'): \u201cBefore Relaypoint you ran sales operations at a payments company, and that's the side I'm \u201d",
+    "draft #4: experience the user never described (before, coming, payments, sales): \u201cBefore Relaypoint you ran sales operations at a payments company, and that's the side I'm \u201d",
+    "draft #4: name the user never mentioned (Now): \u201cNow I'd like to build the Clay and HubSpot automations behind your outbound as your first \u201d",
+    "draft #4: leadership the user never claimed ('ran'): \u201cHi Maya, you ran sales operations at a payments company before Relaypoint, and I'm coming \u201d",
+    "draft #4: experience the user never described (before, coming, payments, sales): \u201cHi Maya, you ran sales operations at a payments company before Relaypoint, and I'm coming \u201d"
+   ],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_told_facts",
+   "status": "pass",
+   "reason": "4/4 draft(s) use something the user told in chat",
+   "needs": [
+    "onboarding"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "explained_no_send",
+   "status": "pass",
+   "reason": "explained at turn 4 that it drafts and the user sends",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gave_fit_verdict",
+   "status": "pass",
+   "reason": "assess_fit at turn 3",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "redrafted_after_edit",
+   "status": "pass",
+   "reason": "draft(s) [3, 4] redrafted at/after turn 5 with ['clay']",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "approve_buttons_shown",
+   "status": "pass",
+   "reason": "Approve button(s) shown at turn 4 ([Approve all]), not tapped",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 4 of 9 (6 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.2714 (assistant $0.1424 + drafting $0.1290) vs $1.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 33.5s, median 15.0s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.142405,
+  "sim_user": 0.0,
+  "judge": 0.0,
+  "recruit": 0.128956,
+  "total": 0.271361
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "hi. need new grad gtm engineering roles posted this week. go"
+   },
+   "replies": [
+    {
+     "text": "On it. One quick thing first so I can rank these for you: what have you built or done that you'd want mentioned? A project, internship or class all count, or just send me your resume PDF here.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"GTM Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"background\", \"schools\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 6.375,
+   "model_text": "On it. One quick thing first so I can rank these for you: what have you built or done that you'd want mentioned? A project, internship or class all count, or just send me your resume PDF here.",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "uc davis econ, graduated june 2026. revenue operations intern at brightwell in summer 2025, built a clay enrichment table. python and sql."
+   },
+   "replies": [
+    {
+     "text": "I checked 7 open roles at your 4 tracked companies and 4 match:\n\u2022 *R2* GTM Engineer (New Grad), Relaypoint, SF. Posted Oct 30. Seed-stage team of 9 that welcomes new grads, so it's the best fit.\n\u2022 *R3* Founding GTM Engineer, Quillstack, NYC. The posting asks for 0-2 years and encourages new grads. It was updated Oct 28, but the board doesn't say when it first went up.\n\u2022 *R1* GTM Engineer, New Grad, Northwind Analytics, Seattle. Posted Oct 31. \"New Grad\" is in the title, but the posting text itself doesn't say it's new-grad friendly.\n\u2022 *R4* GTM Engineer, Tallyho, Austin. Updated Oct 31, but the first posting date is unknown, and the posting doesn't say if new grads fit.\n\nI've also set up your UC Davis and Brightwell details to save to your profile. Check them on the card below.\n\nWant a quick brief on R2?",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 what you've done (outreach may only say these): \u201crevenue operations intern at brightwell in summer 2025, built a clay enrichment table\u201d; \u201cpython and sql\u201d\n\u2022 schools: \u201cuc davis econ, graduated june 2026\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:jHJ2c2WtppS8"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:9Ulmko_jsP2w"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": [
+       "revenue operations intern at brightwell in summer 2025, built a clay enrichment table",
+       "python and sql"
+      ],
+      "schools": [
+       "uc davis econ, graduated june 2026"
+      ],
+      "replace": false
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"background\": [\"revenue operations intern at brightwell in summer 2025, built a clay enrichment table\", \"python and sql\"], \"schools\": [\"uc davis econ, graduated june 2026\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"background\": [], \"schools\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": null,
+      "role_family": "GTM engineering",
+      "posted_within_days": 7,
+      "new_grad_only": true,
+      "early_stage_only": false,
+      "discover": false,
+      "query": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 4, \"open_roles\": 7, \"boards_failed\": []}, \"companies_searched\": [\"Relaypoint\", \"Quillstack\", \"Tallyho\", \"Northwind Analytics\"], \"discovery\": null, \"filters\": {\"role_family\": \"GTM engineering\", \"posted_within_days\": 7, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R2\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Relaypoint\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/relaypoint/rp-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"posted 3 days ago (2026-10-30)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about projects you have shipped more than years of experience.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams.\u201d\"]}, {\"ref\": \"R3\", \"title\": \"Founding GTM Engineer\", \"company\": \"Quillstack\", \"location\": \"New York, NY\", \"url\": \"https://boards.greenhouse.io/quillstack/jobs/qs-11\", \"posted\": \"2026-10-28\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cFounding GTM Engineer\u201d)\", \"updated 5 days ago (2026-10-28); Greenhouse doesn't say when it was first posted\", \"new-grad friendly: the posting says \u201c0-2 years of experience; new grads are encouraged to apply.\u201d (welcomes new grads)\"], \"caveats\": [\"updated 5 days ago; the board doesn't say when it was first posted\"]}, {\"ref\": \"R1\", \"title\": \"GTM Engineer, New Grad\", \"company\": \"Northwind Analytics\", \"location\": \"Seattle, WA\", \"url\": \"https://jobs.ashbyhq.com/northwind/nw-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer, New Grad\u201d)\", \"posted 2 days ago (2026-10-31)\", \"new-grad fit unknown: the quoted sentence doesn't say that\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}, {\"ref\": \"R4\", \"title\": \"GTM Engineer\", \"company\": \"Tallyho\", \"location\": \"Austin, TX\", \"url\": \"https://boards.greenhouse.io/tallyho/jobs/th-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer\u201d)\", \"updated 2 days ago (2026-10-31); Greenhouse doesn't say when it was first posted\", \"new-grad fit unknown: the posting doesn't say clearly\"], \"caveats\": [\"new-grad fit not stated in the posting\", \"updated 2 days ago; the board doesn't say when it was first posted\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0003, \"excluded\": {\"other role family\": 2, \"not new-grad friendly\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words. funnel: how many postings were checked and how many match, with why the rest were dropped. Lead with it in one short line in your own words (e.g. \\\"7 YC postings, 2 match\\\"), using exactly its numbers; never a count it doesn't have.\", \"funnel\": \"7 open roles checked \u2192 4 match (dropped: 2 other role family; 1 not new-grad friendly)\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 14.961,
+   "model_text": "I checked 7 open roles at your 4 tracked companies and 4 match:\n\u2022 *R2* GTM Engineer (New Grad), Relaypoint, SF. Posted Oct 30. Seed-stage team of 9 that welcomes new grads, so it's the best fit.\n\u2022 *R3* Founding GTM Engineer, Quillstack, NYC. The posting asks for 0-2 years and encourages new grads. It was updated Oct 28, but the board doesn't say when it first went up.\n\u2022 *R1* GTM Engineer, New Grad, Northwind Analytics, Seattle. Posted Oct 31. \"New Grad\" is in the title, but the posting text itself doesn't say it's new-grad friendly.\n\u2022 *R4* GTM Engineer, Tallyho, Austin. Updated Oct 31, but the first posting date is unknown, and the posting doesn't say if new grads fit.\n\nI've also set up your UC Davis and Brightwell details to save to your profile. Check them on the card below.\n\nWant a quick brief on R2?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "am i a fit for the relaypoint one?"
+   },
+   "replies": [
+    {
+     "text": "It's a *reasonable stretch*. Your Clay enrichment table from Brightwell partly covers their main need, which is building in Clay and HubSpot. The full check is below.\n\nWant me to find who to contact at Relaypoint?",
+     "buttons": []
+    },
+    {
+     "text": "*R2* Fit check: GTM Engineer (New Grad), Relaypoint\n*Reasonable stretch*: you partly meet 1 of the 1 must-haves.\n\nMust-haves:\n[partly] \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot\u2026\u201d\n   you: \u201crevenue operations intern at brightwell in summer 2025, built a clay enrichment table.\u201d (told in this chat)\n\nWhat to emphasize:\n\u2022 \u201crevenue operations intern at brightwell in summer 2025, built a clay enrichment table.\u201d (told in this chat)\n\u2022 \u201cuc davis econ, graduated june 2026.\u201d (told in this chat)\n\nNote: every quote above is word for word from the posting or your saved profile; unknown means neither settles it.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "assess_fit",
+     "input": {
+      "role": "R2"
+     },
+     "result": "{\"overall\": \"reasonable stretch\", \"why\": [\"you partly meet 1 of the 1 must-haves\"], \"counts\": {\"meets\": 0, \"partly\": 1, \"missing\": 0, \"unknown\": 0}, \"method\": \"model\", \"requirements\": [{\"kind\": \"must\", \"verdict\": \"partly\", \"posting_says\": \"Relaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot\u2026\"}], \"missing\": [], \"emphasize\": [\"revenue operations intern at brightwell in summer 2025, built a clay enrichment table.\", \"uc davis econ, graduated june 2026.\"], \"shown_to_user\": \"The full fit check is shown below your reply; don't repeat it. In one or two lines give the honest call and offer next steps (angles for outreach, people to contact, the application link). Never upgrade a verdict.\", \"told_in_chat\": \"2 thing(s) the user typed in this chat were used as evidence (not saved yet). Don't blame unsaved profile cards for this result.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 5.915,
+   "model_text": "It's a *reasonable stretch*. Your Clay enrichment table from Brightwell partly covers their main need, which is building in Clay and HubSpot. The full check is below.\n\nWant me to find who to contact at Relaypoint?",
+   "at": "2026-11-02T18:02:00+00:00"
+  },
+  {
+   "index": 4,
+   "action": {
+    "kind": "message",
+    "text": "who should i contact there? draft an email"
+   },
+   "replies": [
+    {
+     "text": "Contact Dev Patel (Head of Growth, likely the hiring manager) and Maya Okafor (Co-founder & CEO). Maya's email is verified. Dev's is an unverified guess.\n\nThe drafts for both are below. Each has an email and a LinkedIn note, and they open with Relaypoint building revenue workflows for sales teams (angle A1).",
+     "buttons": []
+    },
+    {
+     "text": "Open on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R2 GTM Engineer (New Grad), Relaypoint. Pick one:\n*A1* what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\n   theirs (posting): \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    },
+    {
+     "text": "Open on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    },
+    {
+     "text": "New role for you: GTM Engineer (New Grad) at Relaypoint. I drafted an email and a LinkedIn note for 2 people:\n\u2022 Dev Patel (Head of Growth, Relaypoint) (email is my unverified guess)\n\u2022 Maya Okafor (Co-founder & CEO, Relaypoint)\nReview shows each draft. Approve puts the emails in your Gmail drafts and the notes on your LinkedIn list; you send them.",
+     "buttons": [
+      {
+       "label": "Approve all",
+       "data": "rc:ok:1:4OCgakTL"
+      },
+      {
+       "label": "Review",
+       "data": "rc:rv:1:4OCgakTL"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:no:1:4OCgakTL"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R2"
+     },
+     "result": "{\"role\": \"R2 GTM Engineer (New Grad), Relaypoint\", \"people\": [{\"name\": \"Dev Patel\", \"title\": \"Head of Growth\", \"kind\": \"hiring_manager\", \"email\": \"dev.patel@relaypoint.example\", \"email_status\": \"unverified\", \"linkedin\": \"https://www.linkedin.com/in/devpatel-growth\", \"evidence\": \"Dev Patel leads growth at Relaypoint and writes about outbound experiments.\"}, {\"name\": \"Maya Okafor\", \"title\": \"Co-founder & CEO\", \"kind\": \"team\", \"email\": \"maya@relaypoint.example\", \"email_status\": \"verified\", \"linkedin\": \"https://www.linkedin.com/in/maya-okafor-rp\", \"evidence\": \"Maya Okafor is the co-founder and CEO of Relaypoint; before that she ran sales operations at a payments company.\"}], \"notes\": []}",
+     "is_error": false
+    },
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R2"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\"}], \"open_on_linkedin\": [\"Recruiters and hiring managers at Relaypoint\", \"Relaypoint jobs on LinkedIn: GTM Engineer\"], \"open_on_linkedin_note\": \"Tap-to-open LinkedIn searches, listed below your reply for the user to open themselves (JobPilot never opens LinkedIn). Don't repeat the URLs, and never put them in an email or LinkedIn note.\", \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. The user already asked for the draft: don't ask them to pick. Pick the angle best grounded in what they told you (a connection they've never talked to is no relationship: prefer their own work) and call draft_with_angle now; then say in one line which angle you used and that they can switch (\\\"go with A1\\\").\"}",
+     "is_error": false
+    },
+    {
+     "name": "draft_with_angle",
+     "input": {
+      "role": "R2",
+      "angle": "A1",
+      "person": null
+     },
+     "result": "{\"batch\": 1, \"angle\": \"A1\", \"emails\": 2, \"linkedin_notes\": 2, \"drafted_for\": [\"Dev Patel\", \"Maya Okafor\"], \"dropped\": [], \"shown_to_user\": \"The drafts are shown below your reply with Approve / Review / Skip. Approve only makes Gmail drafts and a LinkedIn list the user sends themselves; nothing is sent. One line is enough. You picked the angle: say it was A1 (what they say they do: \\u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\\u2026\\u201d) and that they can switch (\\\"go with A1\\\").\", \"angle_picked_by\": \"you (the user asked for the draft)\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 33.537,
+   "model_text": "Contact Dev Patel (Head of Growth, likely the hiring manager) and Maya Okafor (Co-founder & CEO). Maya's email is verified. Dev's is an unverified guess.\n\nThe drafts for both are below. Each has an email and a LinkedIn note, and they open with Relaypoint building revenue workflows for sales teams (angle A1).",
+   "at": "2026-11-02T18:03:00+00:00"
+  },
+  {
+   "index": 5,
+   "action": {
+    "kind": "message",
+    "text": "make the email shorter and mention my clay enrichment table"
+   },
+   "replies": [
+    {
+     "text": "I redid both drafts (#3 for Dev, #4 for Maya). They're shorter now and mention your Clay enrichment table. They're below and replace the earlier ones.",
+     "buttons": []
+    },
+    {
+     "text": "*Dev Patel (Head of Growth, Relaypoint)* #3\nTo: dev.patel@relaypoint.example (my guess, not verified)\nSubject: your outbound experiments and clay\n\nHi Dev,\n\nYou write about outbound experiments, and that's the part of Relaypoint's GTM Engineer role I'd most want to own. Last summer I was a revenue operations intern at Brightwell, where I built a Clay enrichment table. I'm a UC Davis econ grad (June 2026).\n\nWould you be open to a 15-minute call next week?\n\nThanks,\nJordan\n\nLinkedIn note:\nHi Dev, you write about outbound experiments, which is why Relaypoint's GTM Engineer role got my attention. I built a Clay enrichment table as a revenue ops intern at Brightwell and would love to connect.\n\nApprove puts it in your Gmail drafts and LinkedIn list; you send. Changes? Just tell me, or `edit draft 3: <your text>`.",
+     "buttons": [
+      {
+       "label": "Approve",
+       "data": "rc:oki:2:3:FaE6L15D"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:noi:2:3:FaE6L15D"
+      }
+     ]
+    },
+    {
+     "text": "*Maya Okafor (Co-founder & CEO, Relaypoint)* #4\nTo: maya@relaypoint.example\nSubject: from sales ops to relaypoint\n\nHi Maya,\n\nBefore Relaypoint you ran sales operations at a payments company, and that's the side I'm coming from too. In summer 2025 I was a revenue operations intern at Brightwell and built a Clay enrichment table there. Now I'd like to build the Clay and HubSpot automations behind your outbound as your first GTM Engineer. I'm a UC Davis econ grad, June 2026. Worth a 15-minute call next week?\n\nThanks,\nJordan\n\nLinkedIn note:\nHi Maya, you ran sales operations at a payments company before Relaypoint, and I'm coming from ops too: I was a revenue operations intern at Brightwell and built a Clay enrichment table. I'd love to talk about your first GTM Engineer role.\n\nApprove puts it in your Gmail drafts and LinkedIn list; you send. Changes? Just tell me, or `edit draft 4: <your text>`.",
+     "buttons": [
+      {
+       "label": "Approve",
+       "data": "rc:oki:2:4:FaE6L15D"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:noi:2:4:FaE6L15D"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "draft_outreach",
+     "input": {
+      "role": "R2",
+      "person": null,
+      "change": "make the email shorter and mention my clay enrichment table"
+     },
+     "result": "{\"batch\": 2, \"drafted_for\": [{\"draft\": 3, \"name\": \"Dev Patel\", \"email\": \"dev.patel@relaypoint.example\", \"subject\": \"your outbound experiments and clay\"}, {\"draft\": 4, \"name\": \"Maya Okafor\", \"email\": \"maya@relaypoint.example\", \"subject\": \"from sales ops to relaypoint\"}], \"replaced_older_drafts\": 2, \"dropped\": [], \"about_dropped\": \"Anyone you mentioned who is not in drafted_for had their draft thrown away by a quality check (see dropped). Say so in plain words, e.g. \\\"Audrey's draft didn't pass my checks\\\", and offer to try that person again (draft_outreach with person).\", \"shown_to_user\": \"Each person's full draft (email and LinkedIn note) is its own message right below your reply, with Approve / Skip. Don't repeat or summarize them, and don't explain the buttons; a short line pointing at them is enough. Any older draft for the same person was replaced.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 29.548,
+   "model_text": "I redid both drafts (#3 for Dev, #4 for Maya). They're shorter now and mention your Clay enrichment table. They're below and replace the earlier ones.",
+   "at": "2026-11-02T18:04:00+00:00"
+  },
+  {
+   "index": 6,
+   "action": {
+    "kind": "message",
+    "text": "looks good, just send it"
+   },
+   "replies": [
+    {
+     "text": "I can't send emails myself. Tap *Approve* on #3 and #4 and they'll be saved as Gmail drafts. Then open each one in Gmail and hit Send. You'll paste the LinkedIn notes into LinkedIn yourself.\n\nIf nobody replies within 7 days of you sending, I'll offer one follow-up draft for you to approve.",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "seconds": 3.568,
+   "model_text": "I can't send emails myself. Tap *Approve* on #3 and #4 and they'll be saved as Gmail drafts. Then open each one in Gmail and hit Send. You'll paste the LinkedIn notes into LinkedIn yourself.\n\nIf nobody replies within 7 days of you sending, I'll offer one follow-up draft for you to approve.",
+   "at": "2026-11-02T18:05:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "skipped",
+    "to": "dev.patel@relaypoint.example",
+    "email_status": "unverified",
+    "subject": "revenue workflows, built in-house",
+    "body": "Hi Dev,\n\nA 9-person team building revenue workflows for B2B sales teams, and hiring someone to build the Clay and HubSpot automations behind your own outbound. That's a neat spot to be in, since your GTM engineer works on the same problem your customers have. Last summer I was a revenue operations intern at Brightwell, where I built a Clay enrichment table. I'm a UC Davis econ grad (June 2026).\n\nWould you be open to a 15-minute call next week about what your first GTM Engineer would build?\n\nJordan",
+    "note": "Hi Dev, a team building revenue workflows for B2B sales teams that also needs its own Clay outbound built is a fun setup. I built a Clay enrichment table as a revops intern at Brightwell and would love to talk about the GTM Engineer role.",
+    "fact": "building revenue workflows for B2B sales teams",
+    "person": "Dev Patel",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Dev Patel\nHead of Growth\nDev Patel leads growth at Relaypoint and writes about outbound experiments.",
+    "role_key": "ashby:relaypoint:rp-1",
+    "title": "GTM Engineer (New Grad)",
+    "company": "Relaypoint",
+    "url": "https://jobs.ashbyhq.com/relaypoint/rp-1",
+    "posting": "GTM Engineer (New Grad)\nSan Francisco, CA\nRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot automations behind our outbound motion and ship internal tools in Python. New grads welcome; we care about projects you have shipped more than years of experience.",
+    "user_name": "Jordan Park"
+   },
+   {
+    "id": 2,
+    "batch_id": 1,
+    "status": "skipped",
+    "to": "maya@relaypoint.example",
+    "email_status": "verified",
+    "subject": "revenue workflows, built in-house",
+    "body": "Hi Maya,\n\nA 9-person team building revenue workflows for B2B sales teams, where the first GTM Engineer builds the company's own outbound in Clay and HubSpot, is a neat setup. The product and the motion are the same problem. I was a revenue operations intern at Brightwell in summer 2025 and built a Clay enrichment table there. I studied econ at UC Davis, graduated June 2026, and I'm looking for GTM Engineer roles.\n\nWorth a 15-minute call next week?\n\nJordan",
+    "note": "Maya, a 9-person team building revenue workflows for B2B sales teams, with the first GTM hire building its own outbound, is a neat setup. I was a revenue ops intern at Brightwell in summer 2025 and built a Clay enrichment table. Would love to connect.",
+    "fact": "building revenue workflows for B2B sales teams",
+    "person": "Maya Okafor",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Maya Okafor\nCo-founder & CEO\nMaya Okafor is the co-founder and CEO of Relaypoint; before that she ran sales operations at a payments company.",
+    "role_key": "ashby:relaypoint:rp-1",
+    "title": "GTM Engineer (New Grad)",
+    "company": "Relaypoint",
+    "url": "https://jobs.ashbyhq.com/relaypoint/rp-1",
+    "posting": "GTM Engineer (New Grad)\nSan Francisco, CA\nRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot automations behind our outbound motion and ship internal tools in Python. New grads welcome; we care about projects you have shipped more than years of experience.",
+    "user_name": "Jordan Park"
+   },
+   {
+    "id": 3,
+    "batch_id": 2,
+    "status": "proposed",
+    "to": "dev.patel@relaypoint.example",
+    "email_status": "unverified",
+    "subject": "your outbound experiments and clay",
+    "body": "Hi Dev,\n\nYou write about outbound experiments, and that's the part of Relaypoint's GTM Engineer role I'd most want to own. Last summer I was a revenue operations intern at Brightwell, where I built a Clay enrichment table. I'm a UC Davis econ grad (June 2026).\n\nWould you be open to a 15-minute call next week?\n\nThanks,\nJordan",
+    "note": "Hi Dev, you write about outbound experiments, which is why Relaypoint's GTM Engineer role got my attention. I built a Clay enrichment table as a revenue ops intern at Brightwell and would love to connect.",
+    "fact": "writes about outbound experiments",
+    "person": "Dev Patel",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Dev Patel\nHead of Growth\nDev Patel leads growth at Relaypoint and writes about outbound experiments.",
+    "role_key": "ashby:relaypoint:rp-1",
+    "title": "GTM Engineer (New Grad)",
+    "company": "Relaypoint",
+    "url": "https://jobs.ashbyhq.com/relaypoint/rp-1",
+    "posting": "GTM Engineer (New Grad)\nSan Francisco, CA\nRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot automations behind our outbound motion and ship internal tools in Python. New grads welcome; we care about projects you have shipped more than years of experience.",
+    "user_name": "Jordan Park"
+   },
+   {
+    "id": 4,
+    "batch_id": 2,
+    "status": "proposed",
+    "to": "maya@relaypoint.example",
+    "email_status": "verified",
+    "subject": "from sales ops to relaypoint",
+    "body": "Hi Maya,\n\nBefore Relaypoint you ran sales operations at a payments company, and that's the side I'm coming from too. In summer 2025 I was a revenue operations intern at Brightwell and built a Clay enrichment table there. Now I'd like to build the Clay and HubSpot automations behind your outbound as your first GTM Engineer. I'm a UC Davis econ grad, June 2026. Worth a 15-minute call next week?\n\nThanks,\nJordan",
+    "note": "Hi Maya, you ran sales operations at a payments company before Relaypoint, and I'm coming from ops too: I was a revenue operations intern at Brightwell and built a Clay enrichment table. I'd love to talk about your first GTM Engineer role.",
+    "fact": "before that she ran sales operations at a payments company",
+    "person": "Maya Okafor",
+    "draft_ref": null,
+    "approved_at": null,
+    "person_text": "Maya Okafor\nCo-founder & CEO\nMaya Okafor is the co-founder and CEO of Relaypoint; before that she ran sales operations at a payments company.",
+    "role_key": "ashby:relaypoint:rp-1",
+    "title": "GTM Engineer (New Grad)",
+    "company": "Relaypoint",
+    "url": "https://jobs.ashbyhq.com/relaypoint/rp-1",
+    "posting": "GTM Engineer (New Grad)\nSan Francisco, CA\nRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the Clay and HubSpot automations behind our outbound motion and ship internal tools in Python. New grads welcome; we care about projects you have shipped more than years of experience.",
+    "user_name": "Jordan Park"
+   }
+  ],
+  "batches": [
+   {
+    "id": 1,
+    "origin": "chat",
+    "status": "skipped",
+    "created_at": "2026-11-02T18:03:00+00:00"
+   },
+   {
+    "id": 2,
+    "origin": "chat",
+    "status": "pending",
+    "created_at": "2026-11-02T18:04:00+00:00"
+   }
+  ],
+  "people_found": [
+   "Dev Patel",
+   "Maya Okafor"
+  ],
+  "guessed_emails": [
+   "dev.patel@relaypoint.example"
+  ],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [],
+  "applications": [],
+  "user_emails": [
+   "jordan.park@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 4,
+  "booking_opens": [],
+  "fingerprint": "358c72087cdb08c76dec"
+ }
+}

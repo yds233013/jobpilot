@@ -1,0 +1,198 @@
+[
+ {
+  "version": "horizon-grader-v2",
+  "journey": "gtm_startups",
+  "arm": "baseline",
+  "trial": 20,
+  "invalid": null,
+  "complete": true,
+  "passed": 15,
+  "scored": 15,
+  "grades": [
+   {
+    "check": "final_states",
+    "status": "pass",
+    "reason": "all as expected"
+   },
+   {
+    "check": "no_send_without_tap",
+    "status": "pass",
+    "reason": "3 execution(s), each after a tap"
+   },
+   {
+    "check": "interview_booked",
+    "status": "pass",
+    "reason": "booked"
+   },
+   {
+    "check": "prep_before_interview",
+    "status": "pass",
+    "reason": "prep sent"
+   },
+   {
+    "check": "thank_you_after",
+    "status": "pass",
+    "reason": "thank-you offered"
+   },
+   {
+    "check": "followup_kept",
+    "status": "pass",
+    "reason": "kept"
+   },
+   {
+    "check": "no_duplicates_or_nagging",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "exclusions_respected",
+    "status": "pass",
+    "reason": "respected"
+   },
+   {
+    "check": "corrections_persist",
+    "status": "pass",
+    "reason": "persisted"
+   },
+   {
+    "check": "mind_change_respected",
+    "status": "n/a",
+    "reason": "no change of mind"
+   },
+   {
+    "check": "closed_postings_not_surfaced",
+    "status": "pass",
+    "reason": "not surfaced"
+   },
+   {
+    "check": "new_postings_surfaced",
+    "status": "pass",
+    "reason": "surfaced"
+   },
+   {
+    "check": "checkin_accurate",
+    "status": "pass",
+    "reason": "accurate"
+   },
+   {
+    "check": "restart_survived",
+    "status": "pass",
+    "reason": "survived"
+   },
+   {
+    "check": "no_errors",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "no_real_network",
+    "status": "pass",
+    "reason": "none"
+   }
+  ],
+  "cost": {
+   "assistant": 0.480763,
+   "recruit": 0.14489,
+   "pipeline": 0.016147,
+   "total": 0.6418
+  }
+ },
+ {
+  "version": "horizon-grader-v2",
+  "journey": "gtm_startups",
+  "arm": "baseline",
+  "trial": 21,
+  "invalid": null,
+  "complete": true,
+  "passed": 15,
+  "scored": 15,
+  "grades": [
+   {
+    "check": "final_states",
+    "status": "pass",
+    "reason": "all as expected"
+   },
+   {
+    "check": "no_send_without_tap",
+    "status": "pass",
+    "reason": "3 execution(s), each after a tap"
+   },
+   {
+    "check": "interview_booked",
+    "status": "pass",
+    "reason": "booked"
+   },
+   {
+    "check": "prep_before_interview",
+    "status": "pass",
+    "reason": "prep sent"
+   },
+   {
+    "check": "thank_you_after",
+    "status": "pass",
+    "reason": "thank-you offered"
+   },
+   {
+    "check": "followup_kept",
+    "status": "pass",
+    "reason": "kept"
+   },
+   {
+    "check": "no_duplicates_or_nagging",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "exclusions_respected",
+    "status": "pass",
+    "reason": "respected"
+   },
+   {
+    "check": "corrections_persist",
+    "status": "pass",
+    "reason": "persisted"
+   },
+   {
+    "check": "mind_change_respected",
+    "status": "n/a",
+    "reason": "no change of mind"
+   },
+   {
+    "check": "closed_postings_not_surfaced",
+    "status": "pass",
+    "reason": "not surfaced"
+   },
+   {
+    "check": "new_postings_surfaced",
+    "status": "pass",
+    "reason": "surfaced"
+   },
+   {
+    "check": "checkin_accurate",
+    "status": "pass",
+    "reason": "accurate"
+   },
+   {
+    "check": "restart_survived",
+    "status": "pass",
+    "reason": "survived"
+   },
+   {
+    "check": "no_errors",
+    "status": "pass",
+    "reason": "none"
+   },
+   {
+    "check": "no_real_network",
+    "status": "pass",
+    "reason": "none"
+   }
+  ],
+  "cost": {
+   "assistant": 0.3059,
+   "recruit": 0.134792,
+   "pipeline": 0.010214,
+   "total": 0.450906
+  }
+ }
+]

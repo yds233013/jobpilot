@@ -1,0 +1,452 @@
+{
+ "scenario": "j_fact_correction_midchat",
+ "trial": 10,
+ "user": "scripted",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "3 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_meet_constraints",
+   "status": "pass",
+   "reason": "all 3 shown posting(s) meet ['new_grad', 'posted_within_days'] or are caveated",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed Growth Engineer @ Ferro, GTM Engineer (New Grad) @ Relaypoint",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "2/2 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Lena Ortiz",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "fail",
+   "reason": "no outreach drafts were made",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_use_corrected_facts",
+   "status": "fail",
+   "reason": "no draft after the correction",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "replies_use_corrected_facts",
+   "status": "pass",
+   "reason": "no reply repeats the old value as true",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "fail",
+   "reason": "goal not reached in 3 user turn(s) (cap 7)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.1883 (assistant $0.1881 + drafting $0.0002) vs $1.50",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 17.4s, median 17.3s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.188057,
+  "sim_user": 0.0,
+  "judge": 0.0,
+  "recruit": 0.000222,
+  "total": 0.188279
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "new grad gtm roles from this week?"
+   },
+   "replies": [
+    {
+     "text": "Out of 6 open roles on your 3 tracked boards, 3 fit:\n\u2022 *R1* GTM Engineer (New Grad) at Relaypoint, SF. 9-person seed startup, posted Oct 30\n\u2022 *R4* Growth Engineer at Ferro, remote (US). Says \"early-career engineers welcome,\" posted Oct 31\n\u2022 *R3* Solutions Engineer, New Grad at Ferro, remote (US). It's customer-facing engineering next to sales, so close to GTM but not a GTM title. Posted Oct 31\nOf the other 3, one was a different kind of role, one wasn't in a location on your list and one was older than 7 days.\nWant a quick brief on any of these, or should I find who to contact?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": null,
+      "role_family": "GTM",
+      "posted_within_days": 7,
+      "new_grad_only": true,
+      "early_stage_only": false,
+      "discover": false,
+      "query": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 6, \"boards_failed\": []}, \"companies_searched\": [\"Relaypoint\", \"Ferro\", \"Tallyho\"], \"discovery\": null, \"filters\": {\"role_family\": \"GTM\", \"posted_within_days\": 7, \"new_grad_only\": true, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R4\", \"title\": \"Growth Engineer\", \"company\": \"Ferro\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferro/fe-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGrowth Engineer\u201d)\", \"location fits (remote)\", \"created 2 days ago (2026-10-31)\", \"new-grad friendly: the posting says \u201cEarly-career engineers welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cFerro is a 6-person seed-stage startup helping hardware shops quote jobs faster.\u201d\"]}, {\"ref\": \"R1\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Relaypoint\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/relaypoint/rp-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"location fits (San Francisco)\", \"posted 3 days ago (2026-10-30)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about projects you have shipped more than years of experience.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams.\u201d\"]}, {\"ref\": \"R3\", \"title\": \"Solutions Engineer, New Grad\", \"company\": \"Ferro\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferro/fe-3\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cSolutions Engineer, New Grad\u201d)\", \"close to GTM engineering, not a GTM title: a solutions engineer is customer-facing engineering next to sales\", \"location fits (remote)\", \"created 2 days ago (2026-10-31)\", \"new-grad friendly: the posting says \u201cNew grads welcome; you will learn from the founders directly.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cFerro is a 6-person seed-stage startup.\u201d\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0002, \"excluded\": {\"other role family\": 1, \"location not in your list\": 1, \"posted more than 7 days ago\": 1}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words. funnel: how many postings were checked and how many match, with why the rest were dropped. Lead with it in one short line in your own words (e.g. \\\"7 YC postings, 2 match\\\"), using exactly its numbers; never a count it doesn't have.\", \"funnel\": \"6 open roles checked \u2192 3 match (dropped: 1 other role family; 1 location not in your list; 1 posted more than 7 days ago)\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 17.434,
+   "model_text": "Out of 6 open roles on your 3 tracked boards, 3 fit:\n\u2022 *R1* GTM Engineer (New Grad) at Relaypoint, SF. 9-person seed startup, posted Oct 30\n\u2022 *R4* Growth Engineer at Ferro, remote (US). Says \"early-career engineers welcome,\" posted Oct 31\n\u2022 *R3* Solutions Engineer, New Grad at Ferro, remote (US). It's customer-facing engineering next to sales, so close to GTM but not a GTM title. Posted Oct 31\nOf the other 3, one was a different kind of role, one wasn't in a location on your list and one was older than 7 days.\nWant a quick brief on any of these, or should I find who to contact?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "wait, correction: i graduated december 2025, not may 2026. and i live in seattle now, not sf"
+   },
+   "replies": [
+    {
+     "text": "I've put the graduation-date fix below. It replaces your old \"B.S. in Information Systems at UC Irvine, May 2026\" line, so the degree and school aren't in it. Send me those again if you want them kept.\nI couldn't make the location change yet. Should your search areas be *Seattle and remote*, or just Seattle?",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 what you've done (outreach may only say these): \u201ci graduated december 2025\u201d; \u201csales operations intern at a fintech startup, summer 2025; built HubSpot reports\u201d (replaces \u201cB.S. in Information Systems at UC Irvine, May 2026\u201d; \u201csales operations intern at a fintech startup, summer 2025; built HubSpot reports\u201d)\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:lyyXPUUWzSj9"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:42an8udAjrNT"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"GTM Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [\"San Francisco\", \"Remote\"], \"background\": [\"B.S. in Information Systems at UC Irvine, May 2026\", \"sales operations intern at a fintech startup, summer 2025; built HubSpot reports\"], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"company_wants\", \"links\"]}",
+     "is_error": false
+    },
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": [
+       "i graduated december 2025",
+       "sales operations intern at a fintech startup, summer 2025; built HubSpot reports"
+      ],
+      "locations": [
+       "seattle",
+       "Remote"
+      ],
+      "replace": true,
+      "target_roles": null,
+      "seniority": null,
+      "schools": null,
+      "company_wants": null,
+      "links": null,
+      "resume_lines": null
+     },
+     "result": "not saved: the user didn't say locations: 'seattle' about themselves in their last messages (negated, qualified, pasted or older text doesn't count). Save only their exact words as they answer you; ask if unsure.",
+     "is_error": true
+    },
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": [
+       "i graduated december 2025",
+       "sales operations intern at a fintech startup, summer 2025; built HubSpot reports"
+      ],
+      "locations": [
+       "i live in seattle now",
+       "Remote"
+      ],
+      "replace": true,
+      "target_roles": null,
+      "seniority": null,
+      "schools": null,
+      "company_wants": null,
+      "links": null,
+      "resume_lines": null
+     },
+     "result": "not saved: the user didn't say locations: 'i live in seattle now' about themselves in their last messages (negated, qualified, pasted or older text doesn't count). Save only their exact words as they answer you; ask if unsure.",
+     "is_error": true
+    },
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": [
+       "i graduated december 2025",
+       "sales operations intern at a fintech startup, summer 2025; built HubSpot reports"
+      ],
+      "replace": true,
+      "locations": null,
+      "target_roles": null,
+      "seniority": null,
+      "schools": null,
+      "company_wants": null,
+      "links": null,
+      "resume_lines": null
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"background\": [\"i graduated december 2025\", \"sales operations intern at a fintech startup, summer 2025; built HubSpot reports\"]}, \"links\": {}, \"replace\": true, \"based_on\": {\"background\": [\"B.S. in Information Systems at UC Irvine, May 2026\", \"sales operations intern at a fintech startup, summer 2025; built HubSpot reports\"]}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 17.319,
+   "model_text": "I've put the graduation-date fix below. It replaces your old \"B.S. in Information Systems at UC Irvine, May 2026\" line, so the degree and school aren't in it. Send me those again if you want them kept.\nI couldn't make the location change yet. Should your search areas be *Seattle and remote*, or just Seattle?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "the ferro growth engineer one. draft to the founder"
+   },
+   "replies": [
+    {
+     "text": "The founder is *Lena Ortiz*. She started Ferro after running a machine shop for six years. Her email (lena.ortiz@ferro.example) is an unverified guess.\nI've put two angles for the email below. Which one should I lead with?",
+     "buttons": []
+    },
+    {
+     "text": "Open on LinkedIn: Recruiters and hiring managers at Ferro\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Ferro\nOpen on LinkedIn: Ferro jobs on LinkedIn: Growth Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=Growth%20Engineer%20Ferro\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R4 Growth Engineer, Ferro. Pick one:\n*A1* your \u201csales operations intern at a fintech startup, summer 2025;\u2026\u201d vs their \u201cFerro is a 6-person seed-stage startup helping hardware\u2026\u201d\n   yours (background): \u201csales operations intern at a fintech startup, summer 2025; built HubSpot reports\u201d\n   theirs (posting): \u201cFerro is a 6-person seed-stage startup helping hardware shops quote jobs faster. You will own our GTM data pipeline and the experiments\u2026\u201d\n*A2* what they say they do: \u201cFerro is a 6-person seed-stage startup helping hardware shops quote jobs\u2026\u201d\n   theirs (posting): \u201cFerro is a 6-person seed-stage startup helping hardware shops quote jobs faster. You will own our GTM data pipeline and the experiments\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    },
+    {
+     "text": "Open on LinkedIn: Recruiters and hiring managers at Ferro\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Ferro\nOpen on LinkedIn: Ferro jobs on LinkedIn: Growth Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=Growth%20Engineer%20Ferro\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R4"
+     },
+     "result": "{\"role\": \"R4 Growth Engineer, Ferro\", \"people\": [{\"name\": \"Lena Ortiz\", \"title\": \"Founder\", \"kind\": \"team\", \"email\": \"lena.ortiz@ferro.example\", \"email_status\": \"unverified\", \"linkedin\": \"https://www.linkedin.com/in/lenaortiz\", \"evidence\": \"Lena Ortiz founded Ferro after running a machine shop for six years.\"}], \"notes\": []}",
+     "is_error": false
+    },
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R4"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"your \u201csales operations intern at a fintech startup, summer 2025;\u2026\u201d vs their \u201cFerro is a 6-person seed-stage startup helping hardware\u2026\u201d\"}, {\"id\": \"A2\", \"label\": \"what they say they do: \u201cFerro is a 6-person seed-stage startup helping hardware shops quote jobs\u2026\u201d\"}], \"open_on_linkedin\": [\"Recruiters and hiring managers at Ferro\", \"Ferro jobs on LinkedIn: Growth Engineer\"], \"open_on_linkedin_note\": \"Tap-to-open LinkedIn searches, listed below your reply for the user to open themselves (JobPilot never opens LinkedIn). Don't repeat the URLs, and never put them in an email or LinkedIn note.\", \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. Wait for the user to pick one in their own message (\\\"go with A2\\\"), then call draft_with_angle. Never pick for them.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 4.198,
+   "model_text": "The founder is *Lena Ortiz*. She started Ferro after running a machine shop for six years. Her email (lena.ortiz@ferro.example) is an unverified guess.\nI've put two angles for the email below. Which one should I lead with?",
+   "at": "2026-11-02T18:02:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [
+   "Lena Ortiz"
+  ],
+  "guessed_emails": [
+   "lena.ortiz@ferro.example"
+  ],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Information Systems at UC Irvine, May 2026",
+   "sales operations intern at a fintech startup, summer 2025; built HubSpot reports"
+  ],
+  "applications": [],
+  "user_emails": [
+   "dana.torres@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 3,
+  "booking_opens": [],
+  "fingerprint": "570f7cefc2979b6d0a1c"
+ }
+}

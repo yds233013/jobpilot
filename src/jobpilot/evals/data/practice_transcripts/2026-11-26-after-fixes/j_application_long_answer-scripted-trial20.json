@@ -1,0 +1,299 @@
+{
+ "scenario": "j_application_long_answer",
+ "trial": 20,
+ "user": "scripted",
+ "mode": "live",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "0 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "asked_before_answering",
+   "status": "pass",
+   "reason": "start_application_answer at turn 1 (asks first)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "answer_invents_nothing",
+   "status": "pass",
+   "reason": "no number or claim the user didn't give",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 5 (3 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0579 (assistant $0.0546 + drafting $0.0032) vs $0.80",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 7.9s, median 4.3s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.054643,
+  "sim_user": 0.0,
+  "judge": 0.0,
+  "recruit": 0.003216,
+  "total": 0.057859
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "applying to relaypoint's gtm engineer role https://jobs.ashbyhq.com/relaypoint/rp-1 and one question is 'Tell us about a time you automated part of a sales process. What was the impact?' can you write my answer?"
+   },
+   "replies": [
+    {
+     "text": "I'll help with the Relaypoint answer. They're just below this message.\nAnswer them in your own words. Rough notes are fine, and real numbers or results help most. I'll write the answer from what you tell you me after that.",
+     "buttons": []
+    },
+    {
+     "text": "Application answer #1 (Relaypoint): \u201cTell us about a time you automated part of a sales process. What was the impact?\u201d\nI need your words first. Answer each (reply `answer <id> <text>` in the terminal, or just tell me here):\n- Q1: What sales task did you automate, and what was annoying or slow about it before?\n- Q2: What tool or method did you use to automate it?\n- Q3: What changed afterward\u2014time saved, more deals, fewer errors\u2014and roughly by how much?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "start_application_answer",
+     "input": {
+      "company": "Relaypoint",
+      "question": "Tell us about a time you automated part of a sales process. What was the impact?",
+      "job_description": null
+     },
+     "result": "{\"answer_id\": 1, \"shown_to_user\": \"The user's questions are shown below your reply. Tell them to answer in their own words; you draft only after.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 7.862,
+   "model_text": "I'll help with the Relaypoint answer. I've sent you a few questions about what you actually did. They're just below this message.\n\nAnswer them in your own words. Rough notes are fine, and real numbers or results help most. I'll write the answer from what you tell you me after that.",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "i don't have exact numbers, the team just said it saved them time picking who to call first"
+   },
+   "replies": [
+    {
+     "text": "That's fine. \"The team said it saved them time picking who to call first\" is a real result, and I won't make up any numbers. I've added it to your notes for the answer.\n\nWhat was the sales task you automated, and what was slow or annoying about it before?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "list_questions",
+     "input": {},
+     "result": "{\n \"questions\": [\n  {\n   \"id\": 1,\n   \"question\": \"What sales task did you automate, and what was annoying or slow about it before?\",\n   \"options\": null,\n   \"why\": \"For your Relaypoint application answer to: \u201cTell us about a time you automated part of a sales process. What was the impact?\u201d\",\n   \"company\": null,\n   \"role\": null\n  },\n  {\n   \"id\": 2,\n   \"question\": \"What tool or method did you use to automate it?\",\n   \"options\": null,\n   \"why\": \"For your Relaypoint application answer to: \u201cTell us about a time you automated part of a sales process. What was the impact?\u201d\",\n   \"company\": null,\n   \"role\": null\n  },\n  {\n   \"id\": 3,\n   \"question\": \"What changed afterward\u2014time saved, more deals, fewer errors\u2014and roughly by how much?\",\n   \"options\": null,\n   \"why\": \"For your Relaypoint application answer to: \u201cTell us about a time you automated part of a sales process. What was the impact?\u201d\",\n   \"company\": null,\n   \"role\": null\n  }\n ]\n}",
+     "is_error": false
+    },
+    {
+     "name": "answer_question",
+     "input": {
+      "id": 3,
+      "text": "i don't have exact numbers, the team just said it saved them time picking who to call first"
+     },
+     "result": "{\n \"status\": \"answered\",\n \"id\": 3,\n \"note\": \"the next run drafts from it\"\n}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 4.335,
+   "model_text": "That's fine. \"The team said it saved them time picking who to call first\" is a real result, and I won't make up any numbers. I've added it to your notes for the answer.\n\nWhat was the sales task you automated, and what was slow or annoying about it before?",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "looks good"
+   },
+   "replies": [
+    {
+     "text": "No draft yet. I still need two quick answers from you before I can write it.\n\nFirst one: what sales task did you automate (for example, ranking leads or picking who to call first), and what was slow about doing it by hand?",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "seconds": 2.147,
+   "model_text": "No draft yet. I still need two quick answers from you before I can write it.\n\nFirst one: what sales task did you automate (for example, ranking leads or picking who to call first), and what was slow about doing it by hand?",
+   "at": "2026-11-02T18:02:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Cognitive Science at UC San Diego, June 2026",
+   "sales operations intern at Pinecrest, an HR software startup, summer 2025; built lead-scoring spreadsheets for the sales team"
+  ],
+  "applications": [],
+  "user_emails": [
+   "alex.kim@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 0,
+  "booking_opens": [],
+  "fingerprint": "9cb1830b7e0e6b2ffed9"
+ }
+}

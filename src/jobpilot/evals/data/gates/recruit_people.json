@@ -50,8 +50,8 @@
  "enabled": true,
  "engine": "real code; scripted HTTP + model fixtures",
  "hashes": {
-  "code": "2892655c9816f2cd0d7d9fdb1c78348264dd96aca07ef8d27891bb9e3c5236a0",
-  "scenarios": "0327b6d0db7fc968fe2f203155028efa38848a4f5e130357715d5c08b567575d"
+  "code": "a1994214e9d296b22d7fd21a8c0712a5d1376c56fa1556dc0c12d08e3387c149",
+  "scenarios": "2cf787f309567a8bfb8184c136ae32a9cc34a129bde0166b48d989b59d921083"
  },
  "note": "Offline evidence about the deterministic machinery (ranking, provenance checks, draft checks, approval path, background job). Says nothing about live model quality; see `jobpilot recruit live-eval`.",
  "results": [

@@ -574,7 +574,6 @@ def calibrate_cmd(
     from jobpilot.evals.labeling import calibration_pairs
     from jobpilot.evals.prompts import JUDGE_RUBRIC_VERSION
     from jobpilot.evals.stats import rogan_gladen
-
     from jobpilot.evals.voice_judge import VOICE_CRITERION, VOICE_RUBRIC_VERSION
 
     store = _store()
@@ -747,6 +746,8 @@ def errors_cmd(
         None, help="Eval runs to review (ids, prefixes, latest:<suite>)"
     ),
     app_traces: bool = typer.Option(False, "--app", help="Also sample the product's own traces"),
+    chat: bool = typer.Option(False, "--chat", help="Also sample production chat turns "
+                              "(flagged ones count as failures)"),  # fmt: skip
     traces: list[Path] = typer.Option(
         None, "--traces", help="JSONL trace file(s) from any job (id, text, failed, source)"
     ),
@@ -781,6 +782,20 @@ def errors_cmd(
         cfg = load_config()
         if cfg.db_path.exists():
             items += ea.app_items(cfg.db_path, cfg.tz, since_days=days)
+    if chat:
+        from datetime import UTC, datetime, timedelta
+
+        from jobpilot.evals.labeling import open_readonly
+        from jobpilot.monitor import turns
+
+        cfg = load_config()
+        if cfg.db_path.exists():
+            conn = open_readonly(cfg.db_path)
+            try:
+                items += turns.items(conn, since=datetime.now(UTC) - timedelta(days=days))
+            finally:
+                conn.close()
+        sources.append(turns.SOURCE)
     try:
         for path in traces or []:
             got = ea.file_items(path)
@@ -1034,7 +1049,7 @@ def promote_cmd(
 @eval_app.command("pin")
 def pin_cmd(
     ref: str = typer.Argument(
-        ..., help="<run>:<case>#<trial>, <case> with --run, or app:triage:<id>"
+        ..., help="<run>:<case>#<trial>, <case> with --run, app:triage:<id>, or chat:turn:<id>"
     ),
     run_id: str | None = typer.Option(None, "--run"),
     why: str | None = typer.Option(None, "--why", help="Default: your error-analysis note"),
@@ -1179,6 +1194,12 @@ def _kind_gate(kind: str, *, variant: str, mode: Mode, k: int, concurrency: int,
     cases = [s for s in assistant_scenarios("jobs") if s.get("job_kind") == kind]
     if not cases:
         _fail(f"no jobs scenarios of kind {kind}")
+    # The frozen executor numbers fake sent mail with one process-wide counter
+    # ("sent-46"), and that id is echoed into the next model request. With trials in
+    # parallel the number depends on which trial sends first, so replay misses its
+    # cassettes at random (seen 2026-11-26: j1-h-cancel, 1-3 errored trials per run).
+    # Job-kind gates therefore always run one trial at a time, in record and replay.
+    concurrency = 1
     try:
         store = _store()
         run_id = run_suite(load_config(), RunOptions(
@@ -1225,6 +1246,12 @@ def trust_replay_cmd(
         console.print(f"  #{e['at']}: {e['state'].replace('_', ' ')}{escape(why)}")
     console.print(f"Unlocked at #{r['unlocked_at']}; re-locked at #{r['relocked_at']}.")
 
+
+# -- local-model triage: SFT + GRPO on MLX (evals/rl_triage) ---------------------------------
+
+from jobpilot.evals.rl_triage.cli import triage_local_app  # noqa: E402
+
+eval_app.add_typer(triage_local_app, name="triage-local")
 
 # -- the triage distillation experiment (evals/finetune) -------------------------------------
 
@@ -1305,9 +1332,8 @@ def ft_train_cmd() -> None:
 @finetune_app.command("report")
 def ft_report_cmd(student: str | None = typer.Option(None, "--student")) -> None:
     """Score what exists and write report.md / report.json next to the data."""
-    from jobpilot.evals.finetune.evaluate import evaluate, write_report
-
     from jobpilot.config import jobpilot_home
+    from jobpilot.evals.finetune.evaluate import evaluate, write_report
 
     home = _ft_home()
     db = jobpilot_home() / "jobpilot.db"  # read-only; no config needed (never written)
@@ -1336,7 +1362,6 @@ def ft_predict_cmd() -> None:
 
 from jobpilot.evals import ablate_cli as _ablate_cli  # noqa: E402,F401
 from jobpilot.evals.horizon import cli as _horizon_cli  # noqa: E402,F401
-
 
 # -- owner-voice post-training (evals/owner_voice) -------------------------------------------
 

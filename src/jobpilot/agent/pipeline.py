@@ -164,8 +164,7 @@ def handle_message(rc: RunContext, message_id: str, claim: Claim | None = None) 
                 if isinstance(out, BaseException):
                     raise out
             else:
-                out = triage_message(rc.llm, msg, thread, now=rc.now, tz=cfg.tz,
-                                     system_prompt=rc.triage_system)  # fmt: skip
+                out = _triage(rc, msg, thread)
         except LLMUnavailableError:
             raise
         except LLMError:
@@ -642,6 +641,16 @@ class _BufferedTracer:
         self._local.rows.append(row)
 
 
+def _triage(rc: RunContext, msg, thread):
+    """The triage step: the API call (default), or the opt-in local model."""
+    if getattr(rc.cfg, "triage_backend", "api") == "local":
+        from jobpilot.agent.local_triage import local_triage
+
+        return local_triage(msg, thread, now=rc.now, tz=rc.cfg.tz)
+    return triage_message(rc.llm, msg, thread, now=rc.now, tz=rc.cfg.tz,
+                          system_prompt=rc.triage_system)  # fmt: skip
+
+
 def pretriage(rc: RunContext, ids: list[str]) -> None:
     """Read ahead: triage the batch's messages that need the model, ``triage_concurrency``
     at a time (config; hosted default TRIAGE_CONCURRENCY). Mail is fetched first, on this
@@ -669,6 +678,8 @@ def pretriage(rc: RunContext, ids: list[str]) -> None:
             continue
         todo.append((mid, msg, thread))
     workers = int(getattr(rc.cfg, "triage_concurrency", 1) or 1)
+    if getattr(rc.cfg, "triage_backend", "api") == "local":
+        return  # one local model, one call at a time
     if len(todo) < 2 or workers < 2:
         return  # nothing to overlap: handle_message triages as before
     real, buf = rc.llm.tracer, _BufferedTracer()
@@ -676,8 +687,7 @@ def pretriage(rc: RunContext, ids: list[str]) -> None:
     def one(msg, thread):
         buf.start()
         try:
-            out = triage_message(rc.llm, msg, thread, now=rc.now, tz=rc.cfg.tz,
-                                 system_prompt=rc.triage_system)  # fmt: skip
+            out = _triage(rc, msg, thread)
         except Exception as e:  # noqa: BLE001 - re-raised by handle_message, in order
             out = e
         return out, buf.take()

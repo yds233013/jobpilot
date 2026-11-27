@@ -7,6 +7,9 @@
 * ``discover``: unknown unknowns. A cheap model reviews traces no detector flagged;
   its one-sentence observations are clustered and the clusters that match no detector
   and no eval failure category are reported as NEW.
+* ``turns``: production chat traces (one redacted row per real chat turn), failure flags
+  from code signals, the weekly review queue (``monitor review``) and the health summary
+  (``monitor health``).
 * ``report``: open findings, trends, clusters and feedback stats; a few lines for the
   daily digest.
 

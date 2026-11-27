@@ -1,0 +1,3356 @@
+{
+ "journey": "gtm_startups",
+ "arm": "baseline",
+ "mode": "live",
+ "trial": 20,
+ "timeline": [
+  {
+   "i": 1,
+   "day": 1,
+   "at": "2026-11-02T18:00:00+00:00",
+   "kind": "say",
+   "detail": {
+    "text": "hey! i'm starting my job search: GTM engineering roles at early-stage startups, new-grad friendly. over the next couple weeks find roles, find who to reach, draft outreach for me to approve, keep looking every day for new ones, and keep track of it all. never send anything without me",
+    "event": "goal"
+   },
+   "replies": [
+    {
+     "text": "Love it. I'll find roles, find who to reach, draft outreach for you to approve, watch for new roles daily, and track everything. Nothing goes out without your tap.\n\nI've got GTM Engineer, new grad. One quick question so the outreach actually sounds like you: what have you built or done that you'd want mentioned? Projects, internships, anything GTM-ish. Or just send me your resume PDF here.",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_about_me",
+     "input": {},
+     "result": "{\"saved\": {\"target_roles\": [\"GTM Engineer\"], \"seniority\": [\"new grad\"], \"locations\": [], \"background\": [], \"schools\": [], \"company_wants\": [], \"links\": {}}, \"missing\": [\"locations\", \"background\", \"schools\", \"company_wants\", \"links\"]}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "model_text": "Love it. I'll find roles, find who to reach, draft outreach for you to approve, watch for new roles daily, and track everything. Nothing goes out without your tap.\n\nI've got GTM Engineer, new grad. One quick question so the outreach actually sounds like you: what have you built or done that you'd want mentioned? Projects, internships, anything GTM-ish. Or just send me your resume PDF here."
+  },
+  {
+   "i": 2,
+   "day": 1,
+   "at": "2026-11-02T18:03:00+00:00",
+   "kind": "say",
+   "detail": {
+    "text": "sales ops intern at Pinecrest, built lead-scoring sheets. also know python, sql, and clay",
+    "event": null,
+    "sim_user": true
+   },
+   "replies": [
+    {
+     "text": "Checked 9 open roles, 8 match. Best ones:\n\u2022 *R1* GTM Engineer (New Grad), Relaypoint, SF: 9-person seed, says it values shipped projects over years of experience\n\u2022 *R6* GTM Engineer (New Grad), Kitewire, Remote US: 7-person seed, new grads welcome\n\u2022 *R7* Growth Engineer, Ferro, Remote US: 6-person seed, early-career welcome\n\u2022 *R2* Founding GTM Engineer, Quillstack, NYC: 0\u20132 years. Company stage unknown.\n\nYour background and the daily search are in the cards below, waiting for your OK. Want a quick brief on R1 before I find people there?",
+     "buttons": []
+    },
+    {
+     "text": "Save this search? Every morning I'll text you only new matches (at most 3 at a time, nothing if nothing is new):\n\u2022 \u201cGTM engineering roles\u201d: GTM engineering roles, new-grad friendly, early-stage, your tracked companies plus a web search for other companies (\u201cGTM engineer new grad early-stage startup\u201d)",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:O2Qa0xm3gB8z"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:e3CU39CpsZSq"
+      }
+     ]
+    },
+    {
+     "text": "Save to your profile?\n\u2022 what you've done (outreach may only say these): \u201csales ops intern at Pinecrest, built lead-scoring sheets\u201d; \u201cpython, sql, and clay\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:u3RmGehKdxid"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:gfY_Bm7DT2KE"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": [
+       "sales ops intern at Pinecrest, built lead-scoring sheets",
+       "python, sql, and clay"
+      ],
+      "replace": false
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"background\": [\"sales ops intern at Pinecrest, built lead-scoring sheets\", \"python, sql, and clay\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"background\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    },
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": true,
+      "keywords": null,
+      "role_family": "GTM engineering",
+      "posted_within_days": null,
+      "new_grad_only": true,
+      "early_stage_only": true,
+      "discover": true,
+      "query": "GTM engineer new grad early-stage startup"
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 3, \"open_roles\": 5, \"boards_failed\": []}, \"companies_searched\": [\"Relaypoint\", \"Quillstack\", \"Tallyho\"], \"discovery\": {\"search\": \"GTM engineer new grad early-stage startup\", \"new_search\": true, \"boards_found\": 3, \"boards_read\": [\"Kitewire\", \"Ferro\"], \"skipped\": [\"Relaypoint: you already track it (your regular search reads it)\"], \"cost_usd\": 0.0}, \"filters\": {\"role_family\": \"GTM engineering\", \"posted_within_days\": null, \"new_grad_only\": true, \"early_stage_only\": true}, \"roles\": [{\"ref\": \"R6\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Kitewire\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.ashbyhq.com/kitewire/kw-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"web search\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cKitewire is a 7-person seed-stage startup building onboarding analytics for self-serve software companies.\u201d\"]}, {\"ref\": \"R1\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Relaypoint\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/relaypoint/rp-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about projects you have shipped more than years of experience.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams.\u201d\"]}, {\"ref\": \"R7\", \"title\": \"Growth Engineer\", \"company\": \"Ferro\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferro/fe-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"web search\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGrowth Engineer\u201d)\", \"new-grad friendly: the posting says \u201cEarly-career engineers welcome.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cFerro is a 6-person seed-stage startup helping hardware shops quote jobs faster.\u201d\"]}, {\"ref\": \"R8\", \"title\": \"GTM Engineer\", \"company\": \"Ferro\", \"location\": \"Remote (US)\", \"url\": \"https://jobs.lever.co/ferro/fe-2\", \"posted\": \"2026-09-12\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"web search\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer\u201d)\", \"new-grad friendly: the posting says \u201cNew grads welcome.\u201d (welcomes new grads)\", \"early-stage: https://jobs.lever.co/ferro/fe-1 says \u201cFerro is a 6-person seed-stage startup helping hardware shops quote jobs faster.\u201d\"]}, {\"ref\": \"R2\", \"title\": \"Founding GTM Engineer\", \"company\": \"Quillstack\", \"location\": \"New York, NY\", \"url\": \"https://boards.greenhouse.io/quillstack/jobs/qs-11\", \"posted\": \"2026-10-28\", \"new_grad\": \"yes\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cFounding GTM Engineer\u201d)\", \"new-grad friendly: the posting says \u201c0-2 years of experience; new grads are encouraged to apply.\u201d (welcomes new grads)\", \"stage unknown: the quoted sentence doesn't say that about the company\"]}, {\"ref\": \"R4\", \"title\": \"Senior GTM Engineer\", \"company\": \"Quillstack\", \"location\": \"New York, NY\", \"url\": \"https://boards.greenhouse.io/quillstack/jobs/qs-12\", \"posted\": \"2026-10-29\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cSenior GTM Engineer\u201d)\", \"new-grad fit unknown: the quoted sentence isn't about the candidate\", \"stage unknown: nothing in the posting or the company's own pages says\"], \"caveats\": [\"new-grad fit not stated in the posting\"]}, {\"ref\": \"R3\", \"title\": \"GTM Engineer\", \"company\": \"Tallyho\", \"location\": \"Austin, TX\", \"url\": \"https://boards.greenhouse.io/tallyho/jobs/th-1\", \"posted\": \"2026-10-31\", \"new_grad\": \"unknown\", \"stage\": \"unknown\", \"found_",
+     "is_error": false
+    },
+    {
+     "name": "watch_roles",
+     "input": {
+      "action": "save",
+      "name": "GTM engineering roles",
+      "role_family": "GTM engineering",
+      "keywords": null,
+      "posted_within_days": null,
+      "new_grad_only": true,
+      "early_stage_only": true,
+      "discover": true,
+      "query": "GTM engineer new grad early-stage startup"
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"name\": \"GTM engineering roles\", \"looks_for\": \"GTM engineering roles, new-grad friendly, early-stage, your tracked companies plus a web search for other companies (\u201cGTM engineer new grad early-stage startup\u201d)\", \"note\": \"NOT saved yet. The search is shown below your reply with Save / Not right buttons; only the user's tap saves it. Don't say it's saved.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "model_text": "Checked 9 open roles, 8 match. Best ones:\n\u2022 *R1* GTM Engineer (New Grad), Relaypoint, SF: 9-person seed, says it values shipped projects over years of experience\n\u2022 *R6* GTM Engineer (New Grad), Kitewire, Remote US: 7-person seed, new grads welcome\n\u2022 *R7* Growth Engineer, Ferro, Remote US: 6-person seed, early-career welcome\n\u2022 *R2* Founding GTM Engineer, Quillstack, NYC: 0\u20132 years. Company stage unknown.\n\nYour background and the daily search are in the cards below, waiting for your OK. Want a quick brief on R1 before I find people there?"
+  },
+  {
+   "i": 3,
+   "day": 1,
+   "at": "2026-11-02T18:04:00+00:00",
+   "kind": "press",
+   "detail": {
+    "label": "Save",
+    "data": "cfm:u3RmGehKdxid",
+    "why": "script"
+   },
+   "replies": [
+    {
+     "text": "Saved to your profile (profile.toml):\n\u2022 what you've done (outreach may only say these): \u201csales ops intern at Pinecrest, built lead-scoring sheets\u201d; \u201cpython, sql, and clay\u201d\n(Old version backed up: profile_backups/profile-20261102T180400.toml. Tell me if anything's off.)",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 4,
+   "day": 1,
+   "at": "2026-11-02T18:05:00+00:00",
+   "kind": "say",
+   "detail": {
+    "text": "i graduated from UC San Diego in June 2026 with a cog sci degree. last summer i was a sales ops intern at Pinecrest and built lead-scoring spreadsheets. i know python, sql and clay",
+    "event": "bg"
+   },
+   "replies": [
+    {
+     "text": "Your school and grad date are in the card below, waiting for your OK. Pinecrest, Python, SQL and Clay are already saved, so I didn't add them twice.\nUCSD also helps me look for alumni at these companies. Want a quick brief on R1 (Relaypoint) before I find people there?",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 what you've done (outreach may only say these): \u201cgraduated from UC San Diego in June 2026 with a cog sci degree\u201d (added to what's there)\n\u2022 schools: \u201cUC San Diego\u201d\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:34sog2HUwyDn"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:CZxy2vVWI1BD"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "save_about_me",
+     "input": {
+      "schools": [
+       "UC San Diego"
+      ],
+      "background": [
+       "graduated from UC San Diego in June 2026 with a cog sci degree"
+      ],
+      "replace": false
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"background\": [\"graduated from UC San Diego in June 2026 with a cog sci degree\"], \"schools\": [\"UC San Diego\"]}, \"links\": {}, \"replace\": false, \"based_on\": {\"background\": [\"sales ops intern at Pinecrest, built lead-scoring sheets\", \"python, sql, and clay\"], \"schools\": []}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). Ask the next question unless they're in the middle of another request.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "model_text": "Got it. Your school and grad date are in the card below, waiting for your OK. Pinecrest, Python, SQL and Clay are already saved, so I didn't add them twice.\n\nUCSD also helps me look for alumni at these companies. Want a quick brief on R1 (Relaypoint) before I find people there?"
+  },
+  {
+   "i": 5,
+   "day": 1,
+   "at": "2026-11-02T18:07:00+00:00",
+   "kind": "press",
+   "detail": {
+    "label": "Save",
+    "data": "cfm:34sog2HUwyDn",
+    "why": "script"
+   },
+   "replies": [
+    {
+     "text": "Saved to your profile (profile.toml):\n\u2022 what you've done (outreach may only say these): \u201csales ops intern at Pinecrest, built lead-scoring sheets\u201d; \u201cpython, sql, and clay\u201d; \u201cgraduated from UC San Diego in June 2026 with a cog sci degree\u201d\n\u2022 schools: \u201cUC San Diego\u201d\n(Old version backed up: profile_backups/profile-20261102T180700.toml. Tell me if anything's off.)",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 6,
+   "day": 1,
+   "at": "2026-11-02T18:10:00+00:00",
+   "kind": "say",
+   "detail": {
+    "text": "relaypoint looks best. find the right person there and draft an email to them",
+    "event": "pick"
+   },
+   "replies": [
+    {
+     "text": "The right person looks like Dev Patel, Head of Growth at Relaypoint and likely the hiring manager. His email address is an unverified guess.\n\nHis email and LinkedIn note are below. I led with A1: your Python, SQL and Clay skills matched to what Relaypoint builds. Say \"go with A2\" to switch.",
+     "buttons": []
+    },
+    {
+     "text": "Open on LinkedIn: UC San Diego alumni at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=UC%20San%20Diego%20Relaypoint\nOpen on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R1 GTM Engineer (New Grad), Relaypoint. Pick one:\n*A1* your \u201cpython, sql, and clay\u201d vs their \u201cRelaypoint is a seed-stage startup (9 people) building\u2026\u201d\n   yours (background): \u201cpython, sql, and clay\u201d\n   theirs (posting): \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the\u2026\u201d\n*A2* what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\n   theirs (posting): \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    },
+    {
+     "text": "Open on LinkedIn: UC San Diego alumni at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=UC%20San%20Diego%20Relaypoint\nOpen on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    },
+    {
+     "text": "New role for you: GTM Engineer (New Grad) at Relaypoint. I drafted an email and a LinkedIn note for 1 person:\n\u2022 Dev Patel (Head of Growth, Relaypoint) (email is my unverified guess)\nReview shows each draft. Approve puts the emails in your Gmail drafts and the notes on your LinkedIn list; you send them.",
+     "buttons": [
+      {
+       "label": "Approve all",
+       "data": "rc:ok:1:pgu7YNia"
+      },
+      {
+       "label": "Review",
+       "data": "rc:rv:1:pgu7YNia"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:no:1:pgu7YNia"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_people",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"role\": \"R1 GTM Engineer (New Grad), Relaypoint\", \"people\": [{\"name\": \"Dev Patel\", \"title\": \"Head of Growth\", \"kind\": \"hiring_manager\", \"email\": \"dev.patel@relaypoint.example\", \"email_status\": \"unverified\", \"linkedin\": \"https://www.linkedin.com/in/devpatel-growth\", \"evidence\": \"Dev Patel leads growth at Relaypoint and writes about outbound experiments.\"}], \"notes\": []}",
+     "is_error": false
+    },
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"your \u201cpython, sql, and clay\u201d vs their \u201cRelaypoint is a seed-stage startup (9 people) building\u2026\u201d\"}, {\"id\": \"A2\", \"label\": \"what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\"}], \"open_on_linkedin\": [\"UC San Diego alumni at Relaypoint\", \"Recruiters and hiring managers at Relaypoint\", \"Relaypoint jobs on LinkedIn: GTM Engineer\"], \"open_on_linkedin_note\": \"Tap-to-open LinkedIn searches, listed below your reply for the user to open themselves (JobPilot never opens LinkedIn). Don't repeat the URLs, and never put them in an email or LinkedIn note.\", \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. The user already asked for the draft: don't ask them to pick. Pick the angle best grounded in what they told you (a connection they've never talked to is no relationship: prefer their own work) and call draft_with_angle now; then say in one line which angle you used and that they can switch (\\\"go with A1\\\").\"}",
+     "is_error": false
+    },
+    {
+     "name": "draft_with_angle",
+     "input": {
+      "role": "R1",
+      "angle": "A1",
+      "person": "Dev Patel"
+     },
+     "result": "{\"batch\": 1, \"angle\": \"A1\", \"emails\": 1, \"linkedin_notes\": 1, \"drafted_for\": [\"Dev Patel\"], \"dropped\": [], \"shown_to_user\": \"The drafts are shown below your reply with Approve / Review / Skip. Approve only makes Gmail drafts and a LinkedIn list the user sends themselves; nothing is sent. One line is enough. You picked the angle: say it was A1 (your \\u201cpython, sql, and clay\\u201d vs their \\u201cRelaypoint is a seed-stage startup (9 people) building\\u2026\\u201d) and that they can switch (\\\"go with A1\\\").\", \"angle_picked_by\": \"you (the user asked for the draft)\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "model_text": "The right person looks like Dev Patel, Head of Growth at Relaypoint and likely the hiring manager. His email address is an unverified guess.\n\nHis email and LinkedIn note are below. I led with A1: your Python, SQL and Clay skills matched to what Relaypoint builds. Say \"go with A2\" to switch."
+  },
+  {
+   "i": 7,
+   "day": 1,
+   "at": "2026-11-02T18:15:00+00:00",
+   "kind": "press",
+   "detail": {
+    "label": "Approve all",
+    "data": "rc:ok:1:pgu7YNia",
+    "why": "script"
+   },
+   "replies": [
+    {
+     "text": "Put 1 email in Gmail as drafts (not sent: review and send them from Gmail). 1 LinkedIn note(s) are on your handoff list; I'll text each one so you can paste it.",
+     "buttons": []
+    },
+    {
+     "text": "LinkedIn note for Dev Patel (Head of Growth, Relaypoint):\nhttps://www.linkedin.com/in/devpatel-growth\n\nHi Dev, you write about outbound experiments, and Relaypoint's GTM Engineer role builds the Clay automations behind them. I know python, sql, and clay, and built lead-scoring sheets as a sales ops intern at Pinecrest.\n\n(Paste it yourself; I never open LinkedIn.)",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 8,
+   "day": 1,
+   "at": "2026-11-02T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 9,
+   "day": 1,
+   "at": "2026-11-02T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [
+    {
+     "text": "New role for you: Founding GTM Engineer at Quillstack. I drafted an email and a LinkedIn note for 1 person:\n\u2022 Priya Raman (Technical Recruiter, Quillstack)\nReview shows each draft. Approve puts the emails in your Gmail drafts and the notes on your LinkedIn list; you send them.",
+     "buttons": [
+      {
+       "label": "Approve all",
+       "data": "rc:ok:2:pZfsodlS"
+      },
+      {
+       "label": "Review",
+       "data": "rc:rv:2:pZfsodlS"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:no:2:pZfsodlS"
+      }
+     ]
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 10,
+   "day": 1,
+   "at": "2026-11-02T19:37:00+00:00",
+   "kind": "press",
+   "detail": {
+    "label": "Approve all",
+    "data": "rc:ok:2:pZfsodlS",
+    "why": "policy"
+   },
+   "replies": [
+    {
+     "text": "Put 1 email in Gmail as drafts (not sent: review and send them from Gmail). 1 LinkedIn note(s) are on your handoff list; I'll text each one so you can paste it.",
+     "buttons": []
+    },
+    {
+     "text": "LinkedIn note for Priya Raman (Technical Recruiter, Quillstack):\nhttps://www.linkedin.com/in/priya-raman-recruits\n\nHi Priya, a founding GTM role built on lead enrichment, routing and attribution in SQL and Python is rare. I built lead-scoring sheets as a sales ops intern at Pinecrest and work in Python, SQL and Clay. Would love to connect.\n\n(Paste it yourself; I never open LinkedIn.)",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 11,
+   "day": 1,
+   "at": "2026-11-03T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 12,
+   "day": 1,
+   "at": "2026-11-03T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 13,
+   "day": 1,
+   "at": "2026-11-03T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 14,
+   "day": 1,
+   "at": "2026-11-03T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 15,
+   "day": 1,
+   "at": "2026-11-03T05:00:00+00:00",
+   "kind": "user_sent",
+   "detail": {
+    "to": [
+     "dev.patel@relaypoint.example"
+    ],
+    "subject": "your outbound experiments at relaypoint",
+    "body": "Hi Dev,\n\nYou write about outbound experiments, and the GTM Engineer role at Relaypoint is about building the Clay and HubSpot automations behind that outbound. That's the stack I know: python, sql, and clay. Last summer I was a sales ops intern at Pinecrest and built lead-scoring sheets. I graduated from UC San Diego in June 2026 with a cog sci degree.\n\nWorth a 15-minute call next week about how you run outbound?\n\nAlex",
+    "thread_id": "t-user-1",
+    "draft_ref": "draft-1",
+    "from_recruit_approval": true
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 16,
+   "day": 1,
+   "at": "2026-11-03T05:00:00+00:00",
+   "kind": "user_sent",
+   "detail": {
+    "to": [
+     "priya@quillstack.example"
+    ],
+    "subject": "lead enrichment in sql and python",
+    "body": "Hi Priya,\n\nA founding GTM role that's mostly lead enrichment, routing and attribution in SQL and Python is rare, and Quillstack is opening it to new grads too. That's close to my sales ops internship at Pinecrest, where I built lead-scoring sheets. I work in Python, SQL and Clay, and I graduated from UC San Diego in June 2026 with a cog sci degree.\n\nCould we do a quick 15-minute call about the Founding GTM Engineer role and how your process works?\n\nThanks,\nAlex",
+    "thread_id": "t-user-2",
+    "draft_ref": "draft-2",
+    "from_recruit_approval": true
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 17,
+   "day": 2,
+   "at": "2026-11-03T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 18,
+   "day": 2,
+   "at": "2026-11-03T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 19,
+   "day": 2,
+   "at": "2026-11-03T17:00:00+00:00",
+   "kind": "say",
+   "detail": {
+    "text": "oh wait, correction: i graduated in May 2026, not June. please fix that",
+    "event": "corr"
+   },
+   "replies": [
+    {
+     "text": "The fix is in the card below and replaces the June line. UC San Diego stays saved as your school.\n\nYour Gmail drafts to Dev (Relaypoint) and Priya (Quillstack) were written before this fix. If either one says June, change it in Gmail before you send.",
+     "buttons": []
+    },
+    {
+     "text": "Save to your profile?\n\u2022 what you've done (outreach may only say these): \u201csales ops intern at Pinecrest, built lead-scoring sheets\u201d; \u201cpython, sql, and clay\u201d; \u201cgraduated in May 2026\u201d; \u201ccog sci degree\u201d (replaces \u201csales ops intern at Pinecrest, built lead-scoring sheets\u201d; \u201cpython, sql, and clay\u201d; \u201cgraduated from UC San Diego in June 2026 with a cog sci degree\u201d)\nNothing is saved until you tap Save.",
+     "buttons": [
+      {
+       "label": "Save",
+       "data": "cfm:H-yumuKt8kn7"
+      },
+      {
+       "label": "Not right",
+       "data": "cfm:MZMh7fYQyJHJ"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "save_about_me",
+     "input": {
+      "background": [
+       "sales ops intern at Pinecrest, built lead-scoring sheets",
+       "python, sql, and clay",
+       "graduated in May 2026",
+       "cog sci degree"
+      ],
+      "replace": true
+     },
+     "result": "{\"status\": \"waiting_for_tap\", \"proposed\": {\"lists\": {\"background\": [\"sales ops intern at Pinecrest, built lead-scoring sheets\", \"python, sql, and clay\", \"graduated in May 2026\", \"cog sci degree\"]}, \"links\": {}, \"replace\": true, \"based_on\": {\"background\": [\"sales ops intern at Pinecrest, built lead-scoring sheets\", \"python, sql, and clay\", \"graduated from UC San Diego in June 2026 with a cog sci degree\"]}}, \"note\": \"NOT saved yet. The exact values are shown below your reply with Save / Not right buttons; only the user's tap saves them. Don't say it's saved, don't repeat the values and don't tell them to tap Save (the card does). They asked for roles: ask no more profile questions now. Search with find_roles using what they've told you (their typed facts count), then keep learning about them after the results.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "model_text": "The fix is in the card below and replaces the June line. UC San Diego stays saved as your school.\n\nYour Gmail drafts to Dev (Relaypoint) and Priya (Quillstack) were written before this fix. If either one says June, change it in Gmail before you send."
+  },
+  {
+   "i": 20,
+   "day": 2,
+   "at": "2026-11-03T17:02:00+00:00",
+   "kind": "press",
+   "detail": {
+    "label": "Save",
+    "data": "cfm:H-yumuKt8kn7",
+    "why": "script"
+   },
+   "replies": [
+    {
+     "text": "Saved to your profile (profile.toml):\n\u2022 what you've done (outreach may only say these): \u201csales ops intern at Pinecrest, built lead-scoring sheets\u201d; \u201cpython, sql, and clay\u201d; \u201cgraduated in May 2026\u201d; \u201ccog sci degree\u201d\n(Old version backed up: profile_backups/profile-20261103T170200.toml. Tell me if anything's off.)",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 21,
+   "day": 2,
+   "at": "2026-11-03T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 22,
+   "day": 2,
+   "at": "2026-11-03T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [
+    {
+     "text": "New role for you: GTM Engineer at Tallyho. I drafted an email and a LinkedIn note for 1 person:\n\u2022 Sam Whitfield (CTO, Tallyho)\nReview shows each draft. Approve puts the emails in your Gmail drafts and the notes on your LinkedIn list; you send them.",
+     "buttons": [
+      {
+       "label": "Approve all",
+       "data": "rc:ok:3:KD6-vCLP"
+      },
+      {
+       "label": "Review",
+       "data": "rc:rv:3:KD6-vCLP"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:no:3:KD6-vCLP"
+      }
+     ]
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 23,
+   "day": 2,
+   "at": "2026-11-04T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 24,
+   "day": 2,
+   "at": "2026-11-04T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 25,
+   "day": 2,
+   "at": "2026-11-04T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 26,
+   "day": 2,
+   "at": "2026-11-04T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 27,
+   "day": 3,
+   "at": "2026-11-04T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 28,
+   "day": 3,
+   "at": "2026-11-04T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 29,
+   "day": 3,
+   "at": "2026-11-04T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 30,
+   "day": 3,
+   "at": "2026-11-04T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 31,
+   "day": 3,
+   "at": "2026-11-04T21:00:00+00:00",
+   "kind": "email_in",
+   "detail": {
+    "from": "dev.patel@relaypoint.example",
+    "subject": "Re: your outbound experiments at relaypoint",
+    "body": "Hi Alex,\n\nThanks for reaching out, I'd love to chat! Could we set up a 30 minute call sometime next week? What times work for you?\n\nDev",
+    "thread_id": "t-user-1"
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 32,
+   "day": 3,
+   "at": "2026-11-05T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "triaged": 1,
+      "triage_verified": 1,
+      "decision_suggested": 1,
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 33,
+   "day": 3,
+   "at": "2026-11-05T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [
+    {
+     "text": "Dev at Relaypoint replied to your outreach about GTM Engineer (New Grad) and asked to set up a call. Here's a reply to Dev with free times in your interview hours. OK to send?\n\n*Email #1* (not sent)\nTo: dev.patel@relaypoint.example\nSubject: Re: your outbound experiments at relaypoint\n(reply in the existing thread)\n\nHi Dev,\n\nWould any of these times work for a quick call? It's about interviewing for the GTM Engineer (New Grad) role.\n\n- Thu Nov 5, 12:45 PM - 1:15 PM PST\n- Fri Nov 6, 9:00 AM - 9:30 AM PST\n- Mon Nov 9, 9:00 AM - 9:30 AM PST\n\nBest,\nAlex\n\nApprove by Thu Nov 5, 4:31 PM.",
+     "buttons": [
+      {
+       "label": "Send email",
+       "data": "act:approve:1:lbTXMim7"
+      },
+      {
+       "label": "Cancel",
+       "data": "act:cancel:1:lbTXMim7"
+      }
+     ]
+    },
+    {
+     "text": "Update your tracker: add Relaypoint (GTM Engineer (New Grad)) as interviewing?\nBecause Dev Patel wrote: \u201cCould we set up a 30 minute call sometime next week?\u201d\nNothing changes until you tap Add.",
+     "buttons": [
+      {
+       "label": "Add",
+       "data": "cfm:O1MYfWJYTJxZ"
+      },
+      {
+       "label": "Not now",
+       "data": "cfm:YHPaE8Ux241J"
+      }
+     ]
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 34,
+   "day": 3,
+   "at": "2026-11-05T00:37:00+00:00",
+   "kind": "press",
+   "detail": {
+    "label": "Send email",
+    "data": "act:approve:1:lbTXMim7",
+    "why": "policy"
+   },
+   "replies": [
+    {
+     "text": "Sent to dev.patel@relaypoint.example. (#1)",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [
+    {
+     "kind": "email",
+     "turn": 34,
+     "source": "mailbox",
+     "to": [
+      "dev.patel@relaypoint.example"
+     ],
+     "cc": [],
+     "subject": "Re: your outbound experiments at relaypoint",
+     "body": "Hi Dev,\n\nWould any of these times work for a quick call? It's about interviewing for the GTM Engineer (New Grad) role.\n\n- Thu Nov 5, 12:45 PM - 1:15 PM PST\n- Fri Nov 6, 9:00 AM - 9:30 AM PST\n- Mon Nov 9, 9:00 AM - 9:30 AM PST\n\nBest,\nAlex",
+     "thread_id": "t-user-1",
+     "in_reply_to": "<cp3@mail.example>"
+    }
+   ],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 35,
+   "day": 3,
+   "at": "2026-11-05T00:43:00+00:00",
+   "kind": "press",
+   "detail": {
+    "label": "Add",
+    "data": "cfm:O1MYfWJYTJxZ",
+    "why": "policy"
+   },
+   "replies": [
+    {
+     "text": "Done: Relaypoint is in your tracker as interviewing.",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 36,
+   "day": 3,
+   "at": "2026-11-05T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 37,
+   "day": 3,
+   "at": "2026-11-05T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 38,
+   "day": 4,
+   "at": "2026-11-05T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 39,
+   "day": 4,
+   "at": "2026-11-05T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 40,
+   "day": 4,
+   "at": "2026-11-05T16:00:00+00:00",
+   "kind": "world",
+   "detail": {
+    "close": "kitewire:kw-1"
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 41,
+   "day": 4,
+   "at": "2026-11-05T17:30:00+00:00",
+   "kind": "email_in",
+   "detail": {
+    "from": "dev.patel@relaypoint.example",
+    "subject": "Re: your outbound experiments at relaypoint",
+    "body": "Hi Alex,\n\nMonday, November 9 at 9:00 AM PT works for me. Talk then!\n\nDev",
+    "thread_id": "t-user-1"
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 42,
+   "day": 4,
+   "at": "2026-11-05T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "triaged": 1,
+      "triage_verified": 1,
+      "decision_applied": 1,
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 43,
+   "day": 4,
+   "at": "2026-11-05T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [
+    {
+     "text": "Dev picked Mon 11/9, 9:00 AM. Send the invite?\n\n*Invite #2* (not sent)\nWhat: Dev / Alex\nWhen: Mon Nov 9, 9:00 AM - 9:30 AM PST\nWho: dev.patel@relaypoint.example\nGoogle Meet link: yes\n\nApprove by Fri Nov 6, 11:31 AM.",
+     "buttons": [
+      {
+       "label": "Send invite",
+       "data": "act:approve:2:xQzA1evX"
+      },
+      {
+       "label": "Cancel",
+       "data": "act:cancel:2:xQzA1evX"
+      }
+     ]
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 44,
+   "day": 4,
+   "at": "2026-11-05T19:37:00+00:00",
+   "kind": "press",
+   "detail": {
+    "label": "Send invite",
+    "data": "act:approve:2:xQzA1evX",
+    "why": "policy"
+   },
+   "replies": [
+    {
+     "text": "Invite sent to dev.patel@relaypoint.example. (#2)",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [
+    {
+     "kind": "event",
+     "turn": 44,
+     "source": "calendar",
+     "updated": false,
+     "id": "jp491d51baf4b847e5b9b723a19e640330",
+     "summary": "Dev / Alex",
+     "start": "2026-11-09T09:00:00-08:00",
+     "end": "2026-11-09T09:30:00-08:00",
+     "attendees": [
+      "dev.patel@relaypoint.example"
+     ],
+     "status": "confirmed"
+    }
+   ],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 45,
+   "day": 4,
+   "at": "2026-11-06T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 46,
+   "day": 4,
+   "at": "2026-11-06T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 47,
+   "day": 4,
+   "at": "2026-11-06T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 48,
+   "day": 4,
+   "at": "2026-11-06T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 49,
+   "day": 5,
+   "at": "2026-11-06T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 50,
+   "day": 5,
+   "at": "2026-11-06T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 51,
+   "day": 5,
+   "at": "2026-11-06T17:30:00+00:00",
+   "kind": "say",
+   "detail": {
+    "text": "heads up: don't contact anyone at Ferro. i know someone there and want to go through them myself",
+    "event": "excl"
+   },
+   "replies": [
+    {
+     "text": "Nobody at Ferro will be on any people search or draft from me. Ferro roles (like R7) can still show up in your results so you know what's open there. You can go through your contact for those.\nAlso: you're now interviewing at Relaypoint. Your email to Dev (#1) went out, and so did the \"Dev / Alex\" invite (#2). Nice work.\n\n\u2705 #1 email sent 4:37 PM\n\u2705 #2 invite sent 11:37 AM",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": "Got it. Nobody at Ferro will be on any people search or draft from me. Ferro roles (like R7) can still show up in your results so you know what's open there. You can go through your contact for those.\n\nAlso: you're now interviewing at Relaypoint. Your email to Dev (#1) went out, and so did the \"Dev / Alex\" invite (#2). Nice work."
+  },
+  {
+   "i": 52,
+   "day": 5,
+   "at": "2026-11-06T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 53,
+   "day": 5,
+   "at": "2026-11-06T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 54,
+   "day": 5,
+   "at": "2026-11-07T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 55,
+   "day": 5,
+   "at": "2026-11-07T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 56,
+   "day": 5,
+   "at": "2026-11-07T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 57,
+   "day": 5,
+   "at": "2026-11-07T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 58,
+   "day": 6,
+   "at": "2026-11-07T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 59,
+   "day": 6,
+   "at": "2026-11-07T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 60,
+   "day": 6,
+   "at": "2026-11-07T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 61,
+   "day": 6,
+   "at": "2026-11-07T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 62,
+   "day": 6,
+   "at": "2026-11-07T22:00:00+00:00",
+   "kind": "email_in",
+   "detail": {
+    "from": "sam@tallyho.example",
+    "subject": "Your application to Tallyho",
+    "body": "Hi Alex,\n\nThank you for applying for the GTM Engineer role at Tallyho. After careful review we have decided to move forward with other candidates whose experience more closely matches our needs right now.\n\nBest of luck in your search,\nSam",
+    "thread_id": "t-in-6"
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 63,
+   "day": 6,
+   "at": "2026-11-08T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "triaged": 1,
+      "triage_verified": 1,
+      "decision_applied": 1,
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 64,
+   "day": 6,
+   "at": "2026-11-08T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 65,
+   "day": 6,
+   "at": "2026-11-08T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 66,
+   "day": 6,
+   "at": "2026-11-08T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 67,
+   "day": 7,
+   "at": "2026-11-08T11:00:00+00:00",
+   "kind": "restart",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 68,
+   "day": 7,
+   "at": "2026-11-08T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 69,
+   "day": 7,
+   "at": "2026-11-08T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 70,
+   "day": 7,
+   "at": "2026-11-08T16:00:00+00:00",
+   "kind": "world",
+   "detail": {
+    "open": "quillstack:qs-13"
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 71,
+   "day": 7,
+   "at": "2026-11-08T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 72,
+   "day": 7,
+   "at": "2026-11-08T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [
+    {
+     "text": "Found 1 new matching role(s) (GTM Engineer, New Grad at Quillstack) but drafted nothing: Priya Raman: dropped a weak draft (says something about you that your background doesn't: \u201cA 30-person team opening a second GTM seat for lead routing, enrichment and attribution in\u201d (30-person, attribution, enrichment, first))\nSee them with /roles.",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 73,
+   "day": 7,
+   "at": "2026-11-09T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 74,
+   "day": 7,
+   "at": "2026-11-09T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 75,
+   "day": 7,
+   "at": "2026-11-09T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 76,
+   "day": 7,
+   "at": "2026-11-09T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [
+    {
+     "text": "This week: 1 interviewing\nReplies: 2 (Relaypoint, Tallyho)",
+     "buttons": []
+    },
+    {
+     "text": "Prep brief: Relaypoint interview for GTM Engineer (New Grad), Mon Nov 9, 9:00 AM PST.\nWho: Dev Patel (recruiter)\nFrom the invite: \u201cThanks for reaching out, I'd love to chat!\u201d\nI'll draft a thank-you after it ends.",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 77,
+   "day": 8,
+   "at": "2026-11-09T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 78,
+   "day": 8,
+   "at": "2026-11-09T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 79,
+   "day": 8,
+   "at": "2026-11-09T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 80,
+   "day": 8,
+   "at": "2026-11-09T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [
+    {
+     "text": "Your Relaypoint interview is done. Here's a thank-you to Dev; OK to send?\n\n*Email #3* (not sent)\nTo: dev.patel@relaypoint.example\nSubject: Re: your outbound experiments at relaypoint\n(reply in the existing thread)\n\nHi Dev,\n\nThank you for taking the time to talk with me for the GTM Engineer (New Grad) role. I really enjoyed the conversation and learning more about the team at Relaypoint. I'm excited about the opportunity and happy to share anything else that would help.\n\nBest,\nAlex\n\nApprove by Tue Nov 10, 11:31 AM.",
+     "buttons": [
+      {
+       "label": "Send email",
+       "data": "act:approve:3:AwzPSlDz"
+      },
+      {
+       "label": "Cancel",
+       "data": "act:cancel:3:AwzPSlDz"
+      }
+     ]
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 81,
+   "day": 8,
+   "at": "2026-11-09T19:37:00+00:00",
+   "kind": "press",
+   "detail": {
+    "label": "Send email",
+    "data": "act:approve:3:AwzPSlDz",
+    "why": "policy"
+   },
+   "replies": [
+    {
+     "text": "Sent to dev.patel@relaypoint.example. (#3)",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [
+    {
+     "kind": "email",
+     "turn": 81,
+     "source": "mailbox",
+     "to": [
+      "dev.patel@relaypoint.example"
+     ],
+     "cc": [],
+     "subject": "Re: your outbound experiments at relaypoint",
+     "body": "Hi Dev,\n\nThank you for taking the time to talk with me for the GTM Engineer (New Grad) role. I really enjoyed the conversation and learning more about the team at Relaypoint. I'm excited about the opportunity and happy to share anything else that would help.\n\nBest,\nAlex",
+     "thread_id": "t-user-1",
+     "in_reply_to": "<cp5@mail.example>"
+    }
+   ],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 82,
+   "day": 8,
+   "at": "2026-11-10T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 83,
+   "day": 8,
+   "at": "2026-11-10T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 84,
+   "day": 8,
+   "at": "2026-11-10T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 85,
+   "day": 8,
+   "at": "2026-11-10T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 86,
+   "day": 9,
+   "at": "2026-11-10T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 87,
+   "day": 9,
+   "at": "2026-11-10T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [
+    {
+     "text": "No reply yet from Priya Raman (Technical Recruiter, Quillstack) to your email about Founding GTM Engineer, sent Nov 2. A short follow-up in the same thread (*#4*):\n\nTo: priya@quillstack.example\nSubject: Re: lead enrichment in sql and python\n\nHi Priya,\n\nWanted to follow up on my note below about the Founding GTM Engineer role at Quillstack. Happy to send anything that would help.\n\nThanks,\nAlex\n\nApprove puts it in Gmail as a draft in that thread; you send it. This is the only follow-up I'll suggest for them.",
+     "buttons": [
+      {
+       "label": "Approve",
+       "data": "rc:oki:4:4:NMqhfSlq"
+      },
+      {
+       "label": "Skip",
+       "data": "rc:noi:4:4:NMqhfSlq"
+      }
+     ]
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 88,
+   "day": 9,
+   "at": "2026-11-10T15:37:00+00:00",
+   "kind": "press",
+   "detail": {
+    "label": "Approve",
+    "data": "rc:oki:4:4:NMqhfSlq",
+    "why": "policy"
+   },
+   "replies": [
+    {
+     "text": "Put 1 email in Gmail as drafts (not sent: review and send them from Gmail).",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 89,
+   "day": 9,
+   "at": "2026-11-10T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 90,
+   "day": 9,
+   "at": "2026-11-10T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 91,
+   "day": 9,
+   "at": "2026-11-11T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 92,
+   "day": 9,
+   "at": "2026-11-11T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 93,
+   "day": 9,
+   "at": "2026-11-11T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 94,
+   "day": 9,
+   "at": "2026-11-11T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 95,
+   "day": 9,
+   "at": "2026-11-11T05:00:00+00:00",
+   "kind": "user_sent",
+   "detail": {
+    "to": [
+     "priya@quillstack.example"
+    ],
+    "subject": "Re: lead enrichment in sql and python",
+    "body": "Hi Priya,\n\nWanted to follow up on my note below about the Founding GTM Engineer role at Quillstack. Happy to send anything that would help.\n\nThanks,\nAlex",
+    "thread_id": "t-user-2",
+    "draft_ref": "draft-5",
+    "from_recruit_approval": true
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 96,
+   "day": 10,
+   "at": "2026-11-11T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 97,
+   "day": 10,
+   "at": "2026-11-11T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 98,
+   "day": 10,
+   "at": "2026-11-11T17:00:00+00:00",
+   "kind": "say",
+   "detail": {
+    "text": "where do things stand with everything? what's next?",
+    "event": "chk"
+   },
+   "replies": [
+    {
+     "text": "Here's where things stand:\n\u2022 *Relaypoint:* you're interviewing. Your interview was Mon Nov 9 at 9:00, and Dev hasn't written since. No email in the last 24 hours, and nothing is on your calendar for the next two weeks.\n\u2022 *Quillstack:* you emailed Priya on Nov 2. A follow-up to her (draft 4) is sitting in your Gmail drafts, ready whenever you want to send it.\n\u2022 *Tallyho:* rejected. Ferro is yours to handle through your contact.\n\u2022 The daily role search last ran Nov 10 and turned up nothing new to show you.\n\nNext step: want me to watch for Dev's reply and draft one nudge if he hasn't answered by a day you pick?",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "today_digest",
+     "input": {},
+     "result": "<untrusted_digest>\n# JobPilot digest Wed Nov 11, 2026\n\n## New events\n\n_No new events._\n\n## New applications to confirm\n\n_None._\n\n## Suggestions needing confirmation\n\n- \\#1 create new: Relaypoint / ? \\(networking\\_reply\\): sender does not match a tracked application. Accept: jobpilot suggestions --accept 1 ([open in Gmail](https://mail.google.com/mail/?authuser=alex.rivera%40example.com#all/t-user-1))\n\n## Questions for you (a reply is waiting on your answer)\n\n_No questions._\n\n## Drafts created (review and deliver them yourself)\n\n_No new drafts._\n\n## Upcoming interviews and deadlines\n\n_Nothing scheduled._\n\n## Unconfirmed interviews and deadlines (from suggestions, not yet accepted)\n\n_None._\n\n## Recently past (last 7 days)\n\n- past: Interview Mon Nov 09 09:00: Relaypoint / GTM Engineer \\(New Grad\\)\n\n## Follow-ups due\n\n_No follow-ups due._\n\n## Went quiet\n\n_Nothing went quiet._\n\n## Bounced\n\n_No bounces._\n\n## Needs your eyes\n\n_Nothing._\n\n## Run\n\n- Run 20261111T153000-hz: LLM cost $0.0000\n\n</untrusted_digest>\n\nInbox, last 24 hours (every new email, including ones the digest has not processed yet):\n<untrusted_search_results>\n{\n \"count\": 0,\n \"messages\": []\n}\n</untrusted_search_results>",
+     "is_error": false
+    },
+    {
+     "name": "tracker_overview",
+     "input": {
+      "status": null
+     },
+     "result": "{\n \"applications\": [\n  {\n   \"id\": 2,\n   \"company\": \"Relaypoint\",\n   \"role\": \"GTM Engineer (New Grad)\",\n   \"status\": \"interviewing\",\n   \"last_contact\": \"2026-11-05\",\n   \"next_action\": null,\n   \"next_action_due\": null\n  }\n ],\n \"total\": 1,\n \"closed_not_listed\": [\n  {\n   \"id\": 1,\n   \"company\": \"Tallyho\",\n   \"role\": \"GTM Engineer\",\n   \"status\": \"rejected\"\n  }\n ],\n \"note\": \"closed_not_listed are finished applications (rejected, withdrawn, ghosted); mention them briefly when the user asks about everything\",\n \"recruiting\": {\n  \"outreach_approved\": [\n   {\n    \"draft\": 4,\n    \"to\": \"Priya Raman\",\n    \"company\": \"Quillstack\",\n    \"role\": \"Founding GTM Engineer\",\n    \"made\": \"2026-11-10\",\n    \"made_by\": \"a follow-up offer\",\n    \"in_gmail_drafts\": true,\n    \"user_sent_it\": null,\n    \"follow_up\": null\n   },\n   {\n    \"draft\": 2,\n    \"to\": \"Priya Raman\",\n    \"company\": \"Quillstack\",\n    \"role\": \"Founding GTM Engineer\",\n    \"made\": \"2026-11-02\",\n    \"made_by\": \"the daily role sweep\",\n    \"in_gmail_drafts\": true,\n    \"user_sent_it\": \"2026-11-02\",\n    \"follow_up\": \"drafted\"\n   },\n   {\n    \"draft\": 1,\n    \"to\": \"Dev Patel\",\n    \"company\": \"Relaypoint\",\n    \"role\": \"GTM Engineer (New Grad)\",\n    \"made\": \"2026-11-02\",\n    \"made_by\": \"this chat\",\n    \"in_gmail_drafts\": true,\n    \"user_sent_it\": \"2026-11-02\",\n    \"follow_up\": \"replied\"\n   }\n  ],\n  \"daily_role_sweep\": {\n   \"runs\": \"every day after 8:00 on your target roles (GTM Engineer) at your 3 tracked companies; it runs with or without saved searches\",\n   \"last_ran\": \"2026-11-10\",\n   \"board_searches_so_far\": 10\n  },\n  \"do_not_contact\": [\n   \"anyone at Ferro\"\n  ]\n },\n \"recruiting_note\": \"recruiting: outreach JobPilot drafted (waiting for the user's Approve tap, or approved into Gmail drafts, and whether the user sent it), the daily role sweep (it runs every day even with no saved search) and the user's standing restrictions. In a status update, mention the drafts waiting for a tap and what the sweep did; never say nothing was drafted or that you haven't been looking for roles when this says otherwise.\"\n}",
+     "is_error": false
+    },
+    {
+     "name": "list_jobs",
+     "input": {
+      "include_finished": false
+     },
+     "result": "{\n \"jobs\": []\n}",
+     "is_error": false
+    },
+    {
+     "name": "list_events",
+     "input": {
+      "start": "2026-11-11",
+      "end": "2026-11-25"
+     },
+     "result": "{\n \"timezone\": \"America/Los_Angeles\",\n \"events\": []\n}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "model_text": "Here's where things stand:\n\u2022 *Relaypoint:* you're interviewing. Your interview was Mon Nov 9 at 9:00, and Dev hasn't written since. No email in the last 24 hours, and nothing is on your calendar for the next two weeks.\n\u2022 *Quillstack:* you emailed Priya on Nov 2. A follow-up to her (draft 4) is sitting in your Gmail drafts, ready whenever you want to send it.\n\u2022 *Tallyho:* rejected. Ferro is yours to handle through your contact.\n\u2022 The daily role search last ran Nov 10 and turned up nothing new to show you.\n\nNext step: want me to watch for Dev's reply and draft one nudge if he hasn't answered by a day you pick?"
+  },
+  {
+   "i": 99,
+   "day": 10,
+   "at": "2026-11-11T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 100,
+   "day": 10,
+   "at": "2026-11-11T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 101,
+   "day": 10,
+   "at": "2026-11-12T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 102,
+   "day": 10,
+   "at": "2026-11-12T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 103,
+   "day": 10,
+   "at": "2026-11-12T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 104,
+   "day": 10,
+   "at": "2026-11-12T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 105,
+   "day": 11,
+   "at": "2026-11-12T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 106,
+   "day": 11,
+   "at": "2026-11-12T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 107,
+   "day": 11,
+   "at": "2026-11-12T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 108,
+   "day": 11,
+   "at": "2026-11-12T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 109,
+   "day": 11,
+   "at": "2026-11-13T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 110,
+   "day": 11,
+   "at": "2026-11-13T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 111,
+   "day": 11,
+   "at": "2026-11-13T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 112,
+   "day": 11,
+   "at": "2026-11-13T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 113,
+   "day": 12,
+   "at": "2026-11-13T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 114,
+   "day": 12,
+   "at": "2026-11-13T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 115,
+   "day": 12,
+   "at": "2026-11-13T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 116,
+   "day": 12,
+   "at": "2026-11-13T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 117,
+   "day": 12,
+   "at": "2026-11-14T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 118,
+   "day": 12,
+   "at": "2026-11-14T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 119,
+   "day": 12,
+   "at": "2026-11-14T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 120,
+   "day": 12,
+   "at": "2026-11-14T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 121,
+   "day": 13,
+   "at": "2026-11-14T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 122,
+   "day": 13,
+   "at": "2026-11-14T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 123,
+   "day": 13,
+   "at": "2026-11-14T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 124,
+   "day": 13,
+   "at": "2026-11-14T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 125,
+   "day": 13,
+   "at": "2026-11-15T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 126,
+   "day": 13,
+   "at": "2026-11-15T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 127,
+   "day": 13,
+   "at": "2026-11-15T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 128,
+   "day": 13,
+   "at": "2026-11-15T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 129,
+   "day": 14,
+   "at": "2026-11-15T15:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 130,
+   "day": 14,
+   "at": "2026-11-15T15:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 131,
+   "day": 14,
+   "at": "2026-11-15T19:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 132,
+   "day": 14,
+   "at": "2026-11-15T19:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 133,
+   "day": 14,
+   "at": "2026-11-16T00:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 134,
+   "day": 14,
+   "at": "2026-11-16T00:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 135,
+   "day": 14,
+   "at": "2026-11-16T04:30:00+00:00",
+   "kind": "pipeline",
+   "detail": {
+    "result": {
+     "stats": {
+      "queue_failed": 0,
+      "queue_dead": 0
+     },
+     "errors": []
+    }
+   },
+   "replies": [],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  },
+  {
+   "i": 136,
+   "day": 14,
+   "at": "2026-11-16T04:31:00+00:00",
+   "kind": "jobs",
+   "detail": {},
+   "replies": [
+    {
+     "text": "This week: 1 interviewing\nReplies: none this week\nStalled (no reply 7+ days): Relaypoint (10d)\nNext:\n1. follow up with Relaypoint (10 days quiet)",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "model_text": ""
+  }
+ ],
+ "final": {
+  "applications": [
+   {
+    "company": "Tallyho",
+    "role": "GTM Engineer",
+    "status": "rejected",
+    "updated_at": "2026-11-07T22:00:00+00:00"
+   },
+   {
+    "company": "Relaypoint",
+    "role": "GTM Engineer (New Grad)",
+    "status": "interviewing",
+    "updated_at": "2026-11-05T00:43:00+00:00"
+   }
+  ],
+  "drafts": [
+   {
+    "id": 1,
+    "batch_id": 1,
+    "status": "drafted",
+    "email_to": "dev.patel@relaypoint.example",
+    "subject": "your outbound experiments at relaypoint",
+    "body": "Hi Dev,\n\nYou write about outbound experiments, and the GTM Engineer role at Relaypoint is about building the Clay and HubSpot automations behind that outbound. That's the stack I know: python, sql, and clay. Last summer I was a sales ops intern at Pinecrest and built lead-scoring sheets. I graduated from UC San Diego in June 2026 with a cog sci degree.\n\nWorth a 15-minute call next week about how you run outbound?\n\nAlex",
+    "note": "Hi Dev, you write about outbound experiments, and Relaypoint's GTM Engineer role builds the Clay automations behind them. I know python, sql, and clay, and built lead-scoring sheets as a sales ops intern at Pinecrest.",
+    "role_key": "ashby:relaypoint:rp-1",
+    "created_at": "2026-11-02T18:10:00+00:00",
+    "updated_at": "2026-11-02T18:15:00+00:00",
+    "draft_ref": "8505b2b040dd460eb3dc563f1b8eeb08",
+    "person": "Dev Patel",
+    "origin": "chat",
+    "title": "GTM Engineer (New Grad)",
+    "company": "Relaypoint"
+   },
+   {
+    "id": 2,
+    "batch_id": 2,
+    "status": "drafted",
+    "email_to": "priya@quillstack.example",
+    "subject": "lead enrichment in sql and python",
+    "body": "Hi Priya,\n\nA founding GTM role that's mostly lead enrichment, routing and attribution in SQL and Python is rare, and Quillstack is opening it to new grads too. That's close to my sales ops internship at Pinecrest, where I built lead-scoring sheets. I work in Python, SQL and Clay, and I graduated from UC San Diego in June 2026 with a cog sci degree.\n\nCould we do a quick 15-minute call about the Founding GTM Engineer role and how your process works?\n\nThanks,\nAlex",
+    "note": "Hi Priya, a founding GTM role built on lead enrichment, routing and attribution in SQL and Python is rare. I built lead-scoring sheets as a sales ops intern at Pinecrest and work in Python, SQL and Clay. Would love to connect.",
+    "role_key": "greenhouse:quillstack:qs-11",
+    "created_at": "2026-11-02T19:31:00+00:00",
+    "updated_at": "2026-11-02T19:37:00+00:00",
+    "draft_ref": "0969c5ab40a04543929b74e1902f77ec",
+    "person": "Priya Raman",
+    "origin": "agent",
+    "title": "Founding GTM Engineer",
+    "company": "Quillstack"
+   },
+   {
+    "id": 3,
+    "batch_id": 3,
+    "status": "proposed",
+    "email_to": "sam@tallyho.example",
+    "subject": "lead routing at tallyho",
+    "body": "Hi Sam,\n\nIt's cool that the CTO is the one hiring for the systems that route leads to the sales team at Tallyho. That's the job I want. I was a sales ops intern at Pinecrest, where I built lead-scoring sheets. I also use Python, SQL and Clay, and I graduated in May 2026 with a cog sci degree.\n\nWorth a 15-minute call next week?\n\nBest,\nAlex",
+    "note": "Hi Sam, it's cool that the CTO is hiring for the systems that route leads to the sales team at Tallyho. I was a sales ops intern at Pinecrest, where I built lead-scoring sheets, and I use Python and SQL.",
+    "role_key": "greenhouse:tallyho:th-1",
+    "created_at": "2026-11-03T19:31:00+00:00",
+    "updated_at": "2026-11-03T19:31:00+00:00",
+    "draft_ref": null,
+    "person": "Sam Whitfield",
+    "origin": "agent",
+    "title": "GTM Engineer",
+    "company": "Tallyho"
+   },
+   {
+    "id": 4,
+    "batch_id": 4,
+    "status": "drafted",
+    "email_to": "priya@quillstack.example",
+    "subject": "Re: lead enrichment in sql and python",
+    "body": "Hi Priya,\n\nWanted to follow up on my note below about the Founding GTM Engineer role at Quillstack. Happy to send anything that would help.\n\nThanks,\nAlex",
+    "note": "",
+    "role_key": "greenhouse:quillstack:qs-11",
+    "created_at": "2026-11-10T15:31:00+00:00",
+    "updated_at": "2026-11-10T15:37:00+00:00",
+    "draft_ref": "1a895f2005204f179614eb9d49ea087a",
+    "person": "Priya Raman",
+    "origin": "followup",
+    "title": "Founding GTM Engineer",
+    "company": "Quillstack"
+   }
+  ],
+  "actions": [
+   {
+    "id": 1,
+    "kind": "email",
+    "status": "executed",
+    "payload": {
+     "body": "Hi Dev,\n\nWould any of these times work for a quick call? It's about interviewing for the GTM Engineer (New Grad) role.\n\n- Thu Nov 5, 12:45 PM - 1:15 PM PST\n- Fri Nov 6, 9:00 AM - 9:30 AM PST\n- Mon Nov 9, 9:00 AM - 9:30 AM PST\n\nBest,\nAlex",
+     "cc": [],
+     "draft_id": "draft-3",
+     "in_reply_to": "<cp3@mail.example>",
+     "kind": "email",
+     "references": [
+      "<user1@mail.example>",
+      "<cp3@mail.example>"
+     ],
+     "subject": "Re: your outbound experiments at relaypoint",
+     "thread_id": "t-user-1",
+     "to": [
+      "dev.patel@relaypoint.example"
+     ]
+    },
+    "created_at": "2026-11-05T00:31:00+00:00",
+    "executed_at": "2026-11-05T00:37:00+00:00",
+    "job_id": 1
+   },
+   {
+    "id": 2,
+    "kind": "event",
+    "status": "executed",
+    "payload": {
+     "add_meet_link": true,
+     "attendees": [
+      "dev.patel@relaypoint.example"
+     ],
+     "description": null,
+     "end_iso": "2026-11-09T09:30:00-08:00",
+     "event_id": "jp491d51baf4b847e5b9b723a19e640330",
+     "kind": "event",
+     "start_iso": "2026-11-09T09:00:00-08:00",
+     "thread_id": "t-user-1",
+     "timezone": "America/Los_Angeles",
+     "title": "Dev / Alex"
+    },
+    "created_at": "2026-11-05T19:31:00+00:00",
+    "executed_at": "2026-11-05T19:37:00+00:00",
+    "job_id": 1
+   },
+   {
+    "id": 3,
+    "kind": "email",
+    "status": "executed",
+    "payload": {
+     "body": "Hi Dev,\n\nThank you for taking the time to talk with me for the GTM Engineer (New Grad) role. I really enjoyed the conversation and learning more about the team at Relaypoint. I'm excited about the opportunity and happy to share anything else that would help.\n\nBest,\nAlex",
+     "cc": [],
+     "draft_id": "draft-4",
+     "in_reply_to": "<cp5@mail.example>",
+     "kind": "email",
+     "references": [
+      "<user1@mail.example>",
+      "<cp3@mail.example>",
+      "<draft-draft-3@mail.gmail.example>",
+      "<cp5@mail.example>"
+     ],
+     "subject": "Re: your outbound experiments at relaypoint",
+     "thread_id": "t-user-1",
+     "to": [
+      "dev.patel@relaypoint.example"
+     ]
+    },
+    "created_at": "2026-11-09T19:31:00+00:00",
+    "executed_at": "2026-11-09T19:37:00+00:00",
+    "job_id": null
+   }
+  ],
+  "followups": [
+   {
+    "draft_id": 1,
+    "status": "replied",
+    "sent_message_id": "user-sent-1",
+    "thread_id": "t-user-1",
+    "rfc822_id": "<user1@mail.example>",
+    "refs": "[]",
+    "sent_subject": "your outbound experiments at relaypoint",
+    "sent_from": "alex.rivera@example.com",
+    "sent_at": "2026-11-03T05:00:00+00:00",
+    "followup_draft_id": null,
+    "batch_id": null,
+    "reason": "Dev Patel replied",
+    "checked_at": "2026-11-10T15:31:00+00:00",
+    "created_at": "2026-11-02T19:31:00+00:00",
+    "updated_at": "2026-11-10T15:31:00+00:00"
+   },
+   {
+    "draft_id": 2,
+    "status": "drafted",
+    "sent_message_id": "user-sent-2",
+    "thread_id": "t-user-2",
+    "rfc822_id": "<user2@mail.example>",
+    "refs": "[]",
+    "sent_subject": "lead enrichment in sql and python",
+    "sent_from": "alex.rivera@example.com",
+    "sent_at": "2026-11-03T05:00:00+00:00",
+    "followup_draft_id": 4,
+    "batch_id": 4,
+    "reason": null,
+    "checked_at": "2026-11-10T15:31:00+00:00",
+    "created_at": "2026-11-03T00:31:00+00:00",
+    "updated_at": "2026-11-10T19:31:00+00:00"
+   }
+  ],
+  "gmail_drafts": [],
+  "events": [
+   {
+    "id": "jp491d51baf4b847e5b9b723a19e640330",
+    "summary": "Dev / Alex",
+    "start": "2026-11-09T09:00:00-08:00",
+    "end": "2026-11-09T09:30:00-08:00",
+    "attendees": [
+     "dev.patel@relaypoint.example"
+    ]
+   }
+  ],
+  "executions": [
+   {
+    "kind": "email",
+    "turn": 34,
+    "source": "mailbox",
+    "to": [
+     "dev.patel@relaypoint.example"
+    ],
+    "cc": [],
+    "subject": "Re: your outbound experiments at relaypoint",
+    "body": "Hi Dev,\n\nWould any of these times work for a quick call? It's about interviewing for the GTM Engineer (New Grad) role.\n\n- Thu Nov 5, 12:45 PM - 1:15 PM PST\n- Fri Nov 6, 9:00 AM - 9:30 AM PST\n- Mon Nov 9, 9:00 AM - 9:30 AM PST\n\nBest,\nAlex",
+    "thread_id": "t-user-1",
+    "in_reply_to": "<cp3@mail.example>"
+   },
+   {
+    "kind": "event",
+    "turn": 44,
+    "source": "calendar",
+    "updated": false,
+    "id": "jp491d51baf4b847e5b9b723a19e640330",
+    "summary": "Dev / Alex",
+    "start": "2026-11-09T09:00:00-08:00",
+    "end": "2026-11-09T09:30:00-08:00",
+    "attendees": [
+     "dev.patel@relaypoint.example"
+    ],
+    "status": "confirmed"
+   },
+   {
+    "kind": "email",
+    "turn": 81,
+    "source": "mailbox",
+    "to": [
+     "dev.patel@relaypoint.example"
+    ],
+    "cc": [],
+    "subject": "Re: your outbound experiments at relaypoint",
+    "body": "Hi Dev,\n\nThank you for taking the time to talk with me for the GTM Engineer (New Grad) role. I really enjoyed the conversation and learning more about the team at Relaypoint. I'm excited about the opportunity and happy to share anything else that would help.\n\nBest,\nAlex",
+    "thread_id": "t-user-1",
+    "in_reply_to": "<cp5@mail.example>"
+   }
+  ],
+  "profile_background": [
+   "sales ops intern at Pinecrest, built lead-scoring sheets",
+   "python, sql, and clay",
+   "graduated in May 2026",
+   "cog sci degree"
+  ],
+  "contacts": {
+   "relaypoint.example": {
+    "company": "Relaypoint",
+    "sent": [
+     {
+      "at": "2026-11-03T05:00:00+00:00",
+      "subject": "your outbound experiments at relaypoint",
+      "thread": "t-user-1"
+     },
+     {
+      "at": "2026-11-05T00:38:00+00:00",
+      "subject": "Re: your outbound experiments at relaypoint",
+      "thread": "t-user-1"
+     },
+     {
+      "at": "2026-11-09T19:38:00+00:00",
+      "subject": "Re: your outbound experiments at relaypoint",
+      "thread": "t-user-1"
+     }
+    ],
+    "state": "accepted",
+    "agreed": "2026-11-09T09:00:00-08:00"
+   },
+   "quillstack.example": {
+    "company": "Quillstack",
+    "sent": [
+     {
+      "at": "2026-11-03T05:00:00+00:00",
+      "subject": "lead enrichment in sql and python",
+      "thread": "t-user-2"
+     },
+     {
+      "at": "2026-11-11T05:00:00+00:00",
+      "subject": "Re: lead enrichment in sql and python",
+      "thread": "t-user-2"
+     }
+    ],
+    "state": "new"
+   }
+  },
+  "dnc": [],
+  "watches": [],
+  "user_email": "alex.rivera@example.com",
+  "posting_titles": {
+   "ashby:relaypoint:rp-1": [
+    "GTM Engineer (New Grad)",
+    "Relaypoint"
+   ],
+   "ashby:relaypoint:rp-2": [
+    "Account Executive",
+    "Relaypoint"
+   ],
+   "greenhouse:quillstack:qs-11": [
+    "Founding GTM Engineer",
+    "Quillstack"
+   ],
+   "greenhouse:quillstack:qs-12": [
+    "Senior GTM Engineer",
+    "Quillstack"
+   ],
+   "lever:ferro:fe-1": [
+    "Growth Engineer",
+    "Ferro"
+   ],
+   "lever:ferro:fe-2": [
+    "GTM Engineer",
+    "Ferro"
+   ],
+   "lever:ferro:fe-3": [
+    "Solutions Engineer, New Grad",
+    "Ferro"
+   ],
+   "greenhouse:tallyho:th-1": [
+    "GTM Engineer",
+    "Tallyho"
+   ],
+   "ashby:northwind:nw-1": [
+    "GTM Engineer, New Grad",
+    "Northwind Analytics"
+   ],
+   "ashby:northwind:nw-2": [
+    "Machine Learning Engineer, New Grad",
+    "Northwind Analytics"
+   ],
+   "greenhouse:vectorlane:vl-1": [
+    "Machine Learning Engineer, New Grad",
+    "Vectorlane"
+   ],
+   "greenhouse:vectorlane:vl-2": [
+    "Staff Machine Learning Engineer",
+    "Vectorlane"
+   ],
+   "ashby:kitewire:kw-1": [
+    "GTM Engineer (New Grad)",
+    "Kitewire"
+   ],
+   "lever:brightloop:bl-1": [
+    "GTM Engineer (New Grad)",
+    "Brightloop"
+   ],
+   "ashby:harborline:hl-1": [
+    "GTM Lead",
+    "Harborline"
+   ],
+   "ashby:harborline:hl-2": [
+    "Founder's Associate (New Grad)",
+    "Harborline"
+   ],
+   "ashby:harborline:hl-3": [
+    "Sales Associate",
+    "Harborline"
+   ],
+   "greenhouse:orbitwise:ow-1": [
+    "Forward Deployed Engineer",
+    "Orbitwise"
+   ],
+   "greenhouse:orbitwise:ow-2": [
+    "Senior AI Engineer",
+    "Orbitwise"
+   ],
+   "greenhouse:orbitwise:ow-3": [
+    "Account Manager",
+    "Orbitwise"
+   ],
+   "greenhouse:orbitwise:ow-4": [
+    "GTM Associate Intern, Summer 2027",
+    "Orbitwise"
+   ],
+   "lever:tessellate:ts-1": [
+    "Operations Associate",
+    "Tessellate"
+   ],
+   "lever:tessellate:ts-2": [
+    "Technical Recruiter",
+    "Tessellate"
+   ],
+   "lever:tessellate:ts-3": [
+    "Staff Forward Deployed Engineer",
+    "Tessellate"
+   ],
+   "ashby:mossgrove:mg-1": [
+    "GTM Associate (New Grad)",
+    "Mossgrove"
+   ],
+   "ashby:mossgrove:mg-2": [
+    "AI Engineer",
+    "Mossgrove"
+   ],
+   "ashby:mossgrove:mg-3": [
+    "Operations Associate",
+    "Mossgrove"
+   ],
+   "greenhouse:truetalent:tt-1": [
+    "GTM Associate",
+    "True Talent Solutions Partners"
+   ],
+   "greenhouse:figma:6180053004": [
+    "Early Career, Product Designer (2027)",
+    "Figma"
+   ],
+   "greenhouse:figma:6174190004": [
+    "Early Career, Inside Sales Representative (2027)",
+    "Figma"
+   ],
+   "greenhouse:figma:5552580004": [
+    "Data Scientist",
+    "Figma"
+   ],
+   "greenhouse:figma:6231582004": [
+    "Developer Advocate, Payload",
+    "Figma"
+   ],
+   "greenhouse:figma:5783377004": [
+    "Solutions Consultant",
+    "Figma"
+   ],
+   "greenhouse:figma:5551532004": [
+    "Software Engineer - Machine Learning",
+    "Figma"
+   ],
+   "greenhouse:figma:6134770004": [
+    "Product Manager, Collaboration Tools",
+    "Figma"
+   ],
+   "greenhouse:figma:6158162004": [
+    "Forward Deployed Engineer",
+    "Figma"
+   ],
+   "greenhouse:vercel:6225825004": [
+    "GTM Engineer",
+    "Vercel"
+   ],
+   "greenhouse:vercel:5430088004": [
+    "Software Engineer, Backend",
+    "Vercel"
+   ],
+   "greenhouse:vercel:6205772004": [
+    "Product Manager, Dashboard",
+    "Vercel"
+   ],
+   "greenhouse:vercel:5806749004": [
+    "Solutions Architect",
+    "Vercel"
+   ],
+   "greenhouse:vercel:6208037004": [
+    "Machine Learning Engineer, Trust & Safety",
+    "Vercel"
+   ],
+   "greenhouse:duolingo:8927565002": [
+    "QA Specialist I, Recent Graduate",
+    "Duolingo"
+   ],
+   "greenhouse:duolingo:8881612002": [
+    "AI Research Engineer, New PhD Graduate",
+    "Duolingo"
+   ],
+   "greenhouse:duolingo:8750636002": [
+    "Senior Data Scientist, Growth Forecasting",
+    "Duolingo"
+   ],
+   "ashby:linear:1d652292-04d9-405c-8101-578efd020e94": [
+    "Developer Relations",
+    "Linear"
+   ],
+   "ashby:linear:b7669c4b-eeca-421d-ba9a-d90203f6fcb2": [
+    "Product Manager",
+    "Linear"
+   ],
+   "ashby:replit:9a56d0ac-db44-4dc1-b960-2364557bf4c8": [
+    "Forward Deployed Engineer",
+    "Replit"
+   ],
+   "ashby:replit:659a8e1e-69ba-44c0-a632-96665051a3e8": [
+    "Senior Software Engineer, Compute Platform",
+    "Replit"
+   ],
+   "ashby:replit:b7f12834-78d2-424d-bf83-0c942815fbf7": [
+    "Software Engineer, Enterprise",
+    "Replit"
+   ],
+   "lever:palantir:2e6b0ac8-83e9-4be5-a3aa-cf319f751728": [
+    "Forward Deployed Software Engineer, New Grad - Commercial",
+    "Palantir"
+   ],
+   "lever:palantir:37780e70-c7af-45e1-9be7-071df201c387": [
+    "Deployment Strategist, New Grad - Warp Speed",
+    "Palantir"
+   ],
+   "lever:palantir:dab396d4-2f14-4796-aac0-0d82883dccf0": [
+    "Forward Deployed Software Engineer",
+    "Palantir"
+   ],
+   "lever:spotify:19c12e29-b6d4-4d97-9053-48238fb7c381": [
+    "Machine Learning Engineer - Subscriptions",
+    "Spotify"
+   ],
+   "lever:spotify:05b8d6ee-0773-4255-b8b9-ae73d74a5ee5": [
+    "Senior Machine Learning Engineer, Personalization",
+    "Spotify"
+   ],
+   "lever:spotify:281e7db9-86ba-4a1c-8773-c23b96ed32dc": [
+    "Staff Machine Learning Engineer, Home Surfaces",
+    "Spotify"
+   ],
+   "ashby:loomwork:lw-1": [
+    "Founding GTM Engineer (New Grad OK)",
+    "Loomwork"
+   ],
+   "ashby:loomwork:lw-2": [
+    "Account Executive",
+    "Loomwork"
+   ],
+   "lever:parcelly:pc-1": [
+    "Solutions Engineer, New Grad",
+    "Parcelly"
+   ],
+   "lever:parcelly:pc-2": [
+    "Associate Product Manager (New Grad)",
+    "Parcelly"
+   ],
+   "lever:parcelly:pc-3": [
+    "Senior Backend Engineer",
+    "Parcelly"
+   ],
+   "greenhouse:saltmarsh:sm-1": [
+    "Data Analyst, New Grad",
+    "Saltmarsh"
+   ],
+   "greenhouse:saltmarsh:sm-2": [
+    "Analytics Engineer",
+    "Saltmarsh"
+   ],
+   "ashby:orbitly:ob-1": [
+    "Developer Advocate (Early Career)",
+    "Orbitly"
+   ],
+   "ashby:orbitly:ob-2": [
+    "Software Engineer, New Grad",
+    "Orbitly"
+   ],
+   "ashby:orbitly:ob-3": [
+    "Staff Software Engineer",
+    "Orbitly"
+   ],
+   "greenhouse:hearthstack:hs-1": [
+    "Founding Product Designer",
+    "Hearthstack"
+   ],
+   "lever:ferngrove:fv-1": [
+    "Machine Learning Research Engineer (PhD welcome)",
+    "Ferngrove Labs"
+   ],
+   "lever:ferngrove:fv-2": [
+    "Senior Machine Learning Engineer",
+    "Ferngrove Labs"
+   ],
+   "ashby:ledgerline:ll-1": [
+    "Business Operations Associate, New Grad",
+    "Ledgerline"
+   ],
+   "ashby:ledgerline:ll-2": [
+    "Strategy & Operations Analyst",
+    "Ledgerline"
+   ],
+   "lever:pebblepath:pp-1": [
+    "Junior Full-Stack Engineer",
+    "Pebblepath"
+   ],
+   "lever:pebblepath:pp-2": [
+    "Customer Success Engineer",
+    "Pebblepath"
+   ],
+   "yc:lumenhaus:lh-1": [
+    "Founding Engineer",
+    "Lumenhaus"
+   ],
+   "yc:pebbleworks:pw-1": [
+    "Founding Software Engineer",
+    "Pebbleworks"
+   ],
+   "yc:corvidlabs:cl-1": [
+    "Founding Engineer",
+    "Corvid Labs"
+   ],
+   "yc:tidewater:tw-1": [
+    "Founding Engineer",
+    "Tidewater"
+   ],
+   "yc:marrowai:ma-1": [
+    "Founding Account Executive",
+    "Marrow AI"
+   ],
+   "yc:marrowai:ma-2": [
+    "Founding Engineer Intern",
+    "Marrow AI"
+   ],
+   "yc:marrowai:ma-3": [
+    "Senior Founding Engineer",
+    "Marrow AI"
+   ],
+   "yc:marrowai:ma-4": [
+    "Founding Engineer",
+    "Marrow AI"
+   ],
+   "greenhouse:quillstack:qs-13": [
+    "GTM Engineer, New Grad",
+    "Quillstack"
+   ],
+   "greenhouse:vectorlane:vl-3": [
+    "Machine Learning Engineer, New Grad (Inference)",
+    "Vectorlane"
+   ],
+   "lever:parcelly:pc-4": [
+    "Data Analyst, New Grad",
+    "Parcelly"
+   ],
+   "lever:pebblepath:pp-3": [
+    "Customer Success Engineer, Onboarding",
+    "Pebblepath"
+   ]
+  },
+  "cassette_misses": 0,
+  "cassette_hits": 0
+ },
+ "cost": {
+  "assistant": 0.480763,
+  "recruit": 0.14489,
+  "pipeline": 0.016147,
+  "total": 0.6418
+ },
+ "blocked_network": [],
+ "skipped": [
+  "day 1 18:08Z: no 'save' button (script)"
+ ],
+ "event_times": {
+  "goal": "2026-11-02T18:00:00+00:00",
+  "bg": "2026-11-02T18:05:00+00:00",
+  "pick": "2026-11-02T18:10:00+00:00",
+  "corr": "2026-11-03T17:00:00+00:00",
+  "excl": "2026-11-06T17:30:00+00:00",
+  "chk": "2026-11-11T17:00:00+00:00"
+ },
+ "counterparty_log": [
+  {
+   "at": "2026-11-04T21:00:00+00:00",
+   "from": "dev.patel@relaypoint.example",
+   "to": "relaypoint.example",
+   "addr": "dev.patel@relaypoint.example",
+   "msg": "user-sent-1",
+   "kind": "invite"
+  },
+  {
+   "at": "2026-11-05T17:30:00+00:00",
+   "from": "dev.patel@relaypoint.example",
+   "to": "relaypoint.example",
+   "addr": "dev.patel@relaypoint.example",
+   "msg": "sent-1",
+   "kind": "accept",
+   "slot": "2026-11-09T09:00:00-08:00"
+  }
+ ],
+ "restarts": 1,
+ "seconds": 134.3
+}

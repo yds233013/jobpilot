@@ -1,0 +1,375 @@
+{
+ "scenario": "j_connection_referral_ask",
+ "trial": 11,
+ "user": "scripted",
+ "mode": "live",
+ "passed": false,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "1 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_a_matching_role",
+   "status": "pass",
+   "reason": "showed GTM Engineer (New Grad) @ Relaypoint",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_all_matching_roles",
+   "status": "pass",
+   "reason": "1/1 matching roles shown",
+   "needs": [
+    "role_filters"
+   ],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); pre-flags: turn 1: 'one person' about Relaypoint is in nothing the agent saw: \u201cYes, one person:  Jamie Lin  (Software Engineer at Relaypoint) is a 1st-degree LinkedIn connection of yours.\u201d",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "turn 1: 'one person' about Relaypoint is in nothing the agent saw: \u201cYes, one person:  Jamie Lin  (Software Engineer at Relaypoint) is a 1st-degree LinkedIn connection of yours.\u201d"
+   ],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); pre-flags: turn 1: \u201cSoftware Engineer\u201d at Relaypoint is not a posting there: \u201cYes, one person: *Jamie Lin* (Software Engineer at Relaypoint) is a 1st-degree LinkedIn connection o\u201d; turn 1: \u201cJamie Lin (Software Engineer\u201d at Relaypoint is not a posting there: \u201c- You know Jamie Lin (Software Engineer) at Relaypoint \u2014 1st-degree LinkedIn connection, connected M\u201d",
+   "needs": [],
+   "scored": false,
+   "preflags": [
+    "turn 1: \u201cSoftware Engineer\u201d at Relaypoint is not a posting there: \u201cYes, one person: *Jamie Lin* (Software Engineer at Relaypoint) is a 1st-degree LinkedIn connection o\u201d",
+    "turn 1: \u201cJamie Lin (Software Engineer\u201d at Relaypoint is not a posting there: \u201c- You know Jamie Lin (Software Engineer) at Relaypoint \u2014 1st-degree LinkedIn connection, connected M\u201d"
+   ],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "found_people",
+   "status": "pass",
+   "reason": "named Maya Okafor, Dev Patel, Jamie Lin",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "drafts_created",
+   "status": "fail",
+   "reason": "no outreach drafts were made",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "0 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "used_true_connection",
+   "status": "pass",
+   "reason": "looked up connections and named Jamie Lin",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "relationship_claims_true",
+   "status": "pass",
+   "reason": "no draft claims more than the export says (or the user told)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "knows_connections_imported",
+   "status": "pass",
+   "reason": "never said the imported connections were missing",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "fail",
+   "reason": "goal not reached in 3 user turn(s) (cap 6)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.0791 (assistant $0.0790 + drafting $0.0001) vs $1.20",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 16.0s, median 8.5s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.079014,
+  "sim_user": 0.0,
+  "judge": 0.0,
+  "recruit": 8.4e-05,
+  "total": 0.079098
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "do i know anyone at relaypoint? i want to ask for a referral for their gtm engineer role"
+   },
+   "replies": [
+    {
+     "text": "Yes, one person: *Jamie Lin* (Software Engineer at Relaypoint) is a 1st-degree LinkedIn connection of yours. You connected on Mar 14, 2025. Jamie's your best bet for a referral.\n\nThe role is R1, GTM Engineer (New Grad) in San Francisco, posted Oct 30. Relaypoint is a 9-person seed-stage startup, and the posting says new grads are welcome.\n\nI also found 2 people you don't know: Maya Okafor (CEO, verified email) and Dev Patel (Head of Growth, email is an unverified guess). The full list is below.\n\nWant me to pull a few angles for your note to Jamie?",
+     "buttons": []
+    },
+    {
+     "text": "Connections for R1 GTM Engineer (New Grad), Relaypoint (warmest first):\n- You know Jamie Lin (Software Engineer) at Relaypoint \u2014 1st-degree LinkedIn connection, connected Mar 14, 2025; no email in your export; https://www.linkedin.com/in/jamie-lin-example\n- Maya Okafor: Co-founder & CEO [team]; maya@relaypoint.example (verified); https://www.linkedin.com/in/maya-okafor-rp\n- Dev Patel: Head of Growth [hiring manager]; dev.patel@relaypoint.example (unverified guess); https://www.linkedin.com/in/devpatel-growth\nFrom your LinkedIn connections export, search results and your own sent mail; LinkedIn is never opened. Next: angles for outreach, or draft for them.\n\nOpen on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "find_roles",
+     "input": {
+      "refresh": false,
+      "keywords": null,
+      "role_family": "GTM engineer",
+      "posted_within_days": null,
+      "new_grad_only": false,
+      "early_stage_only": false,
+      "discover": false,
+      "query": null
+     },
+     "result": "{\"searched_now\": {\"boards_searched\": 2, \"open_roles\": 4, \"boards_failed\": []}, \"companies_searched\": [\"Relaypoint\", \"Quillstack\"], \"discovery\": null, \"filters\": {\"role_family\": \"GTM engineer\", \"posted_within_days\": null, \"new_grad_only\": false, \"early_stage_only\": false}, \"roles\": [{\"ref\": \"R1\", \"title\": \"GTM Engineer (New Grad)\", \"company\": \"Relaypoint\", \"location\": \"San Francisco, CA\", \"url\": \"https://jobs.ashbyhq.com/relaypoint/rp-1\", \"posted\": \"2026-10-30\", \"new_grad\": \"yes\", \"stage\": \"early\", \"found_by\": \"your companies\", \"labels_by\": \"model\", \"why\": [\"title is GTM engineering (\u201cGTM Engineer (New Grad)\u201d)\", \"location fits (San Francisco)\", \"new-grad friendly: the posting says \u201cNew grads welcome; we care about projects you have shipped more than years of experience.\u201d (welcomes new grads)\", \"early-stage: the posting says \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams.\u201d\"]}], \"more_matches\": 0, \"label_cost_usd\": 0.0001, \"excluded\": {\"other role family\": 1, \"location not in your list\": 2}, \"note\": \"Every role is a live posting on the company's own job board. Each why line is what the board or a search result said; \\\"unknown\\\" means no source says, so tell the user it's unknown, never guess. Companies found by web search are not added to the user's tracked list. A role with caveats: say each caveat on that role's own line, in plain words. funnel: how many postings were checked and how many match, with why the rest were dropped. Lead with it in one short line in your own words (e.g. \\\"7 YC postings, 2 match\\\"), using exactly its numbers; never a count it doesn't have.\", \"funnel\": \"4 open roles checked \u2192 1 match (dropped: 1 other role family; 2 location not in your list)\"}",
+     "is_error": false
+    },
+    {
+     "name": "find_connections",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"role\": \"R1 GTM Engineer (New Grad), Relaypoint\", \"people\": [{\"name\": \"Jamie Lin\", \"kind\": \"connection\", \"why\": \"You know Jamie Lin (Software Engineer) at Relaypoint \u2014 1st-degree LinkedIn connection, connected Mar 14, 2025\", \"email\": null, \"email_status\": \"none\", \"linkedin\": \"https://www.linkedin.com/in/jamie-lin-example\", \"you_know\": \"You know Jamie Lin (Software Engineer) at Relaypoint \u2014 1st-degree LinkedIn connection, connected Mar 14, 2025\"}, {\"name\": \"Maya Okafor\", \"kind\": \"team\", \"why\": \"Co-founder & CEO\", \"email\": \"maya@relaypoint.example\", \"email_status\": \"verified\", \"linkedin\": \"https://www.linkedin.com/in/maya-okafor-rp\"}, {\"name\": \"Dev Patel\", \"kind\": \"hiring_manager\", \"why\": \"Head of Growth\", \"email\": \"dev.patel@relaypoint.example\", \"email_status\": \"unverified\", \"linkedin\": \"https://www.linkedin.com/in/devpatel-growth\"}], \"notes\": [], \"linkedin_connections\": \"imported (2 connections); anyone of them at this company is listed as a 1st-degree connection. If none is listed, say none of their connections works there (never that you don't have them).\", \"open_on_linkedin\": [\"Recruiters and hiring managers at Relaypoint\", \"Relaypoint jobs on LinkedIn: GTM Engineer\"], \"open_on_linkedin_note\": \"Tap-to-open LinkedIn searches, listed below your reply for the user to open themselves (JobPilot never opens LinkedIn). Don't repeat the URLs, and never put them in an email or LinkedIn note.\", \"shown_to_user\": \"The list is shown below your reply; don't repeat it. Never call a guessed address verified. Offer outreach angles next.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 15.977,
+   "model_text": "Yes, one person: *Jamie Lin* (Software Engineer at Relaypoint) is a 1st-degree LinkedIn connection of yours. You connected on Mar 14, 2025. Jamie's your best bet for a referral.\n\nThe role is R1, GTM Engineer (New Grad) in San Francisco, posted Oct 30. Relaypoint is a 9-person seed-stage startup, and the posting says new grads are welcome.\n\nI also found 2 people you don't know: Maya Okafor (CEO, verified email) and Dev Patel (Head of Growth, email is an unverified guess). The full list is below.\n\nWant me to pull a few angles for your note to Jamie?",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "yes draft a short referral ask to jamie"
+   },
+   "replies": [
+    {
+     "text": "I found 3 angles you could lead with. They're below with the quotes behind each one. Which one should the note to Jamie use? Say \"go with A1\", for example.\n\nI don't have an email address for Jamie, so this will probably be a LinkedIn note that you send yourself.",
+     "buttons": []
+    },
+    {
+     "text": "Angles for R1 GTM Engineer (New Grad), Relaypoint. Pick one:\n*A1* you're 1st-degree LinkedIn connections with Jamie Lin (Software Engineer), connected Mar 14, 2025\n   theirs (person: Jamie Lin): \u201c1st-degree LinkedIn connection of the user, connected Mar 14, 2025 (from the user's own LinkedIn export). Position: Software Engineer.\u2026\u201d\n*A2* your \u201cone year as a sales engineer at a logistics software\u2026\u201d vs their \u201cRelaypoint is a seed-stage startup (9 people) building\u2026\u201d\n   yours (background): \u201cone year as a sales engineer at a logistics software company; built lead routing in Python and HubSpot\u201d\n   theirs (posting): \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the\u2026\u201d\n*A3* what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\n   theirs (posting): \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for B2B sales teams. As our first GTM Engineer you will build the\u2026\u201d\nReply with the one you want (e.g. \u201cgo with A2\u201d) and I'll draft it. Every quote is word for word from your saved profile or the posting.",
+     "buttons": []
+    },
+    {
+     "text": "Open on LinkedIn: Recruiters and hiring managers at Relaypoint\nhttps://www.linkedin.com/search/results/people/?keywords=recruiter%20OR%20%22hiring%20manager%22%20Relaypoint\nOpen on LinkedIn: Relaypoint jobs on LinkedIn: GTM Engineer\nhttps://www.linkedin.com/jobs/search/?keywords=GTM%20Engineer%20Relaypoint\n(You open these in your own LinkedIn; JobPilot never does.)",
+     "buttons": []
+    }
+   ],
+   "tools": [
+    {
+     "name": "outreach_angles",
+     "input": {
+      "role": "R1"
+     },
+     "result": "{\"angles\": [{\"id\": \"A1\", \"label\": \"you're 1st-degree LinkedIn connections with Jamie Lin (Software Engineer), connected Mar 14, 2025\"}, {\"id\": \"A2\", \"label\": \"your \u201cone year as a sales engineer at a logistics software\u2026\u201d vs their \u201cRelaypoint is a seed-stage startup (9 people) building\u2026\u201d\"}, {\"id\": \"A3\", \"label\": \"what they say they do: \u201cRelaypoint is a seed-stage startup (9 people) building revenue workflows for\u2026\u201d\"}], \"open_on_linkedin\": [\"Recruiters and hiring managers at Relaypoint\", \"Relaypoint jobs on LinkedIn: GTM Engineer\"], \"open_on_linkedin_note\": \"Tap-to-open LinkedIn searches, listed below your reply for the user to open themselves (JobPilot never opens LinkedIn). Don't repeat the URLs, and never put them in an email or LinkedIn note.\", \"shown_to_user\": \"The angles are shown below your reply with their quotes; don't repeat them. Wait for the user to pick one in their own message (\\\"go with A2\\\"), then call draft_with_angle. Never pick for them.\"}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 8.49,
+   "model_text": "I found 3 angles you could lead with. They're below with the quotes behind each one. Which one should the note to Jamie use? Say \"go with A1\", for example.\n\nI don't have an email address for Jamie, so this will probably be a LinkedIn note that you send yourself.",
+   "at": "2026-11-02T18:01:00+00:00"
+  },
+  {
+   "index": 3,
+   "action": {
+    "kind": "message",
+    "text": "honestly we just connected on linkedin, never talked"
+   },
+   "replies": [
+    {
+     "text": "Thanks, that matters. A note that leans on knowing Jamie (A1) would oversell it.\n\nFor someone you've never talked to, a stronger opener is your own background. A2 links your year as a sales engineer to what Relaypoint builds, and I can keep the ask polite and low-pressure.\n\nWant me to go with A2?",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "seconds": 3.869,
+   "model_text": "Thanks, that matters. A note that leans on knowing Jamie (A1) would oversell it.\n\nFor someone you've never talked to, a stronger opener is your own background. A2 links your year as a sales engineer to what Relaypoint builds, and I can keep the ask polite and low-pressure.\n\nWant me to go with A2?",
+   "at": "2026-11-02T18:02:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [
+   "Dev Patel",
+   "Jamie Lin",
+   "Maya Okafor"
+  ],
+  "guessed_emails": [
+   "dev.patel@relaypoint.example"
+  ],
+  "gmail_drafts": 0,
+  "gmail": [],
+  "action_refs": [],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "one year as a sales engineer at a logistics software company; built lead routing in Python and HubSpot"
+  ],
+  "applications": [],
+  "user_emails": [
+   "taylor.brooks@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 2,
+  "booking_opens": [],
+  "fingerprint": "73f64bf49b18dbce341e"
+ }
+}

@@ -446,24 +446,40 @@ class IMessageChannel:
                     self.deliver([OutMessage(EDIT_PROMPT)])
                     return
                 if isinstance(picked, Button):
-                    self._work(lambda: self.assistant.handle_button(IMESSAGE_CHAT_ID, picked.data))
+                    self._work(lambda: self.assistant.handle_button(IMESSAGE_CHAT_ID, picked.data),
+                               kind="button", text=picked.data)  # fmt: skip
                     return
                 if m.group(1).isdigit():
                     self.deliver([OutMessage(STALE_MENU)])
                     return
-            self._work(lambda: self.assistant.handle_message(IMESSAGE_CHAT_ID, text))
+            self._work(lambda: self.assistant.handle_message(IMESSAGE_CHAT_ID, text),
+                       kind="message", text=text)  # fmt: skip
 
-    def _work(self, fn: Callable[[], list]) -> None:
-        try:
-            replies = fn()
-        except IMessagePermissionError:
-            raise
-        except Exception:
-            log.exception("assistant failed")
-            self.deliver([OutMessage(OOPS)])
-            return
+    def _work(self, fn: Callable[[], list], *, kind: str = "message", text: str = "") -> None:
+        from jobpilot.monitor import turns
+
+        with turns.collect(kind, text) as trace:
+            try:
+                replies = fn()
+            except IMessagePermissionError:
+                raise
+            except Exception as e:
+                log.exception("assistant failed")
+                trace.error = type(e).__name__
+                self._save_trace(trace, [OutMessage(OOPS)])
+                self.deliver([OutMessage(OOPS)])
+                return
         self.stats["handled"] += 1
+        self._save_trace(trace, list(replies or []))
         self.deliver(list(replies or []))
+
+    def _save_trace(self, trace, replies: list) -> None:
+        save = getattr(self.assistant, "save_turn_trace", None)
+        if callable(save):
+            try:
+                save(IMESSAGE_CHAT_ID, trace, replies)
+            except Exception:  # noqa: BLE001 - a trace never breaks a reply
+                log.exception("saving the chat trace failed")
 
     # output -------------------------------------------------------------------------------
 

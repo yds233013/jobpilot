@@ -33,15 +33,15 @@
  ],
  "enabled": true,
  "engine": "real",
- "git_sha": "12d838bfa51a",
+ "git_sha": "ff39834486c9",
  "hashes": {
-  "code": "feaae52aff12dd66e788c6f5b4a32f38fa06225297f5a655673277565faabd07",
+  "code": "1863205eb28c41b9c8a6618f4db7d9ffd1f20b0cd8a42e33bd906749eb415f04",
   "scenarios": "98aeb650e8eb308c5e05244aa93722432a051f4f8fa4432f8a900cd2c1f16631"
  },
  "kind": "schedule_meeting",
  "mode": "replay",
  "note": "sim evidence: scripted scenarios with simulated counterparties sharing one world, so the Wilson bound treats non-independent cases as independent and says nothing about a population of real requests; read it as a floor on this suite only",
- "run_id": "assistant-assistant-opus-1113104222-e08b",
+ "run_id": "assistant-assistant-opus-1126230135-8a86",
  "summary": {
   "distinct_inputs_mean": 1.58,
   "duplicate_invites": 0,
@@ -62,5 +62,5 @@
   "wilson_ub": 1.0
  },
  "user_model": "rubber_stamp",
- "written_at": "2026-11-13T02:43:11-08:00"
+ "written_at": "2026-11-26T18:02:44-05:00"
 }

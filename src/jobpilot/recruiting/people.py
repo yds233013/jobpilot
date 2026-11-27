@@ -514,6 +514,17 @@ def find_people(
                 merged[k] = replace(old, **upd)
             else:
                 merged[k] = p
+    if conn is not None:  # the user's do-not-contact list (restrictions.py), before the limit
+        from jobpilot.recruiting import restrictions
+
+        rules = restrictions.dnc_rules(conn)
+        left = {k: p for k, p in merged.items()
+                if not restrictions.person_blocked(rules, p.name, company.name)}  # fmt: skip
+        if len(left) < len(merged):
+            n = len(merged) - len(left)
+            notes.append(f"left out {n} person{'s' * (n != 1)} on the user's do-not-contact "
+                         "list (they asked never to contact them)")  # fmt: skip
+        merged = left
     ranked = sorted(
         merged.values(), key=lambda p: (KIND_ORDER.get(p.kind, 9), p.email_status != "verified")
     )

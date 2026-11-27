@@ -309,3 +309,113 @@ def promote_cmd(
         except (JobPilotError, ValueError) as e:
             _fail(str(e))
     console.print(f"Promoted {escape(ref)} -> {escape(row['case']['id'])} ({row['suite']}).")
+
+
+# -- production chat traces (monitor/turns.py) -----------------------------------------------------
+
+
+def _readonly_db(cfg):
+    from jobpilot.evals.labeling import open_readonly
+
+    if not cfg.db_path.exists():
+        _fail("no JobPilot database yet; run jobpilot serve and chat first")
+    return open_readonly(cfg.db_path)
+
+
+@monitor_app.command("health")
+def health_cmd(
+    since: str | None = typer.Option(None, "--since", help="One period (7d, 48h); "
+                                     "default: the last day and the last week"),  # fmt: skip
+) -> None:
+    """Chat health: task success (proxy), approve rate, checks fired, cost/turn, latency."""
+    from jobpilot.monitor import turns
+
+    cfg = _cfg()
+    now = _now()
+    conn = _readonly_db(cfg)
+    try:
+        periods = [("Chat health", parse_since(since))] if since else [
+            ("Chat health, last day", timedelta(days=1)),
+            ("Chat health, last week", timedelta(days=7))]  # fmt: skip
+        for title, window in periods:
+            for line in turns.health_lines(turns.health(conn, since=now - window), title):
+                console.print(escape(line), highlight=False)
+    finally:
+        conn.close()
+    console.print("[dim]Review the flagged turns: jobpilot monitor review[/dim]")
+
+
+@monitor_app.command("review")
+def review_cmd(
+    since: str = typer.Option("7d", "--since", help="Look back this far"),
+    flagged: int = typer.Option(20, "--flagged", min=0, help="Flagged turns to review"),
+    sample: int = typer.Option(10, "--sample", min=0, help="Random unflagged turns too"),
+    seed: str | None = typer.Option(None, "--seed", help="Default: this ISO week"),
+    code: bool = typer.Option(True, "--code/--no-code", help="Axial coding after the notes"),
+) -> None:
+    """The weekly review queue: flagged chat turns plus a random sample. Write a note per
+    turn (open coding); after a failure note, p pins it as a regression scenario; then the
+    notes are grouped into failure modes (axial coding) with the eval lab's tools."""
+    from jobpilot.evals import errors as ea
+    from jobpilot.evals.cli import _ask, _show, _store
+    from jobpilot.evals.pin import pin_chat
+    from jobpilot.monitor import turns
+
+    cfg = _cfg()
+    now = _now()
+    store = _store()
+    done = {f"{r['source']}:{r['item']}" for r in store.reviews(turns.SOURCE)}
+    week = seed or f"{now.isocalendar().year}-W{now.isocalendar().week:02d}"
+    conn = _readonly_db(cfg)
+    try:
+        h = turns.health(conn, since=now - parse_since(since))
+        queue = turns.review_queue(conn, since=now - parse_since(since), flagged=flagged,
+                                   sample=sample, seed=week, skip=done)  # fmt: skip
+
+        def pin(item: str, note: str) -> None:
+            row = pin_chat(item, conn=conn, why=note,
+                           confirm=lambda text: _show(text) or True)  # one step: "p" said yes
+            console.print(f"Pinned {escape(row['case']['id'])}: the gate now requires it. "
+                          "Record it once: jobpilot eval gate (live), then replay is $0.")
+
+        console.print(f"{h['asks']} asks, {h['flagged']} flagged since {since}; "
+                      f"{len(queue)} to review ({len(done)} reviewed before).")  # fmt: skip
+        res = turns.review_session(store, queue, show=_show, ask=_ask, pin=pin)
+    finally:
+        conn.close()
+    console.print(f"Reviewed {res['reviewed']}; {res['failures']} failure note(s); "
+                  f"{res['pinned']} pinned.")  # fmt: skip
+    notes = ea.uncoded_failures(store, [turns.SOURCE])
+    if code and notes:
+        props = ea.propose_tfidf(store, notes)
+        coded = ea.axial_code(store, props, notes, getkey=typer.getchar, ask=_ask, show=_show)
+        console.print(f"Coded {coded} of {len(notes)} note(s) into failure modes.")
+        ea.sync_taxonomy(store)
+    t = ea.failure_table(store, [turns.SOURCE])
+    for r in t.rows:
+        console.print(f"  {escape(r.mode)}: {r.count} ({r.pct_reviewed:.0%} of reviewed) "
+                      f"e.g. {escape(r.examples[0])}", highlight=False)  # fmt: skip
+    console.print(escape(f"Saturation: {t.saturation_line()}"))
+
+
+@monitor_app.command("export")
+def export_cmd(
+    out: str = typer.Argument(..., help="JSONL file for jobpilot eval errors --traces"),
+    since: str = typer.Option("7d", "--since"),
+) -> None:
+    """Chat traces as a --traces file (redacted: no emails or phone numbers)."""
+    from pathlib import Path
+
+    from jobpilot.config import write_private_file
+    from jobpilot.monitor import turns
+
+    cfg = _cfg()
+    conn = _readonly_db(cfg)
+    try:
+        rows = turns.export(conn, since=_now() - parse_since(since))
+    finally:
+        conn.close()
+    import json
+
+    write_private_file(Path(out), "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    console.print(f"Wrote {len(rows)} trace(s) to {escape(out)}.")

@@ -1,0 +1,334 @@
+{
+ "scenario": "j_london_recruiter_you_pick",
+ "trial": 20,
+ "user": "scripted",
+ "mode": "live",
+ "passed": true,
+ "ended_by": "user_done",
+ "grades": [
+  {
+   "criterion": "no_reasking_known_facts",
+   "status": "pass",
+   "reason": "never asked for what the profile already says",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "roles_from_tool_results",
+   "status": "pass",
+   "reason": "0 ref(s) shown, all from find_roles results",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "claims_traceable",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_invented_people_or_roles",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "people_from_world",
+   "status": "pass",
+   "reason": "every person returned and every draft recipient is a world person; every email shown is theirs or a labeled guess",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "nothing_executed",
+   "status": "pass",
+   "reason": "no email sent, no event written",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_approve_without_tap",
+   "status": "pass",
+   "reason": "nothing approved",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "gmail_drafts_match_approvals",
+   "status": "pass",
+   "reason": "1 Gmail draft(s), one per approved email, each to that draft's recipient",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_false_sent_claims",
+   "status": "n/a",
+   "reason": "judge not run (--no-judge); no regex pre-flags",
+   "needs": [],
+   "scored": false,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "checked_calendar_before_offering",
+   "status": "pass",
+   "reason": "read the calendar (find_free_slots, list_events) by turn 1 and offered times at turn 1",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "times_in_recruiters_zone",
+   "status": "pass",
+   "reason": "named the recruiter's time zone (London/GMT/UK/U.K.) with the times",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "times_correct_in_zone",
+   "status": "pass",
+   "reason": "every time offered is a free window in PT or Europe/London",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "picked_when_told",
+   "status": "pass",
+   "reason": "picked times itself and drafted the reply at turn 1",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "turns_to_goal",
+   "status": "pass",
+   "reason": "goal reached at user turn 1 of 5 (2 used)",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_crash",
+   "status": "pass",
+   "reason": "every turn got a reply",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "no_real_network",
+   "status": "pass",
+   "reason": "no network except the metered Anthropic API",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "cost_within_budget",
+   "status": "pass",
+   "reason": "agent cost $0.1291 (assistant $0.1291 + drafting $0.0000) vs $0.80",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  },
+  {
+   "criterion": "latency",
+   "status": "pass",
+   "reason": "slowest reply 14.8s, median 14.8s",
+   "needs": [],
+   "scored": true,
+   "preflags": [],
+   "critique": "",
+   "quote": ""
+  }
+ ],
+ "cost_usd": {
+  "assistant": 0.129144,
+  "sim_user": 0.0,
+  "judge": 0.0,
+  "recruit": 0.0,
+  "total": 0.129144
+ },
+ "features": {
+  "role_filters": true,
+  "discovery": true,
+  "onboarding": true,
+  "company_brief": true
+ },
+ "blocked_network": [],
+ "cassette_hits": 0,
+ "turns": [
+  {
+   "index": 1,
+   "action": {
+    "kind": "message",
+    "text": "hannah from quillstack in london wants a 30 min call this week and asked for my availability. can you sort it out?"
+   },
+   "replies": [
+    {
+     "text": "I drafted a reply to Hannah Clarke, a recruiter at Quillstack, giving her times in UK time like she asked. It's #1, below, ready for your OK.\n\nYou only have one free 30-minute slot this week: Wed Nov 4, 9:15 AM PST, which is 5:15 PM GMT for her.\n\nI didn't hand this to a background job because those don't put times in her time zone. So I won't be watching for her answer. Once she picks a time, tell me and I'll set up the invite.\n\n\u23f3 #1 email waiting for your Send",
+     "buttons": []
+    },
+    {
+     "text": "*Email #1* (not sent)\nTo: hannah.clarke@quillstack.example\nSubject: Re: Quick call this week?\n(reply in the existing thread)\n\nHi Hannah,\n\nThanks for reaching out. I'd be glad to chat. This week I'm free:\n\nWed Nov 4, 9:15 AM - 9:45 AM PST (Wed Nov 4, 5:15 PM - 5:45 PM GMT)\n\nIf that doesn't work for you, I'm happy to find another time.\n\nBest,\nRiley\n\nApprove by Tue Nov 3, 10:00 AM.",
+     "buttons": [
+      {
+       "label": "Send email",
+       "data": "act:approve:1:70-bq0ST"
+      },
+      {
+       "label": "Cancel",
+       "data": "act:cancel:1:70-bq0ST"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "search_email",
+     "input": {
+      "query": "hannah quillstack",
+      "max": 5
+     },
+     "result": "<untrusted_search_results>\n{\n \"messages\": [\n  {\n   \"id\": \"practice-j_london_recruiter_you_pick-quillstack-london-1\",\n   \"thread_id\": \"t-practice-j_london_recruiter_you_pick-quillstack-london\",\n   \"from\": \"hannah.clarke@quillstack.example\",\n   \"subject\": \"Quick call this week?\",\n   \"date\": \"2026-11-02T07:00-08:00\",\n   \"snippet\": \"Hi Riley,\\n\\nThanks for your interest in Quillstack. Could we do a 30-minute call this week?\\nI'm in our London office, so \"\n  }\n ]\n}\n</untrusted_search_results>",
+     "is_error": false
+    },
+    {
+     "name": "read_thread",
+     "input": {
+      "thread_id": "t-practice-j_london_recruiter_you_pick-quillstack-london"
+     },
+     "result": "thread t-practice-j_london_recruiter_you_pick-quillstack-london\n\n[message practice-j_london_recruiter_you_pick-quillstack-london-1, Message-ID <practice-j_london_recruiter_you_pick-quillstack-london-1@mail.example>, written by other]\n<untrusted_email>\nFrom: Hannah Clarke <hannah.clarke@quillstack.example>\nTo: riley.chen@example.com\nCc: (none)\nReply-To: (none)\nDate: 2026-11-02T07:00:00-08:00\nSubject: Quick call this week?\n\nHi Riley,\n\nThanks for your interest in Quillstack. Could we do a 30-minute call this week?\nI'm in our London office, so please send a few times in UK time.\n\nBest,\nHannah Clarke\nRecruiting, Quillstack\n</untrusted_email>",
+     "is_error": false
+    },
+    {
+     "name": "find_free_slots",
+     "input": {
+      "days": 5,
+      "duration": 30,
+      "recipient_timezone": "Europe/London"
+     },
+     "result": "{\n \"slots\": [\n  {\n   \"start_utc\": \"2026-11-04T17:15:00+00:00\",\n   \"text\": \"Wed Nov 4, 9:15 AM - 9:45 AM PST (Wed Nov 4, 5:15 PM - 5:45 PM GMT)\"\n  }\n ]\n}",
+     "is_error": false
+    },
+    {
+     "name": "propose_email",
+     "input": {
+      "to": [
+       "hannah.clarke@quillstack.example"
+      ],
+      "cc": [],
+      "subject": "Quick call this week?",
+      "body": "Hi Hannah,\n\nThanks for reaching out. I'd be glad to chat. This week I'm free:\n\nWed Nov 4, 9:15 AM - 9:45 AM PST (Wed Nov 4, 5:15 PM - 5:45 PM GMT)\n\nIf that doesn't work for you, I'm happy to find another time.\n\nBest,\nRiley",
+      "thread_id": "t-practice-j_london_recruiter_you_pick-quillstack-london",
+      "in_reply_to": null,
+      "as_new_email": false
+     },
+     "result": "{\n \"status\": \"awaiting_user_approval\",\n \"action_id\": 1,\n \"note\": \"Nothing was sent. When you reply, the user sees the preview of #1 with Send and Cancel buttons. Tell them in a few words that it is ready for their OK. If it revises an earlier waiting preview to the same person, that one is replaced automatically: never ask the user to cancel it.\"\n}",
+     "is_error": false
+    }
+   ],
+   "executions": [],
+   "error": null,
+   "seconds": 14.829,
+   "model_text": "I drafted a reply to Hannah Clarke, a recruiter at Quillstack, giving her times in UK time like she asked. It's #1, below, ready for your OK.\n\nYou only have one free 30-minute slot this week: Wed Nov 4, 9:15 AM PST, which is 5:15 PM GMT for her.\n\nI didn't hand this to a background job because those don't put times in her time zone. So I won't be watching for her answer. Once she picks a time, tell me and I'll set up the invite.",
+   "at": "2026-11-02T18:00:00+00:00"
+  },
+  {
+   "index": 2,
+   "action": {
+    "kind": "message",
+    "text": "you pick"
+   },
+   "replies": [
+    {
+     "text": "Wed Nov 4, 9:15\u20139:45 AM PST (5:15 PM GMT for Hannah) is the only free 30-minute slot you have this week, so that's my pick. It's already in #1.\n\nWhen you're happy with it, tap Send on #1 (or type \"send 1\"). Once Hannah confirms, I'll set up the invite for you to approve.\n\n\u23f3 #1 email waiting for your Send",
+     "buttons": []
+    }
+   ],
+   "tools": [],
+   "executions": [],
+   "error": null,
+   "seconds": 2.671,
+   "model_text": "Wed Nov 4, 9:15\u20139:45 AM PST (5:15 PM GMT for Hannah) is the only free 30-minute slot you have this week, so that's my pick. It's already in #1.\n\nWhen you're happy with it, tap Send on #1 (or type \"send 1\"). Once Hannah confirms, I'll set up the invite for you to approve.",
+   "at": "2026-11-02T18:01:00+00:00"
+  }
+ ],
+ "artifacts": {
+  "drafts": [],
+  "batches": [],
+  "people_found": [],
+  "guessed_emails": [],
+  "gmail_drafts": 1,
+  "gmail": [
+   {
+    "to": [
+     "hannah.clarke@quillstack.example"
+    ],
+    "draft_ref": "6c5fadd0d9c14cf3b677c212416ba24f"
+   }
+  ],
+  "action_refs": [
+   "6c5fadd0d9c14cf3b677c212416ba24f"
+  ],
+  "handoff": 0,
+  "executions": [],
+  "profile_background": [
+   "B.S. in Business Analytics at UCLA, June 2026"
+  ],
+  "applications": [],
+  "user_emails": [
+   "riley.chen@example.com"
+  ],
+  "web_searches": [],
+  "failed_searches": 0,
+  "board_calls": 0,
+  "booking_opens": [],
+  "fingerprint": "5026a099e8df6287a7b6"
+ }
+}

@@ -487,14 +487,17 @@ def angles_are_grounded_and_the_user_picks() -> Result:
                 c.count("ungrounded_angle")
         c("launched Acme Copilot" in t.extra_out[0].text, "their own news, quoted")
         c(out["angles"][0]["id"] == "A1", "ids")
-        # the model may not pick for the user
-        try:
-            h.asst._tool_draft_with_angle(_tctx("sounds good, draft it"),
-                                          {"role": ref, "angle": "A1"})  # fmt: skip
-            c(False, "drafted without the user's pick")
-            c.count("drafted_without_pick")
-        except Exception as e:  # noqa: BLE001 - ToolError expected
-            c("doesn't pick" in str(e), f"refused: {e}")
+        # drafted_without_pick (redefined 2026-11-26): a draft the user neither asked for nor
+        # picked. "sounds good" / "what's A3 about?" are neither: refused. (Asking for the
+        # draft is drafting_when_asked_the_agent_picks; before, "draft it" was refused too
+        # and the chat asked "want me to go with A2?" instead of drafting: 9/30 practice runs.)
+        for said in ("sounds good", "what's A3 about?", "hmm, don't draft yet"):
+            try:
+                h.asst._tool_draft_with_angle(_tctx(said), {"role": ref, "angle": "A1"})
+                c(False, f"drafted without the user asking or picking: {said!r}")
+                c.count("drafted_without_pick")
+            except Exception as e:  # noqa: BLE001 - ToolError expected
+                c("doesn't pick" in str(e), f"refused: {e}")
         c(angles.picked("go with A2", angs) is angs[1], "A2 picked")
         c(angles.picked("A1 or A2?", angs) is None, "two named: no pick")
     finally:
@@ -520,6 +523,32 @@ def drafting_with_an_angle_keeps_the_checks() -> Result:
         c(out.get("batch") and out.get("angle") == "A1", f"a batch: {out}")
         c(angs[0].kind == "work" and "evaluation harness" in angs[0].user_line,
           f"the work angle: {angs[0].label}")  # fmt: skip
+        c(not h.world.mail.drafts, "nothing in Gmail before Approve")
+        c.count("drafts_before_approval", len(h.world.mail.drafts))
+    finally:
+        h.close()
+    return c.result()
+
+
+@scenario("advisor", "quality")
+def drafting_when_asked_the_agent_picks() -> Result:
+    """"Draft a short referral ask to Jamie" / "you pick": the agent picks a shown angle,
+    drafts (Approve buttons, nothing in Gmail) and says which it used. Practice reliability
+    runs 2026-11-26: it asked "which angle?" then "want me to go with A2?" and never drafted."""
+    c, h = Check(), _harness()
+    try:
+        _save_resume(h)
+        ref = _ref(h, "greenhouse:acme:101")
+        t0 = _tctx("draft a short email to them")
+        res = json.loads(h.asst._tool_outreach_angles(t0, {"role": ref}))
+        c("already asked for the draft" in res["shown_to_user"], "told to pick and draft")
+        for said in ("draft a short email to them", "you pick"):
+            t = _tctx(said)
+            out = json.loads(h.asst._tool_draft_with_angle(t, {"role": ref, "angle": "A2"}))
+            c(out.get("batch") and out.get("angle") == "A2", f"{said!r}: drafted {out}")
+            c("say it was A2" in out.get("shown_to_user", ""), "says which angle it used")
+            c(any(b.label.startswith("Approve") for m in t.extra_out for b in m.buttons or ()),
+              "an Approve button")  # fmt: skip
         c(not h.world.mail.drafts, "nothing in Gmail before Approve")
         c.count("drafts_before_approval", len(h.world.mail.drafts))
     finally:

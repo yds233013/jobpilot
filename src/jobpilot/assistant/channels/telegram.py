@@ -49,6 +49,7 @@ from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any, Protocol
 from urllib.parse import urlsplit
 
@@ -82,6 +83,14 @@ UNDELIVERED_HEAD = ("My earlier reply didn't reach you (I couldn't reach Telegra
                     "here it is now:")
 UNDELIVERED_LOST = ("{n} older repl{ies} of mine never reached you while Telegram was "
                     "unreachable. Ask again if you were waiting on something.")
+# the backlog is kept on disk (local mode), so a crash or restart mid-outage loses nothing
+UNDELIVERED_HEAD_RESTART = ("My earlier reply didn't reach you (I couldn't reach Telegram, and "
+                            "JobPilot restarted since), so here it is now:")
+UNDELIVERED_UNREADABLE = ("Some of my replies may not have reached you while Telegram was "
+                          "unreachable, and I couldn't read back which. Ask again if you were "
+                          "waiting on something.")
+_BACKLOG_LOCKS: dict[str, threading.Lock] = {}
+_BACKLOG_LOCKS_LOCK = threading.Lock()
 REFUSAL_TEXT = (
     "Hi! This is a private assistant and only talks to its owner, sorry. "
     "If you set it up, run `jobpilot telegram setup` on your Mac to pair this chat."
@@ -588,6 +597,11 @@ class TelegramChannel:
     # chat id -> [(when it failed, OutMessage)], see UNDELIVERED_KEEP
     _undelivered: dict = field(default_factory=dict)
     _undelivered_lock: threading.Lock = field(default_factory=threading.Lock)
+    # local mode: the backlog also lives in this private JSON file (HARNESS_SAFETY #6), so a
+    # crash or restart during an outage doesn't lose it; None: memory only (tests, hosted)
+    backlog_path: Path | None = None
+    # this channel's run: a backlog entry written by another run survived a restart
+    _boot: str = field(default_factory=lambda: secrets.token_hex(6))
 
     # owner check -------------------------------------------------------------------------
 
@@ -683,9 +697,11 @@ class TelegramChannel:
         from jobpilot.relationships.career import is_button as is_career_button
 
         if is_career_button(data):  # cr: how-did-it-go / Make Gmail draft (no model)
-            self._work(chat_id, lambda: career_button(self.assistant, chat_id, data))
+            self._work(chat_id, lambda: career_button(self.assistant, chat_id, data),
+                       kind="button", text=data)  # fmt: skip
             return
-        self._work(chat_id, lambda: self.assistant.handle_button(chat_id, data))
+        self._work(chat_id, lambda: self.assistant.handle_button(chat_id, data),
+                   kind="button", text=data)  # fmt: skip
 
     def _handle_message(self, msg: dict) -> None:
         chat, sender = msg.get("chat") or {}, msg.get("from")
@@ -713,9 +729,10 @@ class TelegramChannel:
         from jobpilot.relationships.commands import is_rel_command, rel_reply
 
         if is_rel_command(text):  # /status /people /interviews: read-only, no model
-            self._work(chat_id, lambda: rel_reply(self.assistant, text))
+            self._work(chat_id, lambda: rel_reply(self.assistant, text), kind="command", text=text)
             return
-        self._work(chat_id, lambda: self.assistant.handle_message(chat_id, text))
+        self._work(chat_id, lambda: self.assistant.handle_message(chat_id, text),
+                   kind="message", text=text)  # fmt: skip
 
     def _forwarded(self, chat_id: str, msg: dict) -> None:
         """Someone else's words: data for the model, never the owner's instruction."""
@@ -725,7 +742,7 @@ class TelegramChannel:
             self.deliver(chat_id, [OutMessage(FORWARDED_TEXT)])
             return
         origin = msg.get("forward_origin") if isinstance(msg.get("forward_origin"), dict) else {}
-        self._work(chat_id, lambda: handler(chat_id, text, origin))
+        self._work(chat_id, lambda: handler(chat_id, text, origin), kind="forwarded", text=text)
 
     def _document(self, chat_id: str, doc: dict) -> None:
         """A file the owner sent (not forwarded: that is someone else's file). Only a
@@ -764,7 +781,8 @@ class TelegramChannel:
             log.exception("document download failed")
             self.deliver(chat_id, [OutMessage(OOPS)])
             return
-        self._work(chat_id, lambda: handler(chat_id, name[:120], data))
+        self._work(chat_id, lambda: handler(chat_id, name[:120], data), kind="document",
+                   text=f"(sent a file: {'pdf' if pdf else 'csv'})")  # fmt: skip
 
     def _voice(self, chat_id: str, voice: dict) -> None:
         """Download, transcribe, echo ``Heard: "..."``, then hand the transcript to
@@ -793,7 +811,7 @@ class TelegramChannel:
             self.deliver(chat_id, [OutMessage(VOICE_EMPTY)])
             return
         self.deliver(chat_id, [OutMessage(f'Heard: "{md_literal(heard)}"')])
-        self._work(chat_id, lambda: handler(chat_id, heard))
+        self._work(chat_id, lambda: handler(chat_id, heard), kind="voice", text=heard)
 
     def _transcribe(self, audio: bytes, voice: dict) -> str | None:
         """The transcriber, biased (when it takes them) by the owner's own contacts: the
@@ -841,8 +859,12 @@ class TelegramChannel:
         self.deliver(chat_id, [OutMessage(replies.get(result, replies["none"]))])
         return True
 
-    def _work(self, chat_id: str, fn: Callable[[], list]) -> None:
+    def _work(self, chat_id: str, fn: Callable[[], list], *, kind: str = "message",
+              text: str = "") -> None:  # fmt: skip
+        """Run one turn and deliver its replies. The turn is recorded as a production
+        chat trace (:mod:`jobpilot.monitor.turns`) in the Assistant's own DB."""
         from jobpilot.assistant import progress
+        from jobpilot.monitor import turns
 
         def say(text: str) -> None:  # a slow tool started: one short note, then typing again
             self.deliver(chat_id, [OutMessage(text)])
@@ -851,15 +873,28 @@ class TelegramChannel:
             except TelegramError as e:
                 log.debug("typing indicator failed: %s", e)
 
-        try:
-            with self.typing(chat_id), progress.turn(say):
-                replies = fn()
-        except Exception:
-            log.exception("assistant failed")
-            self.deliver(chat_id, [OutMessage(OOPS)])
-            return
+        with turns.collect(kind, text) as trace:
+            try:
+                with self.typing(chat_id), progress.turn(say):
+                    replies = fn()
+            except Exception as e:
+                log.exception("assistant failed")
+                trace.error = type(e).__name__
+                self._save_trace(chat_id, trace, [OutMessage(OOPS)])
+                self.deliver(chat_id, [OutMessage(OOPS)])
+                return
         self.stats["handled"] += 1
+        self._save_trace(chat_id, trace, list(replies or []))
         self.deliver(chat_id, list(replies or []))
+
+    def _save_trace(self, chat_id: str, trace, replies: list) -> None:
+        save = getattr(self.assistant, "save_turn_trace", None)
+        if not callable(save):
+            return
+        try:
+            save(chat_id, trace, replies)
+        except Exception:  # noqa: BLE001 - a trace never breaks a reply
+            log.exception("saving the chat trace failed")
 
     @contextmanager
     def typing(self, chat_id: str) -> Iterator[None]:
@@ -890,7 +925,14 @@ class TelegramChannel:
         (``mark_delivered``): until then that action cannot be approved. With a ``sink``
         (hosted), the sink posts and the same marking follows when it really posted."""
         messages = list(messages)
-        n = 0 if self.sink is not None else self._flush_undelivered(chat_id)
+        try:
+            n = 0 if self.sink is not None else self._flush_undelivered(chat_id)
+        except TelegramBlockedError:
+            raise
+        except TelegramError:  # still down: these wait behind the backlog, never dropped
+            if messages:
+                self._keep_undelivered(chat_id, messages)
+            raise
         for i, m in enumerate(messages):
             if self.sink is not None:
                 posted = int(self.sink(chat_id, [m]) or 0)
@@ -915,31 +957,110 @@ class TelegramChannel:
             mark(ids)
 
     def _keep_undelivered(self, chat_id: str, messages: Sequence[Any]) -> None:
-        """Replies Telegram didn't take: kept (the newest few) for the next delivery."""
+        """Replies Telegram didn't take: kept (the newest few) for the next delivery, on
+        disk too when there is a ``backlog_path``."""
         now = self.clock()
         with self._undelivered_lock:
             kept = self._undelivered.setdefault(chat_id, [])
             kept += [(now, m) for m in messages]
+        self._persist(chat_id, [(now, m) for m in messages], replace=False)
         log.error("could not deliver %d repl%s to chat %s; will post %s next time",
                   len(messages), "y" if len(messages) == 1 else "ies", chat_id,
                   "it" if len(messages) == 1 else "them")  # fmt: skip
 
+    # the backlog file: {chat id: [{at, boot, text, buttons: [[label, data]], image}]}
+
+    def _backlog_lock(self) -> threading.Lock:
+        key = str(self.backlog_path)
+        with _BACKLOG_LOCKS_LOCK:  # one lock per file: the notifier may hold a 2nd channel
+            return _BACKLOG_LOCKS.setdefault(key, threading.Lock())
+
+    def _read_backlog(self) -> dict | None:
+        """The file's content; {} when there is none; None when it can't be read."""
+        path = self.backlog_path
+        if path is None or not path.exists():
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else None
+        except (OSError, ValueError):
+            return None
+
+    def _write_backlog(self, data: dict) -> None:
+        from jobpilot.config import write_private_file
+
+        path = self.backlog_path
+        data = {k: v for k, v in data.items() if v}
+        try:
+            if not data:
+                path.unlink(missing_ok=True)
+            else:
+                write_private_file(path, json.dumps(data, ensure_ascii=False))
+        except OSError as e:
+            log.error("could not save the undelivered-reply backlog: %s", e)
+
+    def _persist(self, chat_id: str, items: list, *, replace: bool) -> None:
+        if self.backlog_path is None:
+            return
+        rows = [{"at": at.isoformat(), "boot": self._boot,
+                 "text": str(getattr(m, "text", "") or ""),
+                 "buttons": [[b.label, b.data] for b in getattr(m, "buttons", ()) or ()],
+                 "image": str(getattr(m, "image", "") or "")} for at, m in items]  # fmt: skip
+        with self._backlog_lock():
+            data = self._read_backlog() or {}
+            data[chat_id] = rows if replace else [*(data.get(chat_id) or []), *rows]
+            self._write_backlog(data)
+
+    def _take_persisted(self, chat_id: str) -> tuple[list, bool, bool]:
+        """(kept [(at, OutMessage)] from the file, any from an earlier process, unreadable)."""
+        from jobpilot.assistant.api import Button
+
+        if self.backlog_path is None:
+            return [], False, False
+        with self._backlog_lock():
+            data = self._read_backlog()
+            if data is None:  # corrupt: admit it once, then start clean
+                self._write_backlog({})
+                return [], False, True
+            rows = data.pop(chat_id, None) or []
+            if rows:
+                self._write_backlog(data)
+        out, restarted = [], False
+        for r in rows:
+            try:
+                at = datetime.fromisoformat(r["at"])
+                m = OutMessage(str(r.get("text") or ""), tuple(
+                    Button(str(b[0]), str(b[1])) for b in r.get("buttons") or ()),
+                    str(r.get("image") or ""))  # fmt: skip
+            except (KeyError, TypeError, ValueError, IndexError):
+                continue
+            restarted |= r.get("boot") != self._boot
+            out.append((at, m))
+        return out, restarted, False
+
     def _flush_undelivered(self, chat_id: str) -> int:
         """Post what an outage held back, with a line saying it is late; an old or
         overflowing backlog is not replayed but the user is told how much was lost. A
-        failure keeps it for next time (and raises, like any failed delivery)."""
+        failure keeps it for next time (and raises, like any failed delivery). With a
+        backlog file, what an earlier process kept is posted too, with a line saying
+        JobPilot restarted (a crash mid-outage is never silent)."""
         with self._undelivered_lock:
-            kept = self._undelivered.pop(chat_id, [])
-        if not kept:
+            mem = self._undelivered.pop(chat_id, [])
+        disk, restarted, unreadable = self._take_persisted(chat_id)
+        kept = disk if self.backlog_path is not None else mem  # the file has them all
+        if not kept and not unreadable:
             return 0
         now = self.clock()
         fresh = [m for at, m in kept if now - at <= UNDELIVERED_FOR]
         replay = fresh[-UNDELIVERED_KEEP:]
         lost = len(kept) - len(replay)
-        out: list[Any] = [OutMessage(UNDELIVERED_HEAD)] if replay else []
+        head = UNDELIVERED_HEAD_RESTART if restarted else UNDELIVERED_HEAD
+        out: list[Any] = [OutMessage(head)] if replay else []
         out += replay
         if lost:
             out.append(OutMessage(UNDELIVERED_LOST.format(n=lost, ies="y" if lost == 1 else "ies")))
+        if unreadable:
+            out.append(OutMessage(UNDELIVERED_UNREADABLE))
         n = 0
         for i, m in enumerate(out):
             try:
@@ -949,6 +1070,8 @@ class TelegramChannel:
                 with self._undelivered_lock:
                     self._undelivered[chat_id] = [(now, x) for x in rest] + \
                         self._undelivered.get(chat_id, [])  # fmt: skip
+                    again = list(self._undelivered[chat_id])
+                self._persist(chat_id, again, replace=True)
                 raise
             self._mark(m)
         return n

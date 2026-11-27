@@ -71,6 +71,9 @@ def pin(
     from jobpilot.evals.gate import promote
 
     source, case_id, trial = parse_ref(ref, run_id)
+    if source == "chat":  # a production chat turn -> a scripted assistant scenario
+        return pin_chat(case_id, confirm=confirm, why=why, failure_mode=failure_mode,
+                        product_db=product_db)  # fmt: skip
     if source == "app":
         return _pin_app(case_id, confirm=confirm, llm=llm, why=why, failure_mode=failure_mode,
                         user_name=user_name, user_email=user_email,
@@ -187,11 +190,47 @@ def _pin_app(triage_ref: str, *, confirm, llm, why, failure_mode, user_name, use
     return _annotate_last(out, meta)
 
 
+def pin_chat(item: str, *, confirm, why: str | None = None, failure_mode: str | None = None,
+             product_db=None, conn=None) -> dict:  # fmt: skip
+    """``chat:turn:<id>``: the turns up to that one become a scripted assistant scenario in
+    ``production_scenarios.yaml`` (eval home); the gate then requires it to pass."""
+    from jobpilot.evals.labeling import open_readonly
+    from jobpilot.monitor import turns
+
+    kind, _, ident = item.partition(":")
+    if kind != "turn" or not ident.isdigit():
+        raise JobPilotError(f"chat:{item}: pin a chat turn as chat:turn:<id>")
+    own = conn is None
+    if own:
+        if product_db is None or not product_db.exists():
+            raise JobPilotError("no JobPilot database to read the chat trace from")
+        conn = open_readonly(product_db)
+    try:
+        s = turns.scenario(conn, int(ident), why=why or "", failure_mode=failure_mode)
+    finally:
+        if own:
+            conn.close()
+    steps = "\n".join(f"  {k}: {v}" for st in [{"say": s["opening"]}, *s["script"]]
+                      for k, v in (st.items() if isinstance(st, dict) else [(st, "")]))
+    if not confirm(f"assistant scenario {s['id']} (from production, redacted, empty world):\n"
+                   f"{steps}\nwhy: {s['title']}"):  # fmt: skip
+        raise JobPilotError("not confirmed; nothing saved")
+    s["pinned_at"] = datetime.now(UTC).isoformat(timespec="seconds")
+    datasets.add_production_scenario(s)
+    return {"suite": "assistant", "case": {"id": s["id"], "source": "production"},
+            "pinned_from": f"chat:{item}", "pinned_at": s["pinned_at"],
+            "failure_mode": failure_mode, "why": s["title"], "failing_at_pin": True}
+
+
 def pin_status(store: EvalStore) -> list[dict]:
     """Every pinned case with its newest result in any eval run (the gate's included):
     still failing, fixed, or not run since it was pinned."""
     out = []
-    for row in datasets.read_jsonl(datasets.REGRESSIONS):
+    prod = [{"suite": "assistant", "case": {"id": s["id"]}, "pinned_from": s["source"]["trace"],
+             "why": s.get("title"), "failure_mode": s["source"].get("failure_mode"),
+             "pinned_at": s.get("pinned_at") or ""}
+            for s in datasets.production_scenarios() if isinstance(s.get("source"), dict)]
+    for row in [*datasets.read_jsonl(datasets.REGRESSIONS), *prod]:
         cid = row["case"]["id"]
         origin = (row.get("pinned_from") or "").partition(":")[0]  # the run it failed in
         last = store.conn.execute(

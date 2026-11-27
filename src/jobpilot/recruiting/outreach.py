@@ -1070,9 +1070,12 @@ def summary_text(b: dict) -> str:
     items = live_items(b) or b["items"]
     roles = list(dict.fromkeys(f"{i['role_title'] or 'a role'} at {i['company']}" for i in items))
     n = len(items)
+    emails, notes = sum(1 for i in items if i["email_to"]), sum(1 for i in items if i["note"])
+    what = ("an email and a LinkedIn note" if emails and notes else
+            "an email" if emails else "a LinkedIn note")  # fmt: skip
     lines = [
-        f"New role{'s' * (len(roles) != 1)} for you: {'; '.join(roles)}. I drafted an email "
-        f"and a LinkedIn note for {n} {'person' if n == 1 else 'people'}:"
+        f"New role{'s' * (len(roles) != 1)} for you: {'; '.join(roles)}. I drafted {what} "
+        f"for {n} {'person' if n == 1 else 'people'}:"
     ]
     for i in items:
         flag = ""
@@ -1163,6 +1166,20 @@ def decide(
         if gone and str(gone.get("error") or "").startswith(SUPERSEDED):
             return Decision(False, f"#{item_id} was replaced by a newer draft; use that one.")
         return Decision(False, f"#{item_id} isn't waiting in this batch.")
+    if verb != "skip":  # a do-not-contact said after the draft was made: never approved
+        from jobpilot.recruiting import restrictions
+
+        if rules := restrictions.dnc_rules(conn):
+            blocked = [i for i in targets if restrictions.person_blocked(
+                rules, i.get("name") or "", i.get("company") or "")]  # fmt: skip
+            if blocked:
+                restrictions.withdraw(conn, now)
+                targets = [i for i in targets if i not in blocked]
+                if not targets:
+                    _maybe_close(conn, batch_id, now)
+                    who = ", ".join(sorted({i.get("name") or "them" for i in blocked}))
+                    return Decision(False, f"{who} is on your do-not-contact list, so I "
+                                           "withdrew that draft; nothing was put in Gmail.")
     if verb != "skip" and b["origin"] == "followup":  # re-checked at the tap, not only daily
         from jobpilot.recruiting import followup
 

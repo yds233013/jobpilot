@@ -86,10 +86,14 @@ def assistant_scenarios(dataset: str = "scenarios") -> list[dict]:
         raise JobPilotError(
             f"unknown assistant dataset {dataset!r}; use {', '.join(ASSISTANT_DATASETS)}"
         )
+    from jobpilot.evals.datasets import production_scenarios
+
     out = []
     for name, path in (("scenarios", ASSISTANT_SCENARIOS), ("jobs", JOBS_SCENARIOS)):
         if dataset in (name, "all"):
             out += yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    if dataset in ("scenarios", "all"):  # pinned from real chat turns (the eval home)
+        out += production_scenarios()
     return [s for s in out if not str(s.get("id", "")).startswith("_")]  # _anchors
 
 

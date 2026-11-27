@@ -228,6 +228,31 @@ def trace_cmd(
             os.environ["JOBPILOT_HOME"] = old
 
 
+@admin_app.command("health")
+def health_cmd(
+    user: str = typer.Option(..., "--user", help="Hosted user id (u_...)"),
+    days: int = typer.Option(7, "--days", min=1, max=3650),
+) -> None:
+    """Chat health for one tenant, read-only from their own DB: counts only, no text."""
+    from datetime import timedelta
+
+    from jobpilot.hosted.tenancy import TenantMismatch, read_tenant_db
+    from jobpilot.monitor import turns
+
+    try:
+        conn = read_tenant_db(user)
+    except TenantMismatch as e:
+        _fail(str(e))
+    if conn is None:
+        _fail(f"{user} has no database")
+    try:
+        h = turns.health(conn, since=datetime.now(UTC) - timedelta(days=days))
+    finally:
+        conn.close()
+    for line in turns.health_lines(h, f"Chat health for {user}"):
+        console.print(line, highlight=False, markup=False)
+
+
 # -- rotate-keys ----------------------------------------------------------------------------------
 
 
